@@ -13,6 +13,7 @@ export const icons = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   minus: '<path d="M5 12h14"/>',
   fit: '<path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="4"/>',
+  layers: '<path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
   tag: '<path d="M3 4a1 1 0 0 1 1-1h8l9 9a1.8 1.8 0 0 1 0 2.5L14.5 21a1.8 1.8 0 0 1-2.5 0l-9-9Z"/><circle cx="8" cy="8" r="1.5"/>',
   info: '<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.3"/>',
   play: '<path d="M6.5 4.5q0-2 2-1l12 7.3q1.6 1.2 0 2.4l-12 7.3q-2 1-2-1Z" stroke="none" fill="currentColor"/>',

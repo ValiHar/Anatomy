@@ -381,10 +381,11 @@ kbd {
 #tools button {
   border-radius: 50%;
 }
+#cutaway,
 #tag {
   align-self: center;
 }
-#tools #tag[aria-pressed='true'] {
+#tools button[aria-pressed='true'] {
   color: var(--accent);
   border-color: #7bb6a985;
   background: #21423e;

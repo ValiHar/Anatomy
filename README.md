@@ -2,7 +2,7 @@
 
 [Modell öffnen](https://valihar.github.io/Anatomy/) · [Skelett](https://valihar.github.io/Anatomy/#skelett) · [Muskeln](https://valihar.github.io/Anatomy/#muskeln) · [Organe](https://valihar.github.io/Anatomy/#organe) · [Atmung](https://valihar.github.io/Anatomy/#atmung)
 
-Der Atlas zeigt den menschlichen Körper in einer interaktiven Explosionsansicht. Die rechte Körperhälfte zeigt ausgewählte Muskeln, die linke macht Knochen sichtbar. Durch den teilweise geöffneten Brustkorb siehst du Herz und Lunge. Rechts und links bezeichnen immer die Seiten des dargestellten Menschen.
+Der Atlas startet in der Vorderansicht mit allen 690 Teilmodellen in Körperlage. Muskeln bedecken beide Körperhälften, das Skelett und die inneren Organe liegen darunter. Das Schichtensymbol öffnet die **Schnittansicht** mit freiem Blick auf Herz, Lunge und die Knochen der linken Körperhälfte. Ein weiterer Klick zeigt wieder den ganzen Körper. Rechts und links bezeichnen immer die Seiten des dargestellten Menschen.
 
 [![Übersicht des menschlichen Körpers mit deutschen und lateinischen Beschriftungen](docs/anatomie.jpg)](https://valihar.github.io/Anatomy/)
 
@@ -36,6 +36,7 @@ Der Atlas zeigt den menschlichen Körper in einer interaktiven Explosionsansicht
 | Drehen und verschieben | Ziehen oder Pfeiltasten zum Drehen, Umschalttaste und Ziehen zum Verschieben |
 | Zoomen | Mausrad, zwei Finger oder Plus und Minus |
 | Blickwinkel | Würfelsymbol oder Tasten 1 bis 7 für vorn, schräg, hinten, rechts, links, oben und unten |
+| Ganzer Körper und Schnittansicht | In der Übersicht mit dem Schichtensymbol wechseln. **R** stellt die Startansicht mit allen Teilen wieder her. |
 | Struktur auswählen | Auf das Modell oder eine Beschriftung klicken. Auch eine verdeckte Auswahl erscheint im Vordergrund. |
 | Suchen | **/** oder **Strukturen** öffnen. Beispielsweise `Hippocampus links`, `Zahn 11`, `L5 S1`, `Mitralklappe` oder `FMA 7274` eingeben und die Eingabetaste drücken. |
 | Anatomische Region | Unter **Strukturen** neben einer Gruppe auf **Ansehen** klicken, etwa für [Arm und Hand](https://valihar.github.io/Anatomy/#arm) oder [Nieren und Harnwege](https://valihar.github.io/Anatomy/#harnwege). |

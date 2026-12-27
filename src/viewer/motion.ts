@@ -4,7 +4,7 @@ import type { Mesh } from 'three';
 
 // Pull the visible muscles to one side and the viscera to the other,
 // leaving the central skeleton as a landmark.
-const cutaway: Record<string, Vector> = {
+const organOffsets: Record<string, Vector> = {
   sehbahn: [565, -60, 120],
   zwischenhirn: [685, 95, 10],
   grosshirn: [572, 43, 24],
@@ -37,16 +37,13 @@ const cutaway: Record<string, Vector> = {
 export function travel(route: Route, p: Part): Vector {
   const [x, y, z] = p.travel;
   if (route === 'uebersicht') {
-    if (cutaway[p.id]) return cutaway[p.id];
-    if (groups[p.group][1] === 'muskeln') {
-      if (p.group === 'armmuskeln') return [-635, 0, 45];
-      if (p.group === 'beinmuskeln') return [-515, -50, 20];
-      return [-523, 88, -35];
-    }
+    if (organOffsets[p.id]) return organOffsets[p.id];
+    // Leave room for both arms between the muscular and skeletal figures.
+    if (groups[p.group][1] === 'muskeln') return [-760, 0, 25];
     if (p.group === 'kopf') return [0, 98, 0];
     if (p.group === 'arm') return [x * 0.29, y * 0.28, z * 0.5];
     if (p.group === 'bein') return [x * 0.4, y * 0.3, z * 0.55];
-    if (p.id === 'rippen-r') return [-70, 0, 0];
+    if (p.id.startsWith('rippen-')) return [70 * p.side, 0, 0];
     return [0, 0, 0];
   }
   if (route === 'muskeln') {

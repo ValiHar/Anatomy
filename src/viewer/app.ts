@@ -169,6 +169,9 @@ async function begin() {
     $('quantity').textContent = breathing ? 'Atemzyklus' : 'Explosionsgrad';
     $('travel').hidden = !breathing;
     $('start').hidden = $('end').hidden = breathing;
+    $('cutaway').hidden = route !== 'uebersicht' || !!alone;
+    $('cutaway').setAttribute('aria-pressed', String(pose.cutaway));
+    $('cutaway').title = pose.cutaway ? 'Ganzen Körper zeigen' : 'Schnittansicht öffnen';
     $('tag').hidden = nav.single;
     $('tag').setAttribute('aria-pressed', String(pose.labels));
     $('restore').hidden = !nav.removed.size || !!mode || nav.single || nav.interior;
@@ -363,6 +366,10 @@ async function begin() {
     if (mode === 'about') return close();
     selected = '';
     open('about', 'Über das Modell', about);
+  };
+  $('cutaway').onclick = () => {
+    pose.cutaway = !pose.cutaway;
+    update();
   };
   $('tag').onclick = () => {
     pose.labels = !pose.labels;

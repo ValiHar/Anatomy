@@ -5,6 +5,30 @@ import { components, lookup, leaves, interiors } from '../src/model/components.t
 import { search } from '../src/model/search.ts';
 
 const nav = new Navigation();
+const start = parse('');
+assert.deepEqual(start, { route: 'uebersicht', alone: '' });
+nav.visit(start.route, start.alone);
+assert.equal(nav.pose.progress, 0);
+assert.deepEqual(nav.visible, parts, 'Start with all assemblies in place');
+assert.deepEqual(
+  nav.visible.flatMap((p) => components[p.id] ?? [p]),
+  leaves,
+);
+assert(leaves.every((p) => includesPart(start.route, p)));
+nav.pose.cutaway = true;
+assert(nav.visible.includes(catalog.herz));
+assert(!nav.visible.includes(catalog.brustbein));
+nav.removed.add('herz');
+nav.pose.cutaway = false;
+assert.deepEqual(nav.visible, parts, 'Cutaway hides only affect that view');
+nav.pose.cutaway = true;
+nav.visit('skelett');
+assert(nav.visible.includes(catalog.brustbein));
+nav.visit('uebersicht');
+assert(nav.pose.cutaway && nav.removed.has('herz'));
+nav.visit('uebersicht', '', true);
+assert(!nav.pose.cutaway);
+assert.deepEqual(nav.visible, parts, 'Reset restores every assembly');
 const routes = [...Object.keys(views), ...Object.keys(groups)] as Route[];
 for (const route of routes) {
   assert.deepEqual(parse(fragment(route)), { route, alone: '' });

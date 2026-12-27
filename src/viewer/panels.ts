@@ -69,7 +69,7 @@ export function details(p: Part, alone: boolean, canHide: boolean) {
     <details class="ids"><summary>${icon('down', 16)}BodyParts3D · Modell-IDs</summary><p class="small">${p.sources.map(sourceId).join(' · ')}</p></details>`;
 }
 
-export const about = `<p>Die Übersicht zeigt rechts am Körper ausgewählte Muskeln und links die Knochen. Der Brustkorb ist teilweise geöffnet, damit du Herz und Lunge sehen kannst. Rechts und links gelten aus Sicht des dargestellten Menschen.</p>
+export const about = `<p>Die Übersicht zeigt den ganzen Körper mit allen modellierten Muskeln, Knochen und Organen. Über das Schichtensymbol öffnest du die Schnittansicht. Sie legt Herz, Lunge und die Knochen der linken Körperhälfte frei. Rechts und links gelten aus Sicht des dargestellten Menschen.</p>
 <h3>Modell bedienen</h3>
 <p>Ziehe zum Drehen, halte die Umschalttaste zum Verschieben. Zoome mit dem Mausrad oder zwei Fingern. Wähle eine Beschriftung oder eine Struktur direkt im Modell aus.</p>
 <p>Mit dem Regler trennst du die Strukturen. In der Ansicht „Atmung“ durchläufst du damit einen Atemzug.</p>

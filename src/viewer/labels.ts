@@ -4,20 +4,35 @@ import { $, clamp } from './ui.ts';
 import type { Frame } from './frame.ts';
 import type { Pose } from './navigation.ts';
 
+const cutaway = [
+  'schaedel',
+  'delta-r',
+  'herz',
+  'leber',
+  'femur-l',
+  'quadrizeps-r',
+  'lunge-l',
+  'duenndarm',
+  'schienbein-l',
+  'fussheber-r',
+  'becken-l',
+  'handbeuger-r',
+];
 const featured: Record<Route, string[]> = {
   uebersicht: [
-    'schaedel',
+    'gesicht',
     'delta-r',
-    'herz',
-    'leber',
-    'femur-l',
+    'brust-l',
     'quadrizeps-r',
-    'lunge-l',
-    'duenndarm',
-    'schienbein-l',
+    'schneider-l',
+    'fibularis-l',
+    'bizeps-r',
+    'bauch-l',
+    'seitlich-l',
     'fussheber-r',
-    'becken-l',
     'handbeuger-r',
+    'handmuskel-l',
+    'knie-l',
   ],
   skelett: [
     'schaedel',
@@ -143,6 +158,12 @@ const back: Partial<Record<Route, string[]>> = {
   uebersicht: [
     'schaedel',
     'trapez-r',
+    'delta-l',
+    'trizeps-r',
+    'handstrecker-l',
+    'beinbeuger-l',
+    'zwilling-l',
+    'achilles-l',
     'schulterblatt-l',
     'ruecken-r',
     'lenden',
@@ -210,6 +231,7 @@ const preferred: Record<string, number> = {
 // Use concise anatomical terms on narrow phones. The accessible name
 // and the detail panel always retain the full name and side.
 const concise: Record<string, string> = {
+  gesicht: 'Mimik',
   femur: 'Femur',
   oberarm: 'Humerus',
   schluesselbein: 'Clavicula',
@@ -272,7 +294,9 @@ export function labels(select: (id: string) => void, hover: (id: string) => void
         ? exploded
         : Math.cos(pose.yaw) < -0.4 && !spread
           ? (back[route] ?? featured[route])
-          : featured[route];
+          : pose.cutaway
+            ? cutaway
+            : featured[route];
     const compact = mobile || landscape || W < 850;
     const sides: [Label[], Label[]] = [[], []];
     const visible = new Set<string>();

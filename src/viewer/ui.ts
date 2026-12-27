@@ -17,6 +17,7 @@ type Control =
   | 'inside'
   | 'openInside'
   | 'colors'
+  | 'cutaway'
   | 'tag'
   | 'play'
   | 'reset'

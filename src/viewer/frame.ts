@@ -195,11 +195,14 @@ export function frameModel(
   camera.bottom = -camera.top;
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld(true);
+  // With all layers present, static anchors can point at deeper organs
+  // through overlying muscles. Place overview labels on visible surfaces.
+  const surface = nav.assembly || (!nav.alone && nav.route === 'uebersicht');
   const coords: Frame['coords'] =
-    nav.assembly && showLabels && !moving && zoom < 1.85
+    surface && showLabels && !moving && zoom < 1.85
       ? surfaceLabels(visible, meshes, camera, W, H)
       : new Map();
-  if (!nav.alone)
+  if (!nav.alone && !surface)
     for (const p of visible) {
       const mesh = meshes[p.id];
       const a = anchors[p.id].clone().multiply(mesh.scale).add(mesh.position).project(camera);

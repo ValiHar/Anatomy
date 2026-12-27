@@ -11,7 +11,17 @@ export const angles = [
   { name: 'Von unten', yaw: 0, pitch: -Math.PI / 2 + 0.0001 },
 ];
 export function initialPose() {
-  return { yaw: 0, pitch: 0, zoom: 1, panX: 0, panY: 0, labels: true, progress: 0, colors: false };
+  return {
+    yaw: 0,
+    pitch: 0,
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+    labels: true,
+    progress: 0,
+    colors: false,
+    cutaway: false,
+  };
 }
 export type Pose = ReturnType<typeof initialPose>;
 export type Panel = 'list' | 'detail' | 'about' | '';
@@ -21,14 +31,18 @@ export const title = (route: Route) => (isGroup(route) ? groups[route][0] : view
 export const parent = (route: Route): Route => (isGroup(route) ? tab(route) : 'uebersicht');
 
 export function includesPart(route: Route, part: Part): boolean {
+  if (route === 'uebersicht') return true;
   if (part.parentId) return includesPart(route, lookup[part.parentId]);
   const system = groups[part.group][1];
   if (route === 'muskeln' && system === 'skelett') return true;
   if (route === 'atmung') return part.group === 'atemwege';
-  if (route !== 'uebersicht') return route === system || route === part.group;
-  // Cutaway at rest: the model's right limbs show musculature, its left
-  // limbs reveal the skeleton. The open chest exposes the heart and lungs.
-  if (system === 'muskeln')
+  return route === system || route === part.group;
+}
+
+// The optional cutaway opens the chest and exposes the left skeleton.
+// It never changes the set of structures available in the overview.
+function inCutaway(part: Part) {
+  if (groups[part.group][1] === 'muskeln')
     return (
       part.side === -1 &&
       !['bauchtief-r', 'brust-r', 'kleinbrust-r', 'bauch-r', 'seitlich-r', 'saege-r'].includes(part.id)
@@ -72,8 +86,9 @@ export class Navigation {
     return lookup[this.alone]?.parentId ?? '';
   }
   get removed() {
-    if (!this.hidden.has(this.scope)) this.hidden.set(this.scope, new Set());
-    return this.hidden.get(this.scope)!;
+    const key = this.pose.cutaway ? 'schnitt' : this.scope;
+    if (!this.hidden.has(key)) this.hidden.set(key, new Set());
+    return this.hidden.get(key)!;
   }
   get interior() {
     const ids = interiors[this.alone];
@@ -91,7 +106,8 @@ export class Navigation {
   get visible() {
     if (this.single) return [lookup[this.alone]];
     const choices = this.assembly ?? parts.filter((p) => includesPart(this.route, p));
-    return choices.filter((p) => !this.removed.has(p.id));
+    const removed = this.removed;
+    return choices.filter((p) => !removed.has(p.id) && (!this.pose.cutaway || inCutaway(p)));
   }
   visit(route: Route, alone = '', reset = false) {
     if (reset) {

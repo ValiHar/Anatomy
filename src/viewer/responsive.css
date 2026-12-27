@@ -223,6 +223,9 @@
   }
 }
 @media (max-width: 359px) {
+  #camera svg:last-child {
+    display: none;
+  }
   :root {
     --gap: 9px;
     --size: 38px;
@@ -274,8 +277,8 @@
     padding: 0;
   }
   #dock {
-    width: min(394px, 100% - 274px);
-    left: clamp(80px, 50% - 232px, 50%);
+    width: min(394px, 100% - 278px);
+    left: max(78px, 50% - 258px);
     transform: none;
     padding: 6px 12px;
     gap: 11px;
@@ -331,10 +334,6 @@
   }
   nav button {
     font-size: 11px;
-  }
-  #dock {
-    width: calc(100% - 262px);
-    left: 76px;
   }
   #dock .rule,
   #reset {
