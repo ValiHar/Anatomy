@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e1618" />
+    <meta
+      name="description"
+      content="Erkunde den menschlichen Körper in 3D. Drehe das Modell, trenne seine Schichten und beobachte Lunge und Zwerchfell beim Atmen."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23111e20'/%3E%3Cg fill='none' stroke='%23a9dfd0' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='20' cy='10' r='3'/%3E%3Cpath d='M7 14L20 17L33 14M20 17V23M13 33L20 23L27 33'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <title>Anatomie · Interaktiver 3D-Atlas</title>
+    <style>
+      STYLE_DATA
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <div id="shade"></div>
+      <canvas
+        tabindex="0"
+        aria-label="Interaktives 3D-Modell. Mit den Pfeiltasten drehen, mit Plus und Minus zoomen, mit der Taste R zurücksetzen."
+        id="view"
+      ></canvas>
+      <svg id="leaders" aria-hidden="true"></svg>
+      <div id="labels"></div>
+      <header id="header">
+        <h1>
+          <button id="home" aria-label="Anatomie – Modell zurücksetzen">
+            <svg
+              class="logo"
+              width="36"
+              height="38"
+              viewBox="0 0 36 38"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="18" cy="19" r="16.5" opacity=".62" />
+              <circle cx="18" cy="10" r="2.7" />
+              <path
+                d="M5 14l9.5 2.4h7L31 14M14.5 16.4l1.2 6.1L11 31M21.5 16.4l-1.2 6.1L25 31M15.7 22.5h4.6"
+              />
+            </svg>
+            <span class="brand">Anatomie<small>Der menschliche Körper</small></span>
+          </button>
+        </h1>
+        <nav aria-label="Modellansichten">
+          <button id="uebersicht" aria-pressed="true" aria-current="page">Übersicht</button>
+          <button id="skelett" aria-pressed="false">Skelett</button>
+          <button id="muskeln" aria-pressed="false">Muskeln</button>
+          <button id="organe" aria-pressed="false">Organe</button>
+          <button id="atmung" aria-pressed="false">Atmung</button>
+        </nav>
+        <div class="utilities">
+          <button
+            id="list"
+            aria-label="Strukturen durchsuchen"
+            aria-controls="panel"
+            aria-expanded="false"
+            aria-keyshortcuts="/"
+            title="Strukturen durchsuchen (/)"
+            data-i="search"
+          >
+            <span>Strukturen</span><kbd>/</kbd>
+          </button>
+          <button
+            id="save"
+            aria-label="Offline-Kopie speichern"
+            title="Offline-Kopie speichern"
+            data-i="save"
+          ></button>
+          <button id="fullscreen" aria-label="Vollbild" title="Vollbild" data-i="full"></button>
+        </div>
+      </header>
+      <button hidden id="family" data-i="arrow">
+        <span id="backLabel"></span><span id="familyName"></span>
+      </button>
+      <div id="tools" role="group" aria-label="Kamera und Beschriftungen">
+        <div class="glass zoom">
+          <button data-i="plus" title="Vergrößern" aria-label="Vergrößern" id="zoomin"></button>
+          <button data-i="minus" title="Verkleinern" aria-label="Verkleinern" id="zoomout"></button>
+          <button data-i="fit" title="Ansicht einpassen" aria-label="Ansicht einpassen" id="fit"></button>
+        </div>
+        <button
+          id="tag"
+          data-i="tag"
+          class="glass"
+          title="Beschriftungen"
+          aria-label="Beschriftungen"
+          aria-pressed="true"
+        ></button>
+      </div>
+      <button id="restore" class="glass" hidden></button>
+      <button
+        id="about"
+        data-i="info"
+        aria-controls="panel"
+        aria-expanded="false"
+        aria-label="Modelldaten und Bedienung"
+        title="Modelldaten und Bedienung"
+      >
+        <span>Modelldaten</span>
+      </button>
+      <section id="dock" class="glass" aria-label="Explosionsansicht">
+        <button id="play" data-i="play" title="Animation abspielen" aria-label="Animation abspielen"></button>
+        <div class="level">
+          <label for="slider"
+            ><span id="quantity">Explosionsgrad</span><output id="pct" for="slider">0 %</output></label
+          >
+          <div class="scrub">
+            <button
+              id="start"
+              data-i="previous"
+              title="In Körperlage anzeigen"
+              aria-label="In Körperlage anzeigen"
+            ></button>
+            <input id="slider" type="range" min="0" max="100" step="1" value="0" style="--pct:0%" />
+            <button
+              id="end"
+              data-i="next"
+              title="Vollständig trennen"
+              aria-label="Vollständig trennen"
+            ></button>
+          </div>
+          <div id="travel" hidden></div>
+        </div>
+        <div class="rule"></div>
+        <button
+          id="reset"
+          data-i="reset"
+          aria-label="Modell zurücksetzen"
+          title="Modell zurücksetzen (R)"
+        ></button>
+      </section>
+      <div id="cameraWrap">
+        <button
+          id="camera"
+          class="glass"
+          data-i="cube"
+          aria-label="Blickwinkel wählen"
+          title="Blickwinkel wählen (1–7)"
+          aria-expanded="false"
+          aria-controls="cameraList"
+        >
+          <span id="cameraName">Vorderansicht</span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div id="cameraList" role="group" class="glass" aria-label="Blickwinkel" hidden></div>
+      </div>
+      <button id="return" class="glass" hidden data-i="arrow">
+        <span id="returnLabel">Alle Strukturen</span>
+      </button>
+      <aside id="panel" class="glass" aria-labelledby="heading" hidden>
+        <div class="head">
+          <button
+            id="backList"
+            data-i="arrow"
+            aria-label="Zurück zur Liste"
+            title="Zurück zur Liste"
+            hidden
+          ></button>
+          <h2 id="heading" tabindex="-1"></h2>
+          <button id="close" data-i="x" aria-label="Schließen" title="Schließen (Esc)"></button>
+        </div>
+        <div id="body"></div>
+      </aside>
+      <div id="loading" role="status">3D-Modell wird geladen …</div>
+      <div id="note" class="glass" role="status" hidden></div>
+    </main>
+    <script type="application/octet-stream" id="geometry">
+      GEOMETRY_DATA
+    </script>
+    <script id="viewer">
+      SCRIPT_DATA
+    </script>
+  </body>
+</html>

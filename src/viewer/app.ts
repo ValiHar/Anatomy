@@ -1,0 +1,341 @@
+import { catalog, views, nameOf, type Route, type View, type Group } from '../model/catalog.ts';
+import { search } from '../model/search.ts';
+import { bindCamera } from './camera.ts';
+import { initDocument } from './document.ts';
+import { frameModel, landmarks } from './frame.ts';
+import { labels } from './labels.ts';
+import { Navigation, fragment, parse, parent, tab, title, isGroup, type Panel } from './navigation.ts';
+import { makeView } from './renderer.ts';
+import { about, details, menu, rows } from './panels.ts';
+import { $, clamp, setButton } from './ui.ts';
+
+initDocument();
+async function begin() {
+  const view = $('view'),
+    slider = $('slider'),
+    panel = $('panel'),
+    app = $('app');
+  const { parts, camera, pick, render } = await makeView(view);
+  const anchors = landmarks(parts);
+  const nav = new Navigation(),
+    pose = nav.pose;
+  let mode: Panel = '',
+    selected = '',
+    hot = '';
+  let lastFocus: HTMLElement | null = null;
+  let query = '',
+    expanded: string[] = [],
+    scroll = 0,
+    fromList = false;
+  let animation: { start: number; from: number; to: number; ms: number } | null = null;
+  let raf = 0,
+    moving = false,
+    dirty = false,
+    timer: number | undefined;
+  let hoverPoint: [number, number] | null = null;
+  function setHot(id: string) {
+    if (hot === id) return;
+    hot = id;
+    view.classList.toggle('hit', !!hot);
+    schedule();
+  }
+  const arrange = labels(detail, setHot);
+  const controls = bindCamera(pose, {
+    schedule,
+    pick(x, y) {
+      if (mode === 'list' || mode === 'about') return close();
+      const id = pick(x, y);
+      if (!id || selected === id) close();
+      else detail(id);
+    },
+    hover(point) {
+      hoverPoint = !mode && !nav.alone && !animation ? point : null;
+      if (!hoverPoint) setHot('');
+      else if (!raf) raf = requestAnimationFrame(frame);
+    },
+  });
+  function schedule(fast = false) {
+    dirty = true;
+    if (fast) {
+      moving = true;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        moving = false;
+        schedule();
+      }, 180);
+    }
+    if (!raf) raf = requestAnimationFrame(frame);
+  }
+  function frame(now: number) {
+    raf = 0;
+    if (animation) {
+      const { start, ms, from, to } = animation;
+      const elapsed = Math.max(0, now - start) / ms;
+      if (nav.route === 'atmung') pose.progress = (from + elapsed) % 1;
+      else {
+        const t = clamp(elapsed, 0, 1);
+        pose.progress = from + (to - from) * t * t * (3 - 2 * t);
+        if (t === 1) stop();
+      }
+      schedule(true);
+    }
+    if (hoverPoint) {
+      const [x, y] = hoverPoint;
+      hoverPoint = null;
+      setHot(pick(x / view.clientWidth, y / view.clientHeight) ?? '');
+    }
+    if (!dirty || !app.clientWidth || !app.clientHeight) return;
+    dirty = false;
+    const viewport = frameModel(nav, parts, anchors, camera, mode, selected, hot);
+    const pct = Math.round(pose.progress * 100);
+    slider.value = String(pct);
+    $('pct').value = pct + ' %';
+    slider.setAttribute('aria-valuetext', $('pct').value);
+    slider.style.setProperty('--pct', pct + '%');
+    const breathing = nav.route === 'atmung';
+    if (breathing) {
+      $('travel').textContent =
+        pct === 0 || pct === 100
+          ? 'Ausgeatmet'
+          : pct === 50
+            ? 'Eingeatmet'
+            : pct < 50
+              ? 'Einatmen · Zwerchfell sinkt'
+              : 'Ausatmen · Zwerchfell steigt';
+    }
+    controls.update();
+    arrange(viewport, nav.route, pose, !mode && !nav.alone && (!animation || breathing), hot);
+    render(viewport.W, viewport.H, moving || controls.dragging());
+    $('loading').hidden = true;
+  }
+  function stop() {
+    animation = null;
+    setButton('play', 'play', 'Animation abspielen');
+    schedule();
+  }
+  let direction = 1;
+  function animate() {
+    if (animation) return stop();
+    if (mode) close();
+    setHot('');
+    const from = pose.progress;
+    if (from >= 1) direction = -1;
+    else if (from <= 0) direction = 1;
+    const to = direction > 0 ? 1 : 0;
+    const ms = nav.route === 'atmung' ? 5200 : Math.max(500, Math.abs(to - from) * 5400);
+    animation = { start: performance.now(), from, to, ms };
+    setButton('play', 'pause', 'Animation anhalten');
+    schedule();
+  }
+  function seek(t: number) {
+    direction = t > pose.progress ? 1 : -1;
+    pose.progress = t;
+    stop();
+    schedule(true);
+  }
+  function update() {
+    const { route, alone } = nav,
+      current = tab(route),
+      breathing = route === 'atmung';
+    app.dataset.section = current;
+    for (const key of Object.keys(views) as View[]) {
+      $(key).setAttribute('aria-pressed', String(key === current));
+      if (key === current) $(key).setAttribute('aria-current', 'page');
+      else $(key).removeAttribute('aria-current');
+    }
+    document.title = (alone ? nameOf(catalog[alone]) : title(route)) + ' · Anatomie 3D';
+    $('family').hidden = !isGroup(route) || !!alone || !!mode;
+    $('familyName').textContent = title(route);
+    $('backLabel').textContent = title(parent(route));
+    $('returnLabel').textContent = 'Zurück zu ' + title(route);
+    $('return').hidden = !alone;
+    $('dock').hidden = !!alone;
+    $('dock').setAttribute('aria-label', breathing ? 'Atmung' : 'Explosionsansicht');
+    $('quantity').textContent = breathing ? 'Atemzyklus' : 'Explosionsgrad';
+    $('travel').hidden = !breathing;
+    $('start').hidden = $('end').hidden = breathing;
+    $('tag').hidden = !!alone;
+    $('tag').setAttribute('aria-pressed', String(pose.labels));
+    $('restore').hidden = !nav.removed.size || !!mode || !!alone;
+    $('restore').textContent = nav.removed.size + ' einblenden';
+    $('tools').hidden = $('cameraWrap').hidden = !!mode;
+    panel.hidden = !mode;
+    panel.classList.toggle('detail', mode === 'detail');
+    app.classList.toggle('withPanel', !!mode);
+    $('list').setAttribute('aria-expanded', String(mode === 'list'));
+    $('about').setAttribute('aria-expanded', String(mode === 'about'));
+    schedule();
+  }
+  function close() {
+    mode = '';
+    selected = '';
+    hoverPoint = null;
+    setHot('');
+    update();
+    if (lastFocus?.isConnected && !lastFocus.hidden) lastFocus.focus({ preventScroll: true });
+    lastFocus = null;
+  }
+  function open(type: Panel, heading: string, html: string) {
+    stop();
+    controls.hide();
+    if (!mode && document.activeElement instanceof HTMLElement) lastFocus = document.activeElement;
+    mode = type;
+    hoverPoint = null;
+    setHot('');
+    $('heading').textContent = heading;
+    $('body').innerHTML = html;
+    $('backList').hidden = mode !== 'detail' || !fromList;
+    panel.scrollTop = 0;
+    update();
+    $('heading').focus({ preventScroll: true });
+  }
+  function go(route: Route, alone = '', reset = false, external = false) {
+    stop();
+    controls.hide();
+    controls.cancel();
+    nav.visit(route, alone, reset);
+    direction = pose.progress >= 1 ? -1 : 1;
+    fromList = false;
+    const hash = fragment(route, alone);
+    if (!external && location.hash !== hash) {
+      if (location.protocol === 'file:') location.hash = hash;
+      else history.pushState(null, '', location.pathname + location.search + hash);
+    }
+    close();
+  }
+  function detail(id: string, fromSearch = false) {
+    const p = catalog[id];
+    if (!p) return;
+    fromList = fromSearch;
+    selected = id;
+    const canHide = !nav.alone && nav.visible.length > 1;
+    open('detail', nameOf(p), details(p, !!nav.alone, canHide));
+    $('solo').onclick = () => go(nav.route, nav.alone ? '' : id);
+    $('all').onclick = () => showMenu();
+    $('region').onclick = () => go(p.group);
+    if (canHide)
+      $('hidePart').onclick = () => {
+        nav.removed.add(p.id);
+        close();
+      };
+    if (p.group === 'atemwege')
+      $('motion').onclick = () => {
+        go('atmung');
+        nav.removed.clear();
+        controls.fit();
+        animate();
+      };
+  }
+  function showMenu(restore = false, focus = false) {
+    selected = '';
+    open('list', 'Strukturen', menu());
+    const input = $('partSearch'),
+      results = $('results');
+    const sections = Array.from(panel.querySelectorAll('details'));
+    function filter() {
+      const term = input.value.trim();
+      $('groups').hidden = !!term;
+      results.hidden = !term;
+      results.innerHTML = term ? rows(search(term)) : '';
+      panel.scrollTop = 0;
+    }
+    input.oninput = filter;
+    input.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        const first = results.querySelector('button');
+        if (e.key === 'Enter') first?.click();
+        else first?.focus();
+      }
+    };
+    results.onkeydown = (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      const list = Array.from(results.querySelectorAll('button'));
+      const i = list.findIndex((b) => b === document.activeElement);
+      if (i === 0 && e.key === 'ArrowUp') input.focus();
+      else list[i + (e.key === 'ArrowDown' ? 1 : -1)]?.focus();
+    };
+    $('body').onclick = (e) => {
+      const b = e.target instanceof Element ? e.target.closest('button') : null;
+      if (!b || mode !== 'list') return;
+      if (b.dataset.show) return go(b.dataset.show as Group);
+      const id = b.dataset.part;
+      if (!id) return;
+      query = input.value;
+      scroll = panel.scrollTop;
+      expanded = sections.filter((s) => s.open).map((s) => s.id);
+      if (!nav.visible.some((p) => p.id === id)) {
+        go(catalog[id].group);
+        nav.removed.delete(id);
+      }
+      controls.fit();
+      detail(id, true);
+    };
+    if (restore) {
+      input.value = query;
+      sections.forEach((s) => (s.open = expanded.includes(s.id)));
+      filter();
+      panel.scrollTop = scroll;
+    }
+    if (focus || matchMedia('(pointer:fine)').matches) input.focus({ preventScroll: true });
+  }
+
+  for (const key of Object.keys(views) as View[]) $(key).onclick = () => go(key);
+  $('family').onclick = () => go(parent(nav.route));
+  $('return').onclick = () => go(nav.route);
+  $('home').onclick = $('reset').onclick = () => go('uebersicht', '', true);
+  $('restore').onclick = () => {
+    nav.removed.clear();
+    update();
+  };
+  $('close').onclick = close;
+  $('list').onclick = () => (mode === 'list' ? close() : showMenu());
+  $('backList').onclick = () => showMenu(true);
+  $('about').onclick = () => {
+    if (mode === 'about') return close();
+    selected = '';
+    open('about', 'Über das Modell', about);
+  };
+  $('tag').onclick = () => {
+    pose.labels = !pose.labels;
+    update();
+  };
+  $('play').onclick = animate;
+  $('start').onclick = () => seek(0);
+  $('end').onclick = () => seek(1);
+  slider.oninput = () => seek(slider.valueAsNumber / 100);
+  window.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const input = e.target instanceof HTMLInputElement ? e.target : null;
+    if (input?.type === 'search' && (e.key !== 'Escape' || input.value)) return;
+    if (input?.type === 'range' && e.key.startsWith('Arrow')) return;
+    if (e.key === '/') showMenu(false, true);
+    else if (!mode && controls.keydown(e.key)) {
+      /* camera handled it */
+    } else if (e.key === 'Escape') {
+      if (mode) close();
+      else if (nav.alone) go(nav.route);
+      else if (animation) stop();
+      else if (nav.route !== 'uebersicht') go(parent(nav.route));
+    } else if (e.key.toLowerCase() === 'r') go('uebersicht', '', true);
+    else if (e.key === ' ' && !mode && !nav.alone && !(e.target instanceof HTMLButtonElement) && !input)
+      animate();
+    else return;
+    e.preventDefault();
+  });
+  function openHash() {
+    const { route, alone } = parse(location.hash);
+    go(route, alone, false, true);
+  }
+  window.addEventListener('hashchange', openHash);
+  new ResizeObserver(() => schedule()).observe(app);
+  new ResizeObserver(() => schedule()).observe(panel);
+  document.fonts.ready.then(() => schedule());
+  openHash();
+}
+begin().catch((e) => {
+  console.error(e);
+  $('loading').textContent =
+    'Das Modell konnte nicht geladen werden. Bitte öffne es in einem aktuellen Browser.';
+});

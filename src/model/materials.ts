@@ -1,0 +1,32 @@
+// Display colours under white studio light. A second swatch for adjacent
+// tissues keeps fine boundaries readable without drawing black edges.
+export const materials = {
+  bone: 0xf3dbba,
+  enamel: 0xfff2d9,
+  cartilage: 0xa2c7ca,
+  muscle: 0xc3463b,
+  muscleLight: 0xdc6350,
+  muscleDeep: 0xa6393f,
+  tendon: 0xe9caba,
+  brain: 0xf19c83,
+  cerebellum: 0xde826e,
+  stem: 0xf6be87,
+  heart: 0xc33741,
+  artery: 0xf14639,
+  vein: 0x507eca,
+  coronary: 0xffad59,
+  lung: 0xed8d8a,
+  lowerLung: 0xd77478,
+  airway: 0xb8dbd9,
+  diaphragm: 0xbb525b,
+  liver: 0x9d4246,
+  bile: 0x80b653,
+  stomach: 0xe67b65,
+  pancreas: 0xf1ae52,
+  spleen: 0x984f83,
+  intestine: 0xf3ac87,
+  colon: 0xbf7169,
+  kidney: 0xb34a4e,
+  urinary: 0xefbd7a,
+};
+export type Finish = keyof typeof materials;
