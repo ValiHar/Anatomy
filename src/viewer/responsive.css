@@ -14,12 +14,12 @@
     display: none;
   }
 }
-@media (max-width: 1090px) {
+@media (max-width: 1170px) {
   #list kbd {
     display: none;
   }
   nav {
-    gap: 20px;
+    gap: 17px;
   }
   nav button {
     font-size: 13px;
@@ -61,7 +61,32 @@
     bottom: calc(var(--base) + 14px);
   }
 }
+@media (min-width: 721px) and (max-width: 825px) {
+  .brand small {
+    display: none;
+  }
+  nav {
+    gap: 10px;
+  }
+  nav button {
+    font-size: 12px;
+  }
+}
+@media (min-width: 936px) and (max-width: 1010px) {
+  #list span {
+    display: none;
+  }
+}
 @media (max-width: 720px), (max-height: 520px) {
+  #network {
+    top: calc(var(--header) + 5px);
+    gap: 6px;
+  }
+  #network button {
+    padding: 0 clamp(9px, 2.8vw, 14px);
+    min-height: 29px;
+    font-size: 12px;
+  }
   :root {
     --gap: 14px;
     --size: 40px;
@@ -322,18 +347,22 @@
     padding-block: 2px;
   }
 }
-@media (max-height: 520px) and (orientation: landscape) and (max-width: 660px) {
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 720px) {
   .brand {
-    font-size: 14px;
+    display: none;
+  }
+  .logo {
+    display: block;
+    width: 25px;
   }
   header {
-    gap: 4px;
+    gap: 6px;
   }
   nav {
-    gap: 10px;
+    gap: clamp(5px, 1.3vw, 9px);
   }
   nav button {
-    font-size: 11px;
+    font-size: clamp(9px, 1.85vw, 12px);
   }
   #dock .rule,
   #reset {
@@ -371,8 +400,15 @@
     font-size: 11px;
     padding: 7px;
   }
+}
+@media (max-width: 720px) and (min-height: 521px), (max-aspect-ratio: 1/1) and (max-height: 520px) {
   nav button {
-    font-size: clamp(10px, 3vw, 13px);
+    font-size: clamp(9px, 2.67vw, 13px);
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 530px) {
+  #fullscreen {
+    display: none;
   }
 }
 @media (max-height: 520px) and (orientation: landscape) {

@@ -85,25 +85,39 @@ for (const p of parts) {
     const camera = new OrthographicCamera(-120, 120, 120, -120, 0.1, 1000);
     camera.position.copy(c).add(new Vector3(0, 0, 500));
     camera.updateMatrixWorld(true);
-    const labels = surfaceLabels(components.herz, high, camera, 720, 720);
+    const labels = surfaceLabels(components.herz, high, camera, 720, 720).coords;
     assert(labels.has(lookup.FMA7274));
     assert(!labels.has(lookup.FMA7235), 'Mitral valve occluded by wall');
-    assert(surfaceLabels([lookup.FMA7235], high, camera, 720, 720).has(lookup.FMA7235));
+    assert(surfaceLabels([lookup.FMA7235], high, camera, 720, 720).coords.has(lookup.FMA7235));
   }
   if (p === catalog['lunge-r']) {
     const camera = new OrthographicCamera(-150, 150, 150, -150, 0.1, 1000);
     camera.position.copy(a.getCenter(new Vector3())).add(new Vector3(0, 0, 500));
     camera.updateMatrixWorld(true);
     const packed = { [p.id]: new Mesh(small, material) };
-    const group = surfaceLabels([p], packed, camera, 720, 720);
+    const group = surfaceLabels([p], packed, camera, 720, 720).coords;
     assert.deepEqual([...group.keys()], [p]);
-    const individual = surfaceLabels([p], packed, camera, 720, 720, { individual: true });
-    const split = surfaceLabels(components[p.id], low, camera, 720, 720);
+    const individual = surfaceLabels([p], packed, camera, 720, 720, { individual: true }).coords;
+    const split = surfaceLabels(components[p.id], low, camera, 720, 720).coords;
     assert.equal(individual.size, 3, 'All three right lung lobes are visible');
     assert.deepEqual(individual, split, 'Label the same lobe at the same spot in either view');
-    const clipped = surfaceLabels([p], packed, camera, 720, 720, { individual: true, top: 180, bottom: 320 });
+    const clipped = surfaceLabels([p], packed, camera, 720, 720, {
+      individual: true,
+      top: 180,
+      bottom: 320,
+    }).coords;
     assert(clipped.size);
     for (const [, y] of clipped.values()) assert(y >= 180 && y < 320);
+  }
+  if (p === catalog['spinal-c-l']) {
+    const camera = new OrthographicCamera(-150, 150, 150, -150, 0.1, 1000);
+    camera.position.copy(a.getCenter(new Vector3())).add(new Vector3(0, 0, 500));
+    camera.updateMatrixWorld(true);
+    const { coords, nearby } = surfaceLabels(components[p.id], low, camera, 320, 320, { fine: true });
+    assert(nearby);
+    const [x, y] = coords.get(lookup['N-C7-l'])!;
+    assert.equal(nearby(x / 320, y / 320, 3), 'N-C7-l');
+    assert.equal(nearby(0, 0, 7), '');
   }
 }
 assert.throws(() => decodeGeometry(new DataView(new ArrayBuffer(16)), ['herz']));

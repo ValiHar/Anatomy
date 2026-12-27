@@ -125,6 +125,50 @@ assert.equal(nav.pose.zoom, 1);
 assert.equal(nav.pose.progress, 0);
 assert.equal(nav.removed.size, 0);
 
+nav.visit('nerven');
+assert(nav.network && nav.pose.reference);
+assert(nav.visible.includes(catalog.grosshirn));
+assert(!nav.visible.includes(catalog.herz));
+const spinal = leaves.filter((p) => p.group === 'spinal' && p.id !== 'rueckenmark');
+for (const side of [-1, 1]) assert.equal(spinal.filter((p) => p.side === side).length, 31);
+nav.pose.layer = 'central';
+assert(nav.visible.includes(catalog.rueckenmark));
+assert(!nav.visible.includes(catalog['ischias-l']));
+nav.pose.layer = 'peripheral';
+assert(nav.visible.includes(catalog['ischias-l']));
+assert(!nav.visible.includes(catalog.rueckenmark));
+nav.removed.add('ischias-r');
+nav.pose.layer = 'all';
+assert(nav.visible.includes(catalog['ischias-r']));
+nav.pose.layer = 'peripheral';
+nav.pose.reference = false;
+nav.visit('nerven', 'spinal-c-r');
+assert(!nav.network);
+assert.equal(nav.visible.length, 8);
+assert(nav.visible.includes(lookup['N-C7-r']));
+nav.visit('blut');
+assert(nav.network && nav.pose.reference);
+assert(nav.visible.includes(catalog.herz));
+assert(!nav.visible.includes(catalog.grosshirn));
+const vessels = nav.visible.filter((p) => p.id !== 'herz');
+nav.pose.layer = 'arteries';
+const arteries = nav.visible;
+assert(arteries.includes(catalog.lungenarterie));
+assert(arteries.includes(catalog.aorta));
+assert(arteries.includes(catalog['radialarterie-l']));
+nav.pose.layer = 'veins';
+assert(nav.visible.includes(catalog.lungenvene));
+assert(nav.visible.includes(catalog.vene));
+assert(nav.visible.includes(catalog['rosenvene-r']));
+assert(!nav.visible.some((p) => arteries.includes(p)));
+assert.deepEqual(new Set([...arteries, ...nav.visible]), new Set(vessels));
+nav.visit('nerven');
+assert(!nav.pose.reference);
+assert.equal(nav.pose.layer, 'peripheral');
+assert(!nav.visible.includes(catalog['ischias-r']));
+nav.visit('uebersicht', '', true);
+assert.deepEqual(nav.visible, parts);
+
 for (const p of leaves) {
   assert.deepEqual(parse('#' + p.id), { route: p.group, alone: p.id });
   assert.deepEqual(parse(fragment(p.group, p.id)), { route: p.group, alone: p.id });
@@ -159,6 +203,12 @@ for (const [q, id] of Object.entries({
   'Atlas C1': 'FMA12519',
   Th12: 'FMA10081',
   'L5 S1': 'FMA16037',
+  'Halsnerv C7 links': 'N-C7-l',
+  'Nervus medianus rechts': 'medianus-r',
+  'Ischias rechts': 'ischias-r',
+  'Spinal cord': 'rueckenmark',
+  'Arteria radialis links': 'radialarterie-l',
+  'Vena saphena magna rechts': 'rosenvene-r',
   'Daumen Grundglied links': 'FMA65470',
   'Fersenbein rechts': 'FMA24497',
   'M. vastus medialis rechts': 'FMA38932',

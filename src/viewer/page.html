@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0e1618" />
     <meta
       name="description"
-      content="Erkunde den menschlichen Körper in 3D, vom Skelett bis zu den einzelnen Schädelknochen. Sieh ins Herz und beobachte die Lunge beim Atmen."
+      content="Erkunde den menschlichen Körper in 3D. Verfolge Nerven und Blutgefäße, untersuche Skelett, Muskeln und Organe und beobachte die Lunge beim Atmen."
     />
     <link
       rel="icon"
@@ -59,6 +59,8 @@
           <button id="skelett" aria-pressed="false">Skelett</button>
           <button id="muskeln" aria-pressed="false">Muskeln</button>
           <button id="organe" aria-pressed="false">Organe</button>
+          <button id="nerven" aria-pressed="false" title="Nervensystem">Nerven</button>
+          <button id="blut" aria-pressed="false" title="Herz und Blutgefäße">Kreislauf</button>
           <button id="atmung" aria-pressed="false">Atmung</button>
         </nav>
         <div class="utilities">
@@ -82,6 +84,16 @@
           <button id="fullscreen" aria-label="Vollbild" title="Vollbild" data-i="full"></button>
         </div>
       </header>
+      <div hidden id="network" role="group" aria-label="System und Orientierung">
+        <div class="glass">
+          <button id="layerAll">Alle</button>
+          <button id="layerA"></button>
+          <button id="layerB"></button>
+        </div>
+        <button id="reference" class="glass" data-i="layers" title="Skelett zur Orientierung einblenden">
+          <span>Skelett</span>
+        </button>
+      </div>
       <div hidden id="previews" role="group" aria-label="Direkt ins Detail">
         <span>Im Detail</span>
       </div>

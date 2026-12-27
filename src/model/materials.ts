@@ -28,6 +28,9 @@ export const materials = {
   colon: 0xbf7169,
   kidney: 0xb34a4e,
   urinary: 0xefbd7a,
+  nerve: 0xffd05b,
+  spinal: 0xffe6a3,
+  autonomic: 0xf39a42,
 };
 export type Finish = keyof typeof materials;
 

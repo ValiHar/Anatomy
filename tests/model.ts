@@ -4,7 +4,9 @@ import { gunzipSync } from 'node:zlib';
 import { Box3, Mesh, Vector3 } from 'three';
 import { catalog, groups, parts, meshIds, sourceId, views, type Route } from '../src/model/catalog.ts';
 import { decodeGeometry } from '../src/viewer/decode.ts';
-import { includesPart } from '../src/viewer/navigation.ts';
+import { includesPart, isNetwork } from '../src/viewer/navigation.ts';
+import { spread } from '../src/viewer/explode.ts';
+import { vesselFiles } from '../scripts/vessel-files.ts';
 import { move, inhale } from '../src/viewer/motion.ts';
 
 const compressed = readFileSync('assets/geometry.gz');
@@ -15,6 +17,13 @@ assert.deepEqual(Object.keys(geometry), meshIds);
 assert.equal(new Set(meshIds).size, parts.length);
 const sources = parts.flatMap((p) => p.sources.map(sourceId));
 assert.equal(new Set(sources).size, sources.length, 'Source file used twice');
+const vesselObjects = Object.values(vesselFiles).flat();
+assert.equal(new Set(vesselObjects).size, vesselObjects.length, 'Repeated vessel surface');
+const vesselSources = parts
+  .filter((p) => groups[p.group][1] === 'blut')
+  .flatMap((p) => p.sources.map(String))
+  .filter((id) => !id.startsWith('V-'));
+assert.deepEqual(new Set(Object.keys(vesselFiles)), new Set(vesselSources));
 const whole = new Box3();
 let triangles = 0;
 for (const p of parts) {
@@ -42,14 +51,16 @@ assert(geometry.herz.boundingBox!.getCenter(new Vector3()).x > 0);
 assert(geometry.leber.boundingBox!.getCenter(new Vector3()).x < 0);
 
 const mesh = new Mesh();
+const meshes = Object.fromEntries(parts.map((p) => [p.id, new Mesh(geometry[p.id])]));
 let poses = 0;
 for (const route of [...Object.keys(views), ...Object.keys(groups)] as Route[]) {
   const active = parts.filter((p) => includesPart(route, p));
   assert(active.length > 1, route);
+  const offsets = isNetwork(route) ? spread(active, meshes) : null;
   const boxes = new Map<string, Box3>();
   for (const p of active) {
     for (let i = 0; i <= 100; i++) {
-      move(mesh, p, route, i / 100);
+      move(mesh, p, route, i / 100, offsets?.[p.id]);
       assert(mesh.position.toArray().every(Number.isFinite), route + '/' + p.id);
       assert(
         mesh.scale.toArray().every((s) => s > 0 && s < 1.2),

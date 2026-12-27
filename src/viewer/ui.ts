@@ -19,6 +19,10 @@ type Control =
   | 'openInside'
   | 'colors'
   | 'cutaway'
+  | 'layerAll'
+  | 'layerA'
+  | 'layerB'
+  | 'reference'
   | 'tag'
   | 'labelSettings'
   | 'play'
@@ -45,6 +49,7 @@ type Control =
   | 'home';
 type Block =
   | 'app'
+  | 'network'
   | 'labels'
   | 'labelTools'
   | 'labelOptions'

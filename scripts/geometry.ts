@@ -5,41 +5,73 @@ import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { parts, sourceId, groups, type Part } from '../src/model/catalog.ts';
 import { materials, tissue } from '../src/model/materials.ts';
 import { bake } from './bake.ts';
+import { pathGeometry } from './paths.ts';
+import { vesselFiles } from './vessel-files.ts';
 
 const archive = (detail: boolean) => 'BodyParts3D_3.0_obj_' + (detail ? '95' : '99');
 const source = 'https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/';
+const vascular = 'isa_BP3D_4.0_obj_99';
 function fetchData(directory: string) {
   const zip = '.cache/' + directory + '.zip';
+  const v4 = directory === vascular;
+  const host = v4 ? 'https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/' : source;
   mkdirSync('.cache', { recursive: true });
   if (!existsSync(zip)) {
-    execFileSync('curl', ['-fL', '--retry', '3', source + directory + '.zip', '-o', zip + '.part'], {
+    execFileSync('curl', ['-fL', '--retry', '3', host + directory + '.zip', '-o', zip + '.part'], {
       stdio: 'inherit',
     });
     execFileSync('mv', [zip + '.part', zip]);
   }
-  execFileSync('unzip', ['-oq', zip, '-d', '.cache']);
+  execFileSync('unzip', ['-oq', zip, '-d', v4 ? '.cache/isa4' : '.cache']);
+}
+
+// Register the two releases from matching vertebrae, limb bones and toes.
+// The v4 feet are lower and turned farther out. Interpolate through the
+// ankle, knee and hip to keep adjacent segments in the same frame.
+function register(group: Part['group'], x: number, y: number, z: number) {
+  const unit = (t: number) => Math.max(0, Math.min(1, t));
+  if (group === 'beingefaesse') {
+    const ankle = unit((370 - y) / 380),
+      hip = unit((y - 370) / 440);
+    const toe = unit((60 - y) / 100);
+    return [
+      x + Math.sign(x) * (5 - hip * 6 - toe * 0.2 * (z + 36)),
+      y + 33 + 33.5 * ankle - 13 * hip,
+      z - 13 + 29 * hip + toe * (Math.abs(x) - 85) * 0.18,
+    ];
+  }
+  if (group === 'kopfgefaesse') {
+    const head = unit((y - 1380) / 105);
+    return [x * (1 - 0.05 * head), y + 12 - unit((y - 1460) / 165) * 9, z + head * (9 - z * 0.04)];
+  }
+  if (group === 'armgefaesse') return [x, y + 11.5, z - 3.5 * unit((1000 - y) / 240)];
+  return [x, y + 17, z + 1];
 }
 // BodyParts3D includes one normal per position and triangular faces. Preserve
 // the common origin, rotate Z-up into Y-up and place the chest near Z=0.
-function parse(source: string, part: Part, detail: boolean) {
+function parse(files: string[], part: Part, detail: boolean, v4: boolean) {
   const pos: number[] = [],
     norm: number[] = [],
     index: number[] = [];
-  for (const line of source.split('\n')) {
-    if (line.startsWith('v ')) {
-      const [x, y, z] = line.slice(2).trim().split(/\s+/).map(Number);
-      pos.push(x, z, -y - 100);
-    } else if (line.startsWith('vn ')) {
-      const [x, y, z] = line.slice(3).trim().split(/\s+/).map(Number);
-      norm.push(x, z, -y);
-    } else if (line.startsWith('f ')) {
-      const face = line.slice(2).trim().split(/\s+/);
-      if (face.length !== 3) throw Error('Non-triangular face in ' + part.id);
-      // The right cartilage files contain a few disconnected triangles
-      // on the contralateral side. Exclude these from this grouped mesh.
-      const indices = face.map((token) => parseInt(token, 10) - 1);
-      if (part.id === 'knorpel-r' && indices.every((i) => pos[i * 3] > 0)) continue;
-      index.push(...indices);
+  for (const file of files) {
+    const offset = pos.length / 3;
+    for (const line of read(file, 'utf8').split('\n')) {
+      if (line.startsWith('v ')) {
+        const [x, y, z] = line.slice(2).trim().split(/\s+/).map(Number);
+        if (v4) pos.push(...register(part.group, x, z, -y - 100));
+        else pos.push(x, z, -y - 100);
+      } else if (line.startsWith('vn ')) {
+        const [x, y, z] = line.slice(3).trim().split(/\s+/).map(Number);
+        norm.push(x, z, -y);
+      } else if (line.startsWith('f ')) {
+        const face = line.slice(2).trim().split(/\s+/);
+        if (face.length !== 3) throw Error('Non-triangular face in ' + part.id);
+        // The right cartilage files contain a few disconnected triangles
+        // on the contralateral side. Exclude these from this grouped mesh.
+        const indices = face.map((token) => parseInt(token, 10) - 1 + offset);
+        if (part.id === 'knorpel-r' && indices.every((i) => pos[i * 3] > 0)) continue;
+        index.push(...indices);
+      }
     }
   }
   if (
@@ -75,10 +107,17 @@ function parse(source: string, part: Part, detail: boolean) {
           : part.sources.length > 8
             ? 39000
             : 130000;
-  const target = detail
-    ? Math.min(triangles, cap)
-    : Math.min(triangles, Math.round(240 + triangles * ratio), part.id === 'herz' ? 28000 : 13000);
-  const [k] = MeshoptSimplifier.simplify(new Uint32Array(index), p, 3, target * 3, 0.026, [
+  const target = v4
+    ? detail
+      ? triangles
+      : Math.max(4, Math.min(15000, Math.floor(triangles * 0.28)))
+    : detail
+      ? Math.min(triangles, cap)
+      : Math.min(triangles, Math.round(240 + triangles * ratio), part.id === 'herz' ? 28000 : 13000);
+  // Error is relative to each mesh's longest axis. Short cerebral
+  // branches tolerate a larger fraction while keeping sub-mm detail.
+  const error = v4 ? (triangles < 100 ? 0.015 : 0.004) : 0.026;
+  const [k] = MeshoptSimplifier.simplify(new Uint32Array(index), p, 3, target * 3, error, [
     'RegularizeLight',
   ]);
   const [map, count] = MeshoptEncoder.reorderMesh(k, true, true);
@@ -99,10 +138,17 @@ function parse(source: string, part: Part, detail: boolean) {
 }
 function assemble(part: Part, detail: boolean) {
   const directory = archive(detail);
-  const meshes = part.sources.map((id) => ({
-    ...parse(read('.cache/' + directory + '/' + sourceId(id) + '.obj', 'utf8'), part, detail),
-    finish: Object.keys(materials).indexOf(tissue(id, part.finish)),
-  }));
+  const meshes = part.sources.map((id) => {
+    const v4 = vesselFiles[id];
+    const files = v4
+      ? v4.map((name) => '.cache/isa4/' + vascular + '/' + name + '.obj')
+      : ['.cache/' + directory + '/' + sourceId(id) + '.obj'];
+    const geometry =
+      typeof id === 'string' && /^[NV]-/.test(id)
+        ? pathGeometry(id, detail)
+        : parse(files, part, detail, !!v4);
+    return { ...geometry, finish: Object.keys(materials).indexOf(tissue(id, part.finish)) };
+  });
   const count = meshes.reduce((sum, g) => sum + g.positions.length / 3, 0);
   const p = new Float32Array(count * 3),
     n = new Float32Array(count * 3),
@@ -161,6 +207,7 @@ function occlusion(data: ReturnType<typeof assemble>[], models: Part[]) {
 export async function prepare(detail: boolean) {
   const directory = archive(detail);
   if (!existsSync('.cache/' + directory)) fetchData(directory);
+  if (!existsSync('.cache/isa4/' + vascular)) fetchData(vascular);
   await Promise.all([MeshoptEncoder.ready, MeshoptSimplifier.ready]);
 }
 export function encode(preview = false) {

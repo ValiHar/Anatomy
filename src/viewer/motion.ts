@@ -1,6 +1,6 @@
 import type { Part, Route, Vector } from '../model/catalog.ts';
 import { groups } from '../model/catalog.ts';
-import type { Mesh } from 'three';
+import type { Mesh, Vector3 } from 'three';
 
 // Pull the visible muscles to one side and the viscera to the other,
 // leaving the central skeleton as a landmark.
@@ -37,6 +37,9 @@ const organOffsets: Record<string, Vector> = {
 export function travel(route: Route, p: Part): Vector {
   const [x, y, z] = p.travel;
   if (route === 'uebersicht') {
+    const system = groups[p.group][1];
+    if (system === 'nerven') return [-1530, 0, 20];
+    if (system === 'blut' || p.id === 'aorta' || p.id === 'vene') return [1470, 0, 20];
     if (organOffsets[p.id]) return organOffsets[p.id];
     // Leave room for both arms between the muscular and skeletal figures.
     if (groups[p.group][1] === 'muskeln') return [-760, 0, 25];
@@ -73,8 +76,12 @@ export function travel(route: Route, p: Part): Vector {
 export function inhale(progress: number) {
   return (1 - Math.cos(2 * Math.PI * progress)) / 2;
 }
-export function move(mesh: Mesh, p: Part, route: Route, t: number) {
+export function move(mesh: Mesh, p: Part, route: Route, t: number, offset?: Vector3) {
   mesh.scale.setScalar(1);
+  if (offset) {
+    mesh.position.copy(offset).multiplyScalar(t);
+    return;
+  }
   if (route !== 'atmung') {
     mesh.position.fromArray(travel(route, p)).multiplyScalar(t);
     return;

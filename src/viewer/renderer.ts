@@ -26,6 +26,7 @@ export async function makeView(canvas: HTMLCanvasElement) {
   function attach(id: string, g: T.BufferGeometry) {
     let mat = new T.ShaderMaterial({
       uniforms: {
+        reference: { value: 0 },
         atlas: { value: tex },
         emph: { value: 0 },
         highlight: { value: new T.Vector2() },
@@ -43,13 +44,14 @@ export async function makeView(canvas: HTMLCanvasElement) {
     }
    `,
       fragmentShader: `
-    varying vec3 vN;varying float vF,vA,vEmph; uniform sampler2D atlas;uniform vec3 tint;
+    varying vec3 vN;varying float vF,vA,vEmph; uniform sampler2D atlas;uniform vec3 tint;uniform float reference;
     void main(){
       vec2 uv=normalize(vN).xy*.496+.5;uv.y=(uv.y+vF)/${nmat}.;
       vec3 c=texture2D(atlas,uv).rgb*tint*(vA*.91+.09);
       if(vEmph>0.)c=mix(c,vec3(.52,1.,.87)*(.53+c.r*.69),vEmph);
       if(vEmph<0.)c=mix(c,vec3(.07,.135,.137),-vEmph);
-      gl_FragColor=vec4(c,1.);
+      if(reference>0.)c=vec3(.105,.18,.19)+vec3(.21,.26,.27)*c.r;
+      gl_FragColor=vec4(c,reference>0.?reference:1.);
     }`,
     });
     let mesh = new T.Mesh(g, mat);
@@ -176,7 +178,7 @@ export async function makeView(canvas: HTMLCanvasElement) {
   function pick(x: number, y: number, individual: boolean) {
     ray.setFromCamera(pointer.set(x * 2 - 1, 1 - y * 2), camera);
     const hit = ray.intersectObjects(
-      scene.children.filter((o) => o.visible),
+      scene.children.filter((o) => o.visible && !parts[o.name].material.uniforms.reference.value),
       false,
     )[0];
     if (!hit) return '';

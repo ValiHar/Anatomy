@@ -71,6 +71,7 @@ function project(
       v[j + 5] = r[2] * x + r[6] * y + r[10] * z;
     }
     const emphasis = 'out' in target ? o.material.uniforms.emph.value : 0,
+      reference = 'out' in target ? o.material.uniforms.reference.value : 0,
       highlight: T.Vector2 = 'out' in target ? o.material.uniforms.highlight.value : null,
       tint: T.Vector3 = 'out' in target ? o.material.uniforms.tint.value : null;
     // Components are contiguous in the packed index buffer. Advance at
@@ -141,10 +142,15 @@ function project(
             cg += (hot - cg) * emp;
             cb += (hot * 0.87 - cb) * emp;
           }
+          if (reference) {
+            cb = 48 + cr * 0.27;
+            cg = 46 + cr * 0.26;
+            cr = 27 + cr * 0.21;
+          }
           out[4 * l] = cr;
           out[4 * l + 1] = cg;
           out[4 * l + 2] = cb;
-          out[4 * l + 3] = 255;
+          out[4 * l + 3] = reference ? 255 * reference : 255;
         }
       }
     }
@@ -157,9 +163,11 @@ export function surfaceLabels(
   cam: T.OrthographicCamera,
   width: number,
   height: number,
-  { individual = false, top = 0, bottom = height } = {},
+  { individual = false, fine = false, top = 0, bottom = height } = {},
 ) {
-  const scale = Math.min(0.55, 480 / Math.max(width, height));
+  const scale = fine
+    ? Math.min(1, 900 / Math.max(width, height))
+    : Math.min(0.55, 480 / Math.max(width, height));
   const w = Math.ceil(width * scale),
     h = Math.ceil(height * scale);
   const owner = new Uint16Array(w * h);
@@ -208,7 +216,29 @@ export function surfaceLabels(
   }
   const coords = new Map<Part, [number, number]>();
   for (const s of stats.sort((a, b) => b.n - a.n)) {
-    if (s.n >= 12) coords.set(s.p, [(s.px * width) / w, (s.py * height) / h]);
+    if (s.n >= (fine ? 5 : 12)) coords.set(s.p, [(s.px * width) / w, (s.py * height) / h]);
   }
-  return coords;
+  // A vessel can be narrower than a CSS pixel. Reuse the visible surface
+  // buffer for near misses, so a tap cannot select an obscured structure.
+  function nearby(x: number, y: number, radius: number) {
+    const u = x * w,
+      v = y * h;
+    const dx = Math.ceil((radius * w) / width),
+      dy = Math.ceil((radius * h) / height);
+    let best = radius * radius,
+      id = 0;
+    for (let j = Math.max(0, Math.floor(v) - dy); j <= Math.min(h - 1, Math.floor(v) + dy); j++) {
+      for (let i = Math.max(0, Math.floor(u) - dx); i <= Math.min(w - 1, Math.floor(u) + dx); i++) {
+        const hit = owner[j * w + i];
+        if (!hit) continue;
+        const d = (((i + 0.5 - u) * width) / w) ** 2 + (((j + 0.5 - v) * height) / h) ** 2;
+        if (d < best) {
+          best = d;
+          id = hit;
+        }
+      }
+    }
+    return targets[id - 1]?.id ?? '';
+  }
+  return { coords, nearby: fine ? nearby : undefined };
 }

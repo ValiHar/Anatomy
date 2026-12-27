@@ -1,10 +1,26 @@
 # Anatomie · Interaktiver 3D-Atlas
 
-[Modell öffnen](https://valihar.github.io/Anatomy/) · [Skelett](https://valihar.github.io/Anatomy/#skelett) · [Muskeln](https://valihar.github.io/Anatomy/#muskeln) · [Organe](https://valihar.github.io/Anatomy/#organe) · [Atmung](https://valihar.github.io/Anatomy/#atmung)
+[Modell öffnen](https://valihar.github.io/Anatomy/) · [Skelett](https://valihar.github.io/Anatomy/#skelett) · [Muskeln](https://valihar.github.io/Anatomy/#muskeln) · [Organe](https://valihar.github.io/Anatomy/#organe) · [Nerven](https://valihar.github.io/Anatomy/#nerven) · [Kreislauf](https://valihar.github.io/Anatomy/#blut) · [Atmung](https://valihar.github.io/Anatomy/#atmung)
 
-Der Atlas startet in der Vorderansicht mit allen 690 Teilmodellen in Körperlage. Muskeln bedecken beide Körperhälften, das Skelett und die inneren Organe liegen darunter. Das Schichtensymbol öffnet die **Schnittansicht** mit freiem Blick auf Herz, Lunge und die Knochen der linken Körperhälfte. Ein weiterer Klick zeigt wieder den ganzen Körper. Rechts und links bezeichnen immer die Seiten des dargestellten Menschen.
+Der Atlas startet in der Vorderansicht mit allen 1.047 Teilmodellen in Körperlage. Unter den Muskeln liegen das Skelett, die Organe und ein Großteil der Nerven und Gefäße. Das Schichtensymbol öffnet die **Schnittansicht** mit freiem Blick auf Herz, Lunge und die Knochen der linken Körperhälfte. Ein weiterer Klick zeigt wieder den ganzen Körper. Rechts und links bezeichnen immer die Seiten des dargestellten Menschen.
 
 [![Übersicht des menschlichen Körpers mit deutschen und lateinischen Beschriftungen](docs/anatomie.jpg)](https://valihar.github.io/Anatomy/)
+
+## Nerven und Blutkreislauf
+
+In beiden Ansichten kannst du über **Skelett** die Knochen als Orientierung einblenden. Sie liegen in der Darstellung immer hinter den farbigen Strukturen und blenden sich beim Auseinanderziehen aus. Über **Alle** kehrst du zum gesamten System zurück.
+
+### Nervensystem
+
+Unter [Nerven](https://valihar.github.io/Anatomy/#nerven) stehen 200 Teilmodelle zur Auswahl. **Zentral** zeigt Gehirn, Sehbahn und Rückenmark. **Peripher** zeigt die übrigen Hirnnerven, die 31 Spinalnervenpaare, Nervengeflechte und ausgewählte Äste bis zu den Fingern und Zehen. Die neu gezeichneten Nervenbahnen sind schematisch. Untersuche zum Beispiel den [linken Halsnerv C7](https://valihar.github.io/Anatomy/#nerven/N-C7-l), die [Arm- und Handnerven](https://valihar.github.io/Anatomy/#armnerven) oder den [rechten Ischiasnerv](https://valihar.github.io/Anatomy/#nerven/ischias-r).
+
+[![Nervensystem mit Rückenmark, Arm- und Beinnerven vor dem Skelett](docs/nerven.jpg)](https://valihar.github.io/Anatomy/#nerven)
+
+### Herz und Blutgefäße
+
+Im [Kreislauf](https://valihar.github.io/Anatomy/#blut) kannst du 291 Teilmodelle erkunden und **Arterien** oder **Venen** einzeln anzeigen. Folge den Gefäßen vom Herzen in den [Kopf](https://valihar.github.io/Anatomy/#kopfgefaesse), die [Arme](https://valihar.github.io/Anatomy/#armgefaesse) und die [Beine](https://valihar.github.io/Anatomy/#beingefaesse). Rot steht für sauerstoffreiches, Blau für sauerstoffarmes Blut. Die Lungenarterien sind deshalb blau und die Lungenvenen rot. Die Herzkranzarterien sind gesondert hervorgehoben.
+
+[![Kreislauf mit Herz, Arterien und Venen](docs/kreislauf.jpg)](https://valihar.github.io/Anatomy/#blut)
 
 ## Beschriftungen
 
@@ -31,7 +47,7 @@ Fahre mit der Maus über das Modell, um auch Strukturen ohne eigene Linie zu erk
 
 ## Drei Wege ins Modell
 
-- Ziehe in der [Übersicht](https://valihar.github.io/Anatomy/) den **Explosionsgrad** nach rechts. Muskeln und Organe rücken zu beiden Seiten des Skeletts auseinander. Unter **Muskeln** bleibt das Skelett im Zentrum, während sich die einzelnen Muskelgruppen lösen.
+- Ziehe in der [Übersicht](https://valihar.github.io/Anatomy/) den **Explosionsgrad** nach rechts. Muskeln und Organe rücken zu beiden Seiten des Skeletts auseinander. Nerven und Blutgefäße wandern nach außen. Unter **Muskeln** bleibt das Skelett im Zentrum, während sich die einzelnen Muskelgruppen lösen.
 - Öffne [Organe](https://valihar.github.io/Anatomy/#organe) und trenne die Strukturen vollständig. Zwischen den Lungenflügeln erkennst du Bronchien und Lungengefäße. Wähle das [Herz](https://valihar.github.io/Anatomy/#herz) einzeln aus, um die Herzkranzgefäße von allen Seiten zu betrachten.
 - In der Ansicht [Atmung](https://valihar.github.io/Anatomy/#atmung) steuert der Regler einen Atemzug. Bei 50 % ist die Einatmung abgeschlossen. Bei 100 % ist die Ausgangslage wieder erreicht. Mit **Abspielen** wiederholst du den Zyklus.
 
@@ -54,15 +70,15 @@ Fahre mit der Maus über das Modell, um auch Strukturen ohne eigene Linie zu erk
 
 ## Modell und Grenzen
 
-In 17 Haupt- und Regionalansichten stehen 150 Strukturen und Gruppen zur Auswahl. 81 davon lassen sich weiter zerlegen. Insgesamt sind **690 Teilmodelle** einzeln anwählbar. Einige Quelldateien stellen einen Verbund dar, etwa mehrere kleine Gefäße. Ein Teilmodell entspricht daher nicht immer einer einzelnen anatomischen Struktur.
+In 28 Haupt- und Regionalansichten stehen 329 Strukturen und Gruppen zur Auswahl. 127 davon lassen sich weiter zerlegen. Insgesamt sind **1.047 Teilmodelle** einzeln anwählbar. Einige Quelldateien stellen einen Verbund dar, etwa mehrere kleine Gefäße. Ein Teilmodell entspricht daher nicht immer einer einzelnen anatomischen Struktur.
 
-Das eingebettete Modell umfasst 1.397.264 Dreiecke. Online lädt jede Nahansicht nur die zugehörigen feineren Oberflächen. Sobald die Daten verfügbar sind, erscheint **HD**. Alle 150 Detaildateien zusammen umfassen 15.627.704 Dreiecke. Die Kamera lässt sich bis auf das Zehnfache der eingepassten Ansicht vergrößern.
+Das eingebettete Modell umfasst 1.824.382 Dreiecke. Online lädt jede Nahansicht nur die zugehörigen feineren Oberflächen. Sobald die Daten verfügbar sind, erscheint **HD**. Alle 329 Detaildateien zusammen umfassen 17.465.500 Dreiecke. Die Kamera lässt sich bis auf das Zehnfache der eingepassten Ansicht vergrößern.
 
 [![Großhirn mit farblich getrennten Hirnwindungen](docs/grosshirn.jpg)](https://valihar.github.io/Anatomy/#grosshirn)
 
-Das Modell zeigt eine Auswahl der Anatomie eines Erwachsenen. Beispielsweise fehlen die Aortenklappe, viele kleinere Gefäße und große Teile des peripheren Nervensystems. Die Innenansichten blenden äußere Teile aus. Oberflächen sind vereinfacht, Farben und Explosionsabstände schematisch. Die Atembewegung skaliert und verschiebt Lunge, Atemwege und Zwerchfell. Der Atlas eignet sich nicht für medizinische Entscheidungen.
+Das Modell zeigt eine Auswahl der Anatomie eines Erwachsenen. Beispielsweise fehlen die Aortenklappe, Kapillarnetze und viele kleine Gefäß- und Nervenäste. Die Gefäße zeigen keinen Blutfluss. Rückenmark, Nervenbahnen und einige Kopf- und Halsgefäße sind schematisch gezeichnet. Verläufe und Durchmesser sind vereinfacht. Zwischen Teilmodellen können Lücken oder Überschneidungen auftreten. Die Innenansichten blenden äußere Teile aus. Oberflächen sind vereinfacht, Farben und Explosionsabstände schematisch. Die Atembewegung skaliert und verschiebt Lunge, Atemwege und Zwerchfell. Der Atlas eignet sich nicht für medizinische Entscheidungen.
 
-**BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.** Die Geometrie stammt aus [BodyParts3D 3.0](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/). Die [Lizenzhinweise und Änderungen](Lizenzen/BodyParts3D.md) erläutern die Bearbeitung unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Die einzelnen Modell-IDs stehen in den Detailfenstern. Die Zuordnung folgt der [Teileliste des Anbieters](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/parts_list_e.txt). Fachlicher Überblick und weiterführende Literatur in [OpenStax, Anatomy and Physiology 2e](https://openstax.org/details/books/anatomy-and-physiology-2e).
+**BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.** Der Atlas kombiniert [BodyParts3D 3.0](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/) mit Gefäßen aus [BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html) und selbst modellierten Verläufen. Die [Lizenzhinweise und Änderungen](Lizenzen/BodyParts3D.md) erläutern die Bearbeitung unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Die einzelnen Modell-IDs stehen in den Detailfenstern. Die Zuordnung folgt der [Teileliste des Anbieters](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/parts_list_e.txt). Zum Nachlesen in OpenStax, Anatomy and Physiology 2e · [Peripheres Nervensystem](https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system) · [Blutkreislauf](https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways).
 
 Die Bedienung, die Kamera, die Geometriekompression, die vorberechnete Verschattung, der Software-Renderer und der HTML-Build basieren auf dem Projekt [BMW B48](https://github.com/ValiHar/BMW-B48). Die Hinweise zu Three.js, Montserrat, esbuild und meshoptimizer stehen in [Lizenzen](Lizenzen/).
 
@@ -77,8 +93,8 @@ npm run build
 ```
 
 - `npm run build` bündelt Viewer, Schriften und die gespeicherte Geometrie zu einer eigenständigen HTML-Datei.
-- `npm run build:model` lädt beim ersten Mal das OBJ-Archiv in `.cache/`, vereinfacht die Geometrie, berechnet die Verschattung und baut die Seite neu. Dafür werden curl, unzip und ein C++17-Compiler benötigt. Unter Linux lässt sich OpenMP mit `OPENMP=0` abschalten.
-- `npm run build:detail` erzeugt die feineren Geometrien in `dist/detail/` aus dem zweiten OBJ-Archiv und aktualisiert die Dateiversionen im Viewer. Nach Änderungen an Reihenfolge, Zuordnung oder Materialien zuerst `npm run build:model`, dann `npm run build:detail` ausführen.
+- `npm run build:model` lädt beim ersten Mal die OBJ-Archive der Versionen 3.0 und 4.0 in `.cache/`, richtet die Gefäße am Skelett aus, erzeugt die [schematischen Verläufe](scripts/paths.ts), vereinfacht die Geometrie, berechnet die Verschattung und baut die Seite neu. Dafür werden curl, unzip und ein C++17-Compiler benötigt. Unter Linux lässt sich OpenMP mit `OPENMP=0` abschalten.
+- `npm run build:detail` erzeugt die feineren Geometrien in `dist/detail/` und aktualisiert die Dateiversionen im Viewer. Dafür werden das feinere 3.0-Archiv, die 4.0-Oberflächen ohne weitere Polygonreduktion und dichter abgetastete Kurven verwendet. Nach Änderungen an Kurven, Reihenfolge, Zuordnung oder Materialien zuerst `npm run build:model`, dann `npm run build:detail` ausführen.
 - `python3 -m http.server 4182 --bind 127.0.0.1 --directory dist` stellt beide Auflösungen für einen lokalen Test unter `http://127.0.0.1:4182/` bereit.
 - `npm run build:preview` erzeugt eine Vorschau in `.cache/preview/` ohne vorberechnete Verschattung.
 - `npm run check` prüft Typen, Lint-Regeln, Formatierung, den Geometriedecoder, die Körperseiten, die Zuordnung und Platzierung der Beschriftungen, getrennte Teile in der Vorderansicht, den Atemzyklus, Suchbegriffe und Direktlinks.

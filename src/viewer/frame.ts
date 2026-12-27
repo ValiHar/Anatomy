@@ -1,10 +1,10 @@
 import { Vector3 as V, type OrthographicCamera } from 'three';
-import { type Part, type Vector } from '../model/catalog.ts';
+import { parts, groups, type Part, type Vector } from '../model/catalog.ts';
 import { surfaceLabels } from './raster.ts';
 import { spread } from './explode.ts';
 import { move } from './motion.ts';
 import type { Parts } from './renderer.ts';
-import type { Navigation, Panel } from './navigation.ts';
+import { isNetwork, type Navigation, type Panel } from './navigation.ts';
 import { $ } from './ui.ts';
 
 // Alternate display colours make adjacent bones and convolutions legible.
@@ -17,6 +17,7 @@ const palette: Vector[] = [
   [1, 0.95, 0.99],
   [0.85, 1.05, 0.84],
 ];
+const skeleton = parts.filter((p) => groups[p.group][1] === 'skelett');
 export interface Frame {
   W: number;
   H: number;
@@ -29,6 +30,7 @@ export interface Frame {
   landscape: boolean;
   stacked: boolean;
   coords: Map<Part, [number, number]>;
+  nearby: ReturnType<typeof surfaceLabels>['nearby'];
 }
 export function frameModel(
   nav: Navigation,
@@ -48,17 +50,27 @@ export function frameModel(
     maxX = -Infinity,
     maxY = -Infinity;
   const visible = nav.visible;
-  const offsets = nav.assembly && progress ? spread(visible, meshes) : null;
-  for (const mesh of Object.values(meshes)) mesh.visible = false;
+  const offsets =
+    (nav.assembly || (!nav.alone && isNetwork(nav.route))) && progress ? spread(visible, meshes) : null;
+  const reference = nav.network && nav.pose.reference && !mode && progress < 0.15;
+  for (const mesh of Object.values(meshes)) {
+    mesh.visible = false;
+    mesh.material.uniforms.reference.value = 0;
+  }
   const corner = new V();
-  for (const p of visible) {
+  for (const p of reference ? [...visible, ...skeleton] : visible) {
     const mesh = meshes[p.id];
     mesh.visible = true;
-    if (nav.alone) {
+    const context = reference && groups[p.group][1] === 'skelett';
+    if (context) {
+      mesh.scale.setScalar(1);
+      mesh.position.set(0, 0, 0);
+      mesh.material.uniforms.reference.value = 1 - progress / 0.15;
+    } else if (nav.alone) {
       mesh.scale.setScalar(1);
       mesh.position.set(0, 0, 0);
       if (offsets) mesh.position.copy(offsets[p.id]).multiplyScalar(progress);
-    } else move(mesh, p, nav.route, progress);
+    } else move(mesh, p, nav.route, progress, offsets?.[p.id]);
     const tint: V = mesh.material.uniforms.tint.value;
     if (nav.assembly && nav.pose.colors) tint.fromArray(palette[mesh.userData.order % palette.length]);
     else tint.setScalar(1);
@@ -77,6 +89,7 @@ export function frameModel(
     // In orthographic projection a shift along the view ray leaves every
     // pixel in place. Bring an occluded search hit in front of its context.
     if (focus && !nav.single) mesh.position.addScaledVector(dir, 3000);
+    if (context) mesh.position.addScaledVector(dir, -3000);
   }
   const W = $('app').clientWidth,
     H = $('app').clientHeight;
@@ -88,6 +101,7 @@ export function frameModel(
     rightEdge = drawer ? $('panel').offsetLeft - pad : W - pad;
   const top =
     $('header').offsetHeight +
+    ($('network').hidden ? 0 : $('network').offsetHeight + (mobile ? 5 : 10)) +
     (mobile && !$('previews').hidden ? $('previews').offsetHeight : 0) +
     (!$('focusBar').hidden
       ? $('focusBar').offsetHeight + (landscape ? 9 : mobile ? 14 : 23)
@@ -128,14 +142,15 @@ export function frameModel(
   camera.bottom = -camera.top;
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld(true);
-  const coords: Frame['coords'] =
+  const { coords, nearby } =
     showLabels && (!moving || nav.breathing)
       ? surfaceLabels(visible, meshes, camera, W, H, {
           individual: nav.individualLabels,
+          fine: isNetwork(nav.route),
           top: top + (stacked ? 54 : 4),
           bottom: bottom - (stacked ? 54 : 4),
         })
-      : new Map();
+      : { coords: new Map<Part, [number, number]>(), nearby: undefined };
   const width = (maxX - minX) * scale;
   Object.assign($('shade').style, {
     left: midX + 'px',
@@ -143,5 +158,5 @@ export function frameModel(
     width: Math.min(W, width * (nav.alone ? 0.86 : 0.72)) + 'px',
     height: (nav.alone ? 49 : 41) + 'px',
   });
-  return { W, H, top, bottom, midX, midY, width, mobile, landscape, coords, stacked };
+  return { W, H, top, bottom, midX, midY, width, mobile, landscape, coords, nearby, stacked };
 }

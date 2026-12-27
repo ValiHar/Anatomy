@@ -1,9 +1,9 @@
 import { lookup as catalog, interiors } from '../model/components.ts';
-import { views, nameOf, type Route, type View, type Group } from '../model/catalog.ts';
+import { views, nameOf, type Layer, type Route, type View, type Group } from '../model/catalog.ts';
 import { search } from '../model/search.ts';
 import { bindCamera } from './camera.ts';
 import { initDocument } from './document.ts';
-import { frameModel } from './frame.ts';
+import { frameModel, type Frame } from './frame.ts';
 import { labels, labelControls, hint } from './labels.ts';
 import { Navigation, fragment, parse, parent, tab, title, isGroup, type Panel } from './navigation.ts';
 import { makeView } from './renderer.ts';
@@ -35,6 +35,7 @@ async function begin() {
     repaint = false,
     timer: number | undefined;
   let hoverPoint: [number, number] | null = null;
+  let nearby: Frame['nearby'];
   function setHot(id: string) {
     if (!id) $('hint').hidden = true;
     if (hot === id) return;
@@ -59,7 +60,7 @@ async function begin() {
     schedule,
     pick(x, y) {
       if (mode === 'list' || mode === 'about') return close();
-      const id = pick(x, y, precise());
+      const id = pick(x, y, precise()) || nearby?.(x, y, matchMedia('(pointer:coarse)').matches ? 7 : 3);
       if (!id || selected === id) close();
       else selectPart(id);
     },
@@ -70,6 +71,7 @@ async function begin() {
     },
   });
   function schedule(fast = false) {
+    nearby = undefined;
     dirty = true;
     if (fast) {
       hoverPoint = null;
@@ -120,6 +122,7 @@ async function begin() {
       pose.progress > 0.08 || pose.zoom > 1.3 || Math.abs(pose.panX) > 60,
     );
     const viewport = frameModel(nav, parts, camera, mode, selected, moving);
+    nearby = viewport.nearby;
     const pct = Math.round(pose.progress * 100);
     slider.value = String(pct);
     $('pct').value = pct + ' %';
@@ -166,6 +169,14 @@ async function begin() {
     stop();
     schedule(true);
   }
+  function setLayer(layer: Layer) {
+    if (pose.layer === layer) return;
+    stop();
+    pose.progress = 0;
+    pose.layer = layer;
+    controls.fit();
+    update();
+  }
   function update() {
     const { route, alone } = nav,
       current = tab(route),
@@ -177,6 +188,17 @@ async function begin() {
       else $(key).removeAttribute('aria-current');
     }
     document.title = (alone ? nameOf(catalog[alone]) : title(route)) + ' · Anatomie 3D';
+    $('network').hidden = !nav.network || !!mode;
+    if (nav.network) {
+      const nerves = route === 'nerven';
+      $('layerA').textContent = nerves ? 'Zentral' : 'Arterien';
+      $('layerB').textContent = nerves ? 'Peripher' : 'Venen';
+      $('layerAll').setAttribute('aria-pressed', String(pose.layer === 'all'));
+      $('layerA').setAttribute('aria-pressed', String(pose.layer === (nerves ? 'central' : 'arteries')));
+      $('layerB').setAttribute('aria-pressed', String(pose.layer === (nerves ? 'peripheral' : 'veins')));
+      $('reference').setAttribute('aria-pressed', String(pose.reference));
+      $('reference').title = pose.reference ? 'Skelett ausblenden' : 'Skelett zur Orientierung einblenden';
+    }
     $('previews').hidden = route !== 'uebersicht' || !!alone || !!mode;
     $('focusBar').hidden = (!isGroup(route) && !alone) || !!mode;
     $('familyName').textContent = alone ? nameOf(catalog[alone]) : title(route);
@@ -373,6 +395,15 @@ async function begin() {
     thumbnail(id, thumb, yaw);
   }
   for (const key of Object.keys(views) as View[]) $(key).onclick = () => go(key);
+  $('layerAll').onclick = () => setLayer('all');
+  $('layerA').onclick = () => setLayer(nav.route === 'nerven' ? 'central' : 'arteries');
+  $('layerB').onclick = () => setLayer(nav.route === 'nerven' ? 'peripheral' : 'veins');
+  $('reference').onclick = () => {
+    stop();
+    pose.progress = 0;
+    pose.reference = !pose.reference;
+    update();
+  };
   $('family').onclick = () => (nav.alone ? go(nav.route, nav.backTo) : go(parent(nav.route)));
   $('return').onclick = () => go(nav.route, nav.backTo);
   $('pieces').onclick = () => showMenu();

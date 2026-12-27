@@ -1,7 +1,9 @@
 import { parts, catalog, sourceId, type Part } from './catalog.ts';
 import { tissue } from './materials.ts';
+import { nerveTerms } from './nerves.ts';
+import { vesselTerms } from './vessels.ts';
 
-// All terms refer to the 3.0 source files. Map by ID, not mirror order.
+// Map by source ID, not mirror order.
 // Several left-hand phalanges, teeth and brain regions have irregular IDs.
 type Source = number | string;
 type Side = Part['side'];
@@ -605,6 +607,7 @@ term(
 );
 term(14544, 'Mastdarm', 'Rectum');
 
+for (const [source, title, latin, side] of [...nerveTerms, ...vesselTerms]) term(source, title, latin, side);
 export const components: Record<string, Part[]> = {};
 export const lookup: Record<string, Part> = { ...catalog };
 for (const parent of parts) {

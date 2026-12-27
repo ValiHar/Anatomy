@@ -1,5 +1,15 @@
 import { lookup, components, interiors } from '../model/components.ts';
-import { groups, views, parts, type Group, type Route, type View, type Part } from '../model/catalog.ts';
+import {
+  groups,
+  views,
+  parts,
+  layerOf,
+  type Layer,
+  type Group,
+  type Route,
+  type View,
+  type Part,
+} from '../model/catalog.ts';
 
 export const angles = [
   { name: 'Vorderansicht', yaw: 0, pitch: 0 },
@@ -20,6 +30,8 @@ export function initialPose() {
     panY: 0,
     labels: true,
     labelMode: 'auto' as LabelMode,
+    layer: 'all' as Layer,
+    reference: true,
     progress: 0,
     colors: false,
     cutaway: false,
@@ -36,9 +48,15 @@ export function includesPart(route: Route, part: Part): boolean {
   if (route === 'uebersicht') return true;
   if (part.parentId) return includesPart(route, lookup[part.parentId]);
   const system = groups[part.group][1];
+  if (route === 'nerven' && part.group === 'gehirn') return true;
+  if (route === 'blut' && part.group === 'kreislauf') return true;
   if (route === 'muskeln' && system === 'skelett') return true;
   if (route === 'atmung') return part.group === 'atemwege';
   return route === system || route === part.group;
+}
+export function isNetwork(route: Route) {
+  const view = tab(route);
+  return view === 'nerven' || view === 'blut';
 }
 
 // The optional cutaway opens the chest and exposes the left skeleton.
@@ -85,6 +103,9 @@ export class Navigation {
   get breathing() {
     return this.route === 'atmung' && !this.alone;
   }
+  get network() {
+    return !this.alone && (this.route === 'nerven' || this.route === 'blut');
+  }
   get scope() {
     return this.alone || this.route;
   }
@@ -92,7 +113,11 @@ export class Navigation {
     return lookup[this.alone]?.parentId ?? '';
   }
   get removed() {
-    const key = this.pose.cutaway ? 'schnitt' : this.scope;
+    const key = this.pose.cutaway
+      ? 'schnitt'
+      : this.network
+        ? this.scope + '/' + this.pose.layer
+        : this.scope;
     if (!this.hidden.has(key)) this.hidden.set(key, new Set());
     return this.hidden.get(key)!;
   }
@@ -113,7 +138,12 @@ export class Navigation {
     if (this.single) return [lookup[this.alone]];
     const choices = this.assembly ?? parts.filter((p) => includesPart(this.route, p));
     const removed = this.removed;
-    return choices.filter((p) => !removed.has(p.id) && (!this.pose.cutaway || inCutaway(p)));
+    return choices.filter(
+      (p) =>
+        !removed.has(p.id) &&
+        (!this.pose.cutaway || inCutaway(p)) &&
+        (!this.network || this.pose.layer === 'all' || this.pose.layer === layerOf(p)),
+    );
   }
   visit(route: Route, alone = '', reset = false) {
     if (reset) {

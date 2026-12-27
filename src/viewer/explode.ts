@@ -1,11 +1,10 @@
-import { Box3, Vector3 } from 'three';
+import { Box3, Vector3, type Mesh } from 'three';
 import type { Part } from '../model/catalog.ts';
-import type { Parts } from './renderer.ts';
 
 // Lay out the components at their original scale. Fit rows to the actual
 // dimensions, keeping upper structures above lower ones and left/right order
 // within a row. Interpolate from the shared anatomical origin, not mesh pivots.
-export function spread(children: Part[], meshes: Parts) {
+export function spread(children: Part[], meshes: Record<string, Mesh>) {
   const box = new Box3();
   const items = children
     .map((p) => {

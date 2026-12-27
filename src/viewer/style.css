@@ -343,6 +343,42 @@ kbd {
   border-radius: 5px;
   color: var(--muted);
 }
+#network {
+  position: absolute;
+  top: calc(var(--header) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+#network > div {
+  display: flex;
+  padding: 3px;
+}
+#network button {
+  padding: 0 15px;
+  min-height: 32px;
+  font-size: 13px;
+  color: var(--muted);
+}
+#network button:hover {
+  color: var(--blush);
+}
+#network button[aria-pressed='true'] {
+  color: var(--accent);
+  background-color: #589a8940;
+}
+#network #reference {
+  gap: 7px;
+  background-color: #111f23de;
+}
+#network #reference[aria-pressed='true'] {
+  border-color: #88ccbc66;
+}
+#reference svg {
+  width: 17px;
+  height: 17px;
+}
 #focusBar {
   position: absolute;
   top: calc(var(--header) + 13px);

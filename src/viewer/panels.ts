@@ -21,7 +21,7 @@ export function menu(assembly = '') {
   ${components[assembly] ? `<div class="section"><h3>${nameOf(lookup[assembly])} · ${components[assembly].length} Teile</h3></div><div class="components">${rows(components[assembly])}</div>` : ''}
   <div class="section"><h3>Direkt ins Detail</h3></div>
   <div class="shortcuts">${['schaedel', 'herz', 'grosshirn', 'gesicht', 'hals', 'handwurzel-r'].map((id) => `<button data-zoom="${id}">${lookup[id].title} <small>${components[id].length}</small></button>`).join('')}</div>
-  ${(['skelett', 'muskeln', 'organe'] as const)
+  ${(['skelett', 'muskeln', 'organe', 'nerven', 'blut'] as const)
     .map(
       (section) =>
         '<div class="section"><h3>' +
@@ -42,7 +42,9 @@ function link(href: string, name: string) {
   return `<a href="${href}" target="_blank" rel="noopener noreferrer">${name} ↗</a>`;
 }
 export function details(p: Part, alone: boolean, canHide: boolean) {
-  const [name, , sourceChapter] = groups[p.group];
+  const [name, system, sourceChapter] = groups[p.group];
+  const schematic = p.sources.some((id) => /^[NV]-/.test(String(id)));
+  const source = schematic ? 'Atlas' : 'BodyParts3D ' + (system === 'blut' ? '4.0' : '3.0');
   const chapter = p.id === 'milz' ? 21 : sourceChapter;
   const container = p.parentId ? lookup[p.parentId] : undefined;
   const children = components[p.id];
@@ -54,6 +56,7 @@ export function details(p: Part, alone: boolean, canHide: boolean) {
   return `<div class="latin">${dot(p)}${p.latin}</div>
     ${container ? `<p class="context">${nameOf(container)}</p>` : ''}
     <p>${p.text || container?.text}</p>
+    ${schematic ? '<p class="small">Schematischer Verlauf. Lage, Verzweigungen und Durchmesser sind vereinfacht.</p>' : ''}
     <div class="actions">
       <button id="solo" class="main">${icon(alone ? 'arrow' : 'cube', 17)}${action}</button>
       ${interiors[p.id] ? '<button id="openInside">Innenansicht öffnen</button>' : ''}
@@ -66,10 +69,14 @@ export function details(p: Part, alone: boolean, canHide: boolean) {
     </div>
     ${children ? `<h3>${children.length} Einzelteile</h3><div class="components">${rows(children)}</div>` : ''}
     <p class="small">Zum Nachlesen · ${link(book + '/pages/' + chapter + '-chapter-review', 'Anatomy & Physiology, Kap. ' + chapter)}</p>
-    <details class="ids"><summary>${icon('down', 16)}BodyParts3D · Modell-IDs</summary><p class="small">${p.sources.map(sourceId).join(' · ')}</p></details>`;
+    <details class="ids"><summary>${icon('down', 16)}${source} · Modell-IDs</summary><p class="small">${p.sources.map(sourceId).join(' · ')}</p></details>`;
 }
 
-export const about = `<p>Die Übersicht zeigt den ganzen Körper mit allen modellierten Muskeln, Knochen und Organen. Über das Schichtensymbol öffnest du die Schnittansicht. Sie legt Herz, Lunge und die Knochen der linken Körperhälfte frei. Rechts und links gelten aus Sicht des dargestellten Menschen.</p>
+export const about = `<p>Die Übersicht zeigt den ganzen Körper mit allen modellierten Muskeln, Knochen, Organen, Nerven und Gefäßen. Über das Schichtensymbol öffnest du die Schnittansicht. Sie legt Herz, Lunge und die Knochen der linken Körperhälfte frei. Rechts und links gelten aus Sicht des dargestellten Menschen.</p>
+<h3>Nerven und Kreislauf</h3>
+<p>Unter „Nerven“ zeigt „Zentral“ Gehirn, Sehbahn und Rückenmark. „Peripher“ zeigt Hirnnerven, die 31 Spinalnervenpaare und ausgewählte Äste. Rückenmark und Nervenverläufe sind schematisch.</p>
+<p>Unter „Kreislauf“ kannst du Arterien und Venen getrennt betrachten. Rot steht für sauerstoffreiches, Blau für sauerstoffarmes Blut. Deshalb sind die Lungenarterien blau und die Lungenvenen rot. Am Herzen sind die Herzkranzarterien farblich hervorgehoben.</p>
+<p>Das zuschaltbare Skelett dient in beiden Ansichten der Orientierung. Es liegt immer hinter den farbigen Strukturen. Beim Trennen blendet es sich aus.</p>
 <h3>Modell bedienen</h3>
 <p>Ziehe zum Drehen, halte die Umschalttaste zum Verschieben. Zoome mit dem Mausrad oder zwei Fingern. Wähle eine Beschriftung oder eine Struktur direkt im Modell aus.</p>
 <p>Mit dem Regler trennst du die Strukturen. In der Ansicht „Atmung“ durchläufst du damit einen Atemzug.</p>
@@ -81,8 +88,8 @@ export const about = `<p>Die Übersicht zeigt den ganzen Körper mit allen model
 <p>Wähle „Teile erkunden“, um eine Gruppe zu öffnen. Der Regler trennt jetzt ihre Einzelteile. Das Farbsymbol hebt Grenzen hervor. Bei Herz, Schädel und Großhirn legt die Innenansicht verdeckte Strukturen frei.</p>
 <h3>Umfang und Grenzen</h3>
 <p>${leaves.length} einzeln aufrufbare Teilmodelle eines Erwachsenen. ${Object.keys(components).length} Gruppen lassen sich zerlegen. Die Online-Nahansichten laden feinere Oberflächen nach (HD). Die Offline-Kopie enthält alle Teile in Grundauflösung.</p>
-<p>Die Auswahl ist unvollständig. Farben, Explosionsabstände und Atmung sind schematisch. Bei der Auswahl erscheinen auch verdeckte Strukturen im Vordergrund. Das Modell dient der Anschauung und eignet sich nicht für medizinische Entscheidungen.</p>
+<p>Die Auswahl ist unvollständig. Kleine Äste und Kapillarnetze fehlen. Die Gefäße zeigen keinen Blutfluss. Einige Kopf- und Halsgefäße, Farben, Explosionsabstände und Atmung sind schematisch. Bei der Auswahl erscheinen auch verdeckte Strukturen im Vordergrund. Das Modell dient der Anschauung und eignet sich nicht für medizinische Entscheidungen.</p>
 <h3>Quellen</h3>
-<p class="small">BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. ${link('https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/', 'Datensatz 3.0')} · ${link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}. Auswahl, Gruppierung, Vereinfachung, Farbgebung, Verschattung und Bewegung für diesen Atlas.</p>
+<p class="small">BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. ${link('https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/', 'Datensatz 3.0')} · ${link('https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html', 'Datensatz 4.0')} · ${link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}. Auswahl, Ausrichtung, Gruppierung, Vereinfachung, Farbgebung, Verschattung und Bewegung für diesen Atlas. Die Verläufe mit N- und V-Kennung wurden für das Modell gezeichnet.</p>
 <p class="small">Fachlicher Überblick · ${link(book + '/pages/1-introduction', 'OpenStax, Anatomy and Physiology 2e')}</p>
 <p class="small">Viewer auf Basis von ${link('https://github.com/ValiHar/BMW-B48', 'BMW B48')} · ${link('https://github.com/ValiHar/Anatomy', 'Quellcode und Lizenzen')}</p>`;

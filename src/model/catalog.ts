@@ -1,10 +1,14 @@
 import type { Finish } from './materials.ts';
+import { nerveParts } from './nerves.ts';
+import { vesselParts } from './vessels.ts';
 
 export const views = {
   uebersicht: 'Übersicht',
   skelett: 'Skelett',
   muskeln: 'Muskeln',
   organe: 'Organe',
+  nerven: 'Nerven',
+  blut: 'Kreislauf',
   atmung: 'Atmung',
 };
 export type View = keyof typeof views;
@@ -21,6 +25,15 @@ export const groups = {
   atemwege: ['Lunge und Atemwege', 'organe', 22],
   verdauung: ['Verdauungsorgane und Milz', 'organe', 23],
   harnwege: ['Nieren und Harnwege', 'organe', 25],
+  hirnnerven: ['Hirnnerven', 'nerven', 13],
+  spinal: ['Rückenmark und Spinalnerven', 'nerven', 13],
+  rumpfnerven: ['Hals- und Rumpfnerven', 'nerven', 13],
+  armnerven: ['Arm- und Handnerven', 'nerven', 13],
+  beinnerven: ['Bein- und Fußnerven', 'nerven', 13],
+  kopfgefaesse: ['Kopf- und Hirngefäße', 'blut', 20],
+  rumpfgefaesse: ['Rumpfgefäße', 'blut', 20],
+  armgefaesse: ['Arm- und Handgefäße', 'blut', 20],
+  beingefaesse: ['Bein- und Fußgefäße', 'blut', 20],
 } as const;
 export type Group = keyof typeof groups;
 export type Route = View | Group;
@@ -39,7 +52,7 @@ export interface Part {
   parentId?: string;
 }
 const entries: Part[] = [];
-// All source numbers refer to the BodyParts3D 3.0 FMA filenames. Distances
+// Source numbers in this file refer to BodyParts3D 3.0 FMA filenames. Distances
 // are illustrative offsets in mm, applied only in exploded views.
 function add(
   group: Group,
@@ -1148,10 +1161,24 @@ add(
   [1, -445, 15],
 );
 
+entries.push(...nerveParts, ...vesselParts);
 export const catalog: Record<string, Part> = Object.fromEntries(entries.map((p) => [p.id, p]));
 export const parts = entries;
+export type Layer = 'all' | 'central' | 'peripheral' | 'arteries' | 'veins';
+export function layerOf(p: Part): Layer {
+  if (p.parentId) return layerOf(catalog[p.parentId]);
+  if (p.group === 'gehirn' || p.id === 'rueckenmark') return 'central';
+  if (groups[p.group][1] === 'nerven') return 'peripheral';
+  // The pulmonary vessels are coloured by oxygenation, not vessel type.
+  if (p.id === 'lungenarterie') return 'arteries';
+  if (p.id === 'lungenvene') return 'veins';
+  if (groups[p.group][1] === 'blut' || p.group === 'kreislauf')
+    return p.finish === 'artery' ? 'arteries' : p.finish === 'vein' ? 'veins' : 'all';
+  return 'all';
+}
 export const meshIds = entries.map((p) => p.id);
-export const sourceId = (id: number | string) => (String(id).startsWith('BP') ? String(id) : 'FMA' + id);
+export const sourceId = (id: number | string) =>
+  /^(BP|FJ|[NV]-)/.test(String(id)) ? String(id) : 'FMA' + id;
 export function sideName(p: Part) {
   return p.side === -1 ? 'rechts' : p.side === 1 ? 'links' : '';
 }
