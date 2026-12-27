@@ -30,3 +30,18 @@ export const materials = {
   urinary: 0xefbd7a,
 };
 export type Finish = keyof typeof materials;
+
+// Use the same colours in the catalogue and in both mesh resolutions.
+export function tissue(id: string | number, fallback: Finish): Finish {
+  const n = parseInt(String(id), 10);
+  if ([4706, 4707, 4713, 71567, 76751].includes(n)) return 'vein';
+  if ([3802, 3818, 4685, 3840, 3862, 3895, 76994, 71669, 71670].includes(n)) return 'coronary';
+  if ([7234, 7235, 7246].includes(n)) return 'tendon';
+  if ([7260, 7261, 7262, 7266, 9352].includes(n)) return 'muscleLight';
+  if (n === 7337 || n === 7371) return 'lowerLung';
+  if (n === 78449 || n === 78450 || n === 78454) return 'cartilage';
+  if ([61822, 61844, 86464, 72924, 72925, 61970, 61961, 12513].includes(n)) return 'enamel';
+  if ([72713, 72714, 72826, 72827, 72832, 72833, 13889].includes(n)) return 'cerebellum';
+  if ([72828, 72829, 72830, 72831].includes(n)) return 'stem';
+  return fallback;
+}

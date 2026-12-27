@@ -36,6 +36,7 @@ export interface Part {
   sources: Sources;
   travel: Vector;
   side: -1 | 0 | 1;
+  parentId?: string;
 }
 const entries: Part[] = [];
 // All source numbers refer to the BodyParts3D 3.0 FMA filenames. Distances
@@ -373,6 +374,76 @@ pair(
   [43254, 32635, 32637, 32639, 32641, 32643, 32645, 32647, 230988, 32651, 32653, 32655, 32657, 32659],
 );
 
+add(
+  'stamm',
+  'gesicht',
+  'Mimische Muskeln',
+  'Musculi faciei',
+  'Die mimischen Muskeln bewegen unter anderem Augenlider, Lippen und Mundwinkel. Viele ihrer Fasern setzen direkt an der Haut an.',
+  'muscleLight',
+  [
+    46759,
+    46760,
+    46782,
+    46783,
+    46785,
+    46786,
+    46796,
+    46797,
+    46803,
+    46804,
+    46806,
+    46807,
+    ...range(46812, 46815),
+    46817,
+    46818,
+    46823,
+    46824,
+    46826,
+    46827,
+    46829,
+    46830,
+    46835,
+    46836,
+    46839,
+    46840,
+    55606,
+    55607,
+    46841,
+  ],
+  [0, 380, 145],
+);
+add(
+  'stamm',
+  'zwischenrippen',
+  'Zwischenrippenmuskeln',
+  'Mm. intercostales',
+  'Die Muskeln zwischen benachbarten Rippen bilden mehrere Schichten und wirken an der Atembewegung des Brustkorbs mit.',
+  'muscle',
+  [9756, 9757, 9758],
+  [0, -760, 130],
+);
+pair(
+  'stamm',
+  'strecksystem',
+  'Rückenstrecker',
+  'M. erector spinae',
+  'Drei Muskelzüge verlaufen längs der Wirbelsäule. Gemeinsam richten sie den Rumpf auf, einseitig neigen sie ihn zur Seite.',
+  'muscleDeep',
+  [22740, 22742, 22744, 22751, 22757, 22754, 22779, 22781],
+  [619, 20, -260],
+  [22741, 22743, 22745, 22753, 22758, 22756, 22780, 22782],
+);
+pair(
+  'stamm',
+  'bauchtief',
+  'Tiefe Bauchwand',
+  'M. obliquus internus et M. transversus abdominis',
+  'Unter dem äußeren schrägen Bauchmuskel liegen die innere schräge und die quere Muskelschicht. Sie helfen, den Rumpf zu stabilisieren.',
+  'muscleDeep',
+  [13892, 22344],
+  [330, -326, 130],
+);
 pair(
   'stamm',
   'schlaefe',
@@ -710,6 +781,29 @@ pair(
   [527, -87, 84],
 );
 
+pair(
+  'beinmuskeln',
+  'sohle',
+  'Fußsohlenmuskeln',
+  'Musculi plantae',
+  'Mehrere Muskelschichten unter dem Fuß bewegen die Zehen und stützen die Fußgewölbe.',
+  'muscle',
+  [
+    37459, 37461, 37463, 37471, 37717, 37719, 37485, 37483, 37745, 37743, 37741, 45971, 45973, 46018, 46020,
+    74140,
+  ],
+  [227, -310, 100],
+);
+pair(
+  'beinmuskeln',
+  'tiefe-wade',
+  'Tiefe Wadenmuskeln',
+  'Flexores profundi cruris',
+  'Ihre Sehnen verlaufen hinter dem Innenknöchel zum Fuß. Die langen Zehenbeuger ziehen weiter zu den Zehen.',
+  'muscleDeep',
+  [65014, 65016, 65018],
+  [660, -109, -110],
+);
 add(
   'gehirn',
   'grosshirn',
@@ -739,6 +833,16 @@ add(
     'BP49',
     'BP50',
     'BP51',
+    72713,
+    72714,
+    ...range(72826, 72833),
+    72924,
+    72925,
+    61970,
+    61961,
+    61844,
+    78449,
+    78450,
   ],
   [1, 142, 0],
 );
@@ -763,13 +867,57 @@ add(
   [156, 110, 34],
 );
 add(
+  'gehirn',
+  'zwischenhirn',
+  'Zwischenhirn und Hypophyse',
+  'Diencephalon et hypophysis',
+  'Der Thalamus leitet viele Sinneseindrücke zur Großhirnrinde weiter. Der Hypothalamus steuert unter anderem die Hormonausschüttung der Hypophyse.',
+  'stem',
+  [258714, 258716, '62008nsn', 62033, 13889, 78454],
+  [251, 104, 75],
+);
+add(
+  'gehirn',
+  'sehbahn',
+  'Augen und Sehbahn',
+  'Bulbi oculi et via optica',
+  'Vom Auge ziehen die Sehnerven zur Sehnervenkreuzung. Dort wechseln Teile der Nervenfasern die Seite. Das Modell zeigt den Beginn der Sehbahn.',
+  'tendon',
+  [12513, 50875, 50878, 62045, 62382, 67936],
+  [-284, 130, 80],
+);
+add(
   'kreislauf',
   'herz',
   'Herz',
   'Cor',
-  'Die rechte Herzhälfte pumpt sauerstoffarmes Blut zur Lunge. Die linke treibt sauerstoffreiches Blut durch die Aorta in den Körper. Die Herzkranzgefäße verlaufen auf der Oberfläche.',
+  'Die rechte Herzhälfte pumpt sauerstoffarmes Blut zur Lunge. Die linke treibt sauerstoffreiches Blut durch die Aorta in den Körper. Öffne die Innenansicht für die Mitral-, Trikuspidal- und Pulmonalklappe. Die Aortenklappe fehlt im Datensatz.',
   'heart',
-  [7274, 3802, 3818, 4685, '3840nsn', '3862nsn', 3895, 76994, 4706, 4707, 4713, 71567],
+  [
+    7274,
+    3802,
+    3818,
+    4685,
+    '3840nsn',
+    '3862nsn',
+    3895,
+    76994,
+    4706,
+    4707,
+    4713,
+    71567,
+    76751,
+    71669,
+    71670,
+    7234,
+    7235,
+    7246,
+    7260,
+    7261,
+    7262,
+    7266,
+    '9352nsn',
+  ],
   [-22, -84, 175],
 );
 add(
@@ -796,6 +944,12 @@ add(
     18807,
     18809,
     18810,
+    50737,
+    14768,
+    14771,
+    14773,
+    14749,
+    14750,
   ],
   [233, -168, -15],
 );

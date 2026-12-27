@@ -326,10 +326,17 @@ kbd {
   border-radius: 5px;
   color: var(--muted);
 }
-#family {
+#focusBar {
   position: absolute;
+  top: calc(var(--header) + 13px);
   left: var(--gap);
-  top: calc(var(--header) + 14px);
+  max-width: calc(100% - var(--gap) * 2);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#family {
+  min-width: 0;
   font-size: 12px;
   min-height: 36px;
   padding: 0 10px;
@@ -635,4 +642,110 @@ output {
 }
 #travel {
   letter-spacing: 0.01em;
+}
+#resolution {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  border: 1px solid #96d0c358;
+  border-radius: 5px;
+  padding: 3px 5px;
+  white-space: nowrap;
+}
+#detailTools {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+#detailTools button {
+  font-size: 12px;
+  font-weight: 540;
+  color: var(--muted);
+  min-height: 36px;
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 18px;
+  background: #101a1d99;
+}
+#detailTools svg {
+  width: 17px;
+  height: 17px;
+}
+#detailTools #colors {
+  width: 36px;
+  padding: 0;
+}
+#detailTools button[aria-pressed='true'],
+#detailTools button:hover,
+#detailTools #pieces {
+  background: #476d693d;
+  border-color: #80cdb962;
+  color: var(--accent);
+}
+.callout.component {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.28;
+}
+.callout.component span,
+.callout.component small {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+.callout.component span {
+  -webkit-line-clamp: 2;
+}
+#restore {
+  z-index: 1;
+  background-color: #172629;
+}
+#previews {
+  position: absolute;
+  top: 49%;
+  left: var(--gap);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+#previews > span {
+  color: var(--muted);
+  font-weight: 550;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+#previews button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 98px;
+  font-size: 12px;
+  padding: 9px 5px;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  background: linear-gradient(140deg, #25363987, #14222466);
+}
+#previews canvas {
+  width: 63px;
+  height: 63px;
+  filter: drop-shadow(0 6px 6px #030a0c99);
+}
+#previews small {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 470;
+}
+#previews button:hover,
+#previews button:focus-visible {
+  background: #28413e;
+  border-color: #81beac94;
+}
+.callout[data-side='0'] {
+  text-align: center;
+  justify-items: center;
 }

@@ -1,30 +1,24 @@
 import { build } from 'esbuild';
-import { readFileSync as read, writeFileSync as write, mkdirSync } from 'node:fs';
+import { readFileSync as read, writeFileSync as write, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { createHash } from 'node:crypto';
-import { parts } from '../src/model/catalog.ts';
-import { materials } from '../src/model/materials.ts';
+import { signature } from './layout.ts';
 
 const require = createRequire(import.meta.url);
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const fast = !process.argv.includes('--model') && !process.argv.includes('--preview');
 const preview = process.argv.includes('--preview');
 const cache = 'assets/geometry.gz';
-const signature = createHash('sha256')
-  .update(
-    JSON.stringify([parts.map(({ id, sources, finish }) => [id, sources, finish]), Object.keys(materials)]),
-  )
-  .digest('hex');
 let geometry;
 if (fast) {
   if (read('assets/layout.txt', 'utf8').trim() !== signature)
     throw Error('Mesh or material order changed. Run npm run build:model first.');
   geometry = read(cache);
 } else {
-  const { encode } = await import('./geometry.ts');
-  geometry = await encode(preview);
+  const { encode, prepare } = await import('./geometry.ts');
+  await prepare(false);
+  geometry = encode(preview);
   if (!preview) {
     mkdirSync('assets', { recursive: true });
     write(cache, geometry);
@@ -32,11 +26,18 @@ if (fast) {
   }
 }
 
+const detailIndex = 'dist/detail/index.json';
+const manifest = !preview && existsSync(detailIndex) ? JSON.parse(read(detailIndex, 'utf8')) : null;
+// Never pair newer base selections or material order with older HD ranges.
+const detailFiles = manifest?.layout === signature ? JSON.stringify(manifest.files) : '{}';
+if (manifest && detailFiles === '{}') console.warn('HD data out of date. Run npm run build:detail.');
+
 const three = dirname(dirname(require.resolve('three')));
 const montserrat = dirname(require.resolve('@fontsource-variable/montserrat'));
 const bundle = (
   await build({
     entryPoints: ['src/viewer/app.ts'],
+    define: { DETAIL_FILES: detailFiles },
     bundle: true,
     format: 'iife',
     platform: 'browser',

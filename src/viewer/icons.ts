@@ -1,4 +1,5 @@
 export const icons = {
+  palette: '<circle cx="8" cy="8" r="5"/><circle cx="16" cy="8" r="5"/><circle cx="12" cy="15" r="5"/>',
   search: '<circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/>',
   arrow: '<path d="M20 12H4m7-7-7 7 7 7"/>',
   down: '<path d="m6 9 6 6 6-6"/>',

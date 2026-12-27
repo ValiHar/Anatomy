@@ -1,10 +1,10 @@
 import * as T from 'three';
 import { materials } from '../model/materials.ts';
-import { meshIds } from '../model/catalog.ts';
+import { catalog, meshIds, sourceId, type Part } from '../model/catalog.ts';
 
 // Binary layout is written by scripts/geometry.ts. Extraction stays independent
 // of the DOM so the same decoder runs in the model round-trip tests.
-export function decodeGeometry(bytes: DataView) {
+export function decodeGeometry(bytes: DataView, ids = meshIds) {
   let idx = 0;
   const read = (n: number, step: number) => {
     let o = idx;
@@ -14,9 +14,20 @@ export function decodeGeometry(bytes: DataView) {
 
   const geometries: Record<string, T.BufferGeometry> = {};
   const materialCount = Object.keys(materials).length;
-  for (const id of meshIds) {
-    let n = bytes.getUint32(read(1, 4), true),
-      t = bytes.getUint32(read(1, 4), true);
+  for (const id of ids) {
+    let n = 0,
+      t = 0;
+    const ranges = catalog[id].sources.map((src) => {
+      const start = n,
+        first = t;
+      const vertices = bytes.getUint32(read(1, 4), true);
+      const indices = bytes.getUint32(read(1, 4), true);
+      if (!vertices || !indices || indices % 3) throw Error('Mesh range ' + src);
+      n += vertices;
+      t += indices;
+      return { id: sourceId(src), start, first, vertices, indices };
+    });
+    if (n * 17 + t * 4 > bytes.byteLength - idx) throw Error('Incomplete mesh ' + id);
     let pos = new Float32Array(n * 3),
       nor = new Float32Array(n * 3),
       ind = new Uint32Array(t);
@@ -36,6 +47,7 @@ export function decodeGeometry(bytes: DataView) {
     }
     if (!n || !t || t % 3 || ind.some((k) => k >= n)) throw Error('Geometrie ' + id);
     let g = new T.BufferGeometry();
+    g.userData.ranges = ranges;
     g.setAttribute('position', new T.BufferAttribute(pos, 3));
     g.setAttribute('normal', new T.BufferAttribute(nor, 3));
     g.setAttribute('finish', new T.BufferAttribute(mt, 1));
@@ -49,4 +61,39 @@ export function decodeGeometry(bytes: DataView) {
   }
   if (idx !== bytes.byteLength) throw Error('Unexpected mesh data');
   return geometries;
+}
+
+// Attribute slices share the packed assembly's memory. Only the local
+// indices must change when a part becomes independently selectable.
+interface Range {
+  id: string;
+  start: number;
+  first: number;
+  vertices: number;
+  indices: number;
+}
+export function splitGeometry(p: Part, whole: T.BufferGeometry) {
+  const ranges: Range[] = whole.userData.ranges;
+  if (ranges.length !== p.sources.length) throw Error('Invalid assembly ' + p.id);
+  const items: Record<string, T.BufferGeometry> = {};
+  for (const { id, start, first, vertices, indices } of ranges) {
+    const g = new T.BufferGeometry();
+    for (const [key, a] of Object.entries(whole.attributes)) {
+      g.setAttribute(
+        key,
+        new T.BufferAttribute(
+          a.array.subarray(start * a.itemSize, (start + vertices) * a.itemSize),
+          a.itemSize,
+          a.normalized,
+        ),
+      );
+    }
+    const local = whole.index!.array.subarray(first, first + indices).map((i) => i - start);
+    if (local.some((i) => i >= vertices)) throw Error('Index outside component ' + id);
+    g.setIndex(new T.BufferAttribute(local, 1));
+    g.computeBoundingBox();
+    g.computeBoundingSphere();
+    items[id] = g;
+  }
+  return items;
 }

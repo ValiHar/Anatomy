@@ -1,13 +1,5 @@
-import {
-  catalog,
-  groups,
-  views,
-  parts,
-  type Group,
-  type Route,
-  type View,
-  type Part,
-} from '../model/catalog.ts';
+import { lookup, components, interiors } from '../model/components.ts';
+import { groups, views, parts, type Group, type Route, type View, type Part } from '../model/catalog.ts';
 
 export const angles = [
   { name: 'Vorderansicht', yaw: 0, pitch: 0 },
@@ -19,7 +11,7 @@ export const angles = [
   { name: 'Von unten', yaw: 0, pitch: -Math.PI / 2 + 0.0001 },
 ];
 export function initialPose() {
-  return { yaw: 0, pitch: 0, zoom: 1, panX: 0, panY: 0, labels: true, progress: 0 };
+  return { yaw: 0, pitch: 0, zoom: 1, panX: 0, panY: 0, labels: true, progress: 0, colors: false };
 }
 export type Pose = ReturnType<typeof initialPose>;
 export type Panel = 'list' | 'detail' | 'about' | '';
@@ -28,7 +20,8 @@ export const tab = (route: Route): View => (isGroup(route) ? groups[route][1] : 
 export const title = (route: Route) => (isGroup(route) ? groups[route][0] : views[route]);
 export const parent = (route: Route): Route => (isGroup(route) ? tab(route) : 'uebersicht');
 
-export function includesPart(route: Route, part: Part) {
+export function includesPart(route: Route, part: Part): boolean {
+  if (part.parentId) return includesPart(route, lookup[part.parentId]);
   const system = groups[part.group][1];
   if (route === 'muskeln' && system === 'skelett') return true;
   if (route === 'atmung') return part.group === 'atemwege';
@@ -37,18 +30,19 @@ export function includesPart(route: Route, part: Part) {
   // limbs reveal the skeleton. The open chest exposes the heart and lungs.
   if (system === 'muskeln')
     return (
-      part.side === -1 && !['brust-r', 'kleinbrust-r', 'bauch-r', 'seitlich-r', 'saege-r'].includes(part.id)
+      part.side === -1 &&
+      !['bauchtief-r', 'brust-r', 'kleinbrust-r', 'bauch-r', 'seitlich-r', 'saege-r'].includes(part.id)
     );
-  return !['rippen-l', 'knorpel-l', 'knorpel-r', 'brustbein'].includes(part.id);
+  return !['sehbahn', 'rippen-l', 'knorpel-l', 'knorpel-r', 'brustbein'].includes(part.id);
 }
 
 export function parse(hash: string): { route: Route; alone: string } {
   const [route, id] = hash.replace(/^#/, '').split('/');
   if (Object.hasOwn(views, route) || isGroup(route)) {
     const r = route as Route;
-    return { route: r, alone: Object.hasOwn(catalog, id) && includesPart(r, catalog[id]) ? id : '' };
+    return { route: r, alone: Object.hasOwn(lookup, id) && includesPart(r, lookup[id]) ? id : '' };
   }
-  if (Object.hasOwn(catalog, route)) return { route: catalog[route].group, alone: route };
+  if (Object.hasOwn(lookup, route)) return { route: lookup[route].group, alone: route };
   return { route: 'uebersicht', alone: '' };
 }
 
@@ -59,25 +53,62 @@ export class Navigation {
   route: Route = 'uebersicht';
   alone = '';
   pose = initialPose();
-  states = new Map<Route, Pose>();
-  hidden = new Map<Route, Set<string>>();
+
+  states = new Map<string, Pose>();
+  hidden = new Map<string, Set<string>>();
+  get assembly() {
+    return components[this.alone];
+  }
+  get single() {
+    return !!this.alone && !this.assembly;
+  }
+  get breathing() {
+    return this.route === 'atmung' && !this.alone;
+  }
+  get scope() {
+    return this.alone || this.route;
+  }
+  get backTo() {
+    return lookup[this.alone]?.parentId ?? '';
+  }
   get removed() {
-    if (!this.hidden.has(this.route)) this.hidden.set(this.route, new Set());
-    return this.hidden.get(this.route)!;
+    if (!this.hidden.has(this.scope)) this.hidden.set(this.scope, new Set());
+    return this.hidden.get(this.scope)!;
+  }
+  get interior() {
+    const ids = interiors[this.alone];
+    return !!ids && this.visible.every((p) => ids.includes(p.id));
+  }
+  showInterior(on: boolean) {
+    const keep = interiors[this.alone];
+    if (!keep) return;
+    this.removed.clear();
+    if (on) for (const p of this.assembly) if (!keep.includes(p.id)) this.removed.add(p.id);
+    this.pose.progress = 0;
+    this.pose.panX = this.pose.panY = 0;
+    this.pose.zoom = 1;
   }
   get visible() {
-    return parts.filter((p) =>
-      this.alone ? p.id === this.alone : includesPart(this.route, p) && !this.removed.has(p.id),
-    );
+    if (this.single) return [lookup[this.alone]];
+    const choices = this.assembly ?? parts.filter((p) => includesPart(this.route, p));
+    return choices.filter((p) => !this.removed.has(p.id));
   }
   visit(route: Route, alone = '', reset = false) {
     if (reset) {
       this.states.clear();
       this.hidden.clear();
-    } else if (!this.alone) this.states.set(this.route, { ...this.pose });
+    } else if (!this.single) this.states.set(this.scope, { ...this.pose });
     this.route = route;
     this.alone = alone;
-    const saved = alone ? undefined : this.states.get(route);
-    Object.assign(this.pose, saved ?? initialPose());
+    const init = initialPose();
+    init.colors = [
+      'schaedel',
+      'grosshirn',
+      'handwurzel-r',
+      'handwurzel-l',
+      'fusswurzel-r',
+      'fusswurzel-l',
+    ].includes(alone);
+    Object.assign(this.pose, this.states.get(this.scope) ?? init);
   }
 }

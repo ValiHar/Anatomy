@@ -1,4 +1,5 @@
-import { catalog, nameOf, type Part, type Route } from '../model/catalog.ts';
+import { lookup, interiors } from '../model/components.ts';
+import { nameOf, type Part, type Route } from '../model/catalog.ts';
 import { $, clamp } from './ui.ts';
 import type { Frame } from './frame.ts';
 import type { Pose } from './navigation.ts';
@@ -83,6 +84,8 @@ const featured: Record<Route, string[]> = {
     'zehen-l',
   ],
   stamm: [
+    'gesicht',
+    'zwischenrippen',
     'schlaefe-r',
     'kauen-l',
     'kopfwender-r',
@@ -116,7 +119,7 @@ const featured: Record<Route, string[]> = {
     'strecker-r',
     'fibularis-l',
   ],
-  gehirn: ['grosshirn', 'kleinhirn', 'hirnstamm'],
+  gehirn: ['grosshirn', 'kleinhirn', 'hirnstamm', 'zwischenhirn', 'sehbahn'],
   kreislauf: ['herz', 'aorta', 'vene', 'lungenarterie', 'lungenvene'],
   atemwege: ['lunge-r', 'lunge-l', 'luftroehre', 'zwerchfell', 'bronchien'],
   verdauung: ['leber', 'magen', 'duenndarm', 'dickdarm', 'speiseroehre', 'milz', 'pankreas', 'galle'],
@@ -256,14 +259,16 @@ type Label = { p: Part; x: number; y: number };
 export function labels(select: (id: string) => void, hover: (id: string) => void) {
   const tags = new Map<string, ReturnType<typeof tag>>();
   return function arrange(frame: Frame, route: Route, pose: Pose, show: boolean, hot: string) {
-    const { W, H, width, top, bottom, midX, coords, mobile, landscape } = frame;
+    const { W, H, width, top, bottom, midX, coords, mobile, landscape, stacked } = frame;
     show = show && pose.labels && pose.zoom < 1.85;
     $('labels').hidden = !show;
     $('leaders').style.display = show ? 'block' : 'none';
     if (!show) return;
     const spread = pose.progress > 0.55 && route !== 'atmung';
-    const list =
-      route === 'uebersicht' && spread
+    const children = Array.from(coords.keys()).filter((p) => p.parentId);
+    const list = children.length
+      ? children.map((p) => p.id)
+      : route === 'uebersicht' && spread
         ? exploded
         : Math.cos(pose.yaw) < -0.4 && !spread
           ? (back[route] ?? featured[route])
@@ -271,20 +276,36 @@ export function labels(select: (id: string) => void, hover: (id: string) => void
     const compact = mobile || landscape || W < 850;
     const sides: [Label[], Label[]] = [[], []];
     const visible = new Set<string>();
-    const limit = landscape ? 2 : mobile ? 3 : Math.max(3, Math.min(7, Math.floor((bottom - top) / 62)));
+    const limit = landscape
+      ? 2
+      : mobile
+        ? 3
+        : Math.max(3, Math.min(children.length ? 5 : 7, Math.floor((bottom - top) / 67)));
     for (const id of list) {
-      const p = catalog[id],
+      const p = lookup[id],
         xy = coords.get(p);
       if (!xy) continue;
+      // A sliver of an enclosed mesh can peek through the wall where the
+      // source scans meet. Label it only after the wall has been moved.
+      if (
+        p.parentId === 'herz' &&
+        pose.progress === 0 &&
+        coords.has(lookup.FMA7274) &&
+        interiors.herz.includes(id)
+      )
+        continue;
       const [x, y] = xy;
       if (x < 8 || x > W - 8 || y < top - 4 || y > bottom + 4) continue;
-      const side =
-        Math.abs(x - midX) > width * 0.075
+      const side = stacked
+        ? y < frame.midY
+          ? -1
+          : 1
+        : Math.abs(x - midX) > width * 0.075
           ? Math.sign(x - midX)
           : preferred[id] || p.side || (sides[0].length <= sides[1].length ? -1 : 1);
       const group = sides[side < 0 ? 0 : 1];
       if (group.length >= limit) continue;
-      if (compact && (concise[p.id.split('-')[0]] ?? p.title).length > 15) continue;
+      if (compact && !p.parentId && (concise[p.id.split('-')[0]] ?? p.title).length > 15) continue;
       if (sides.some((a) => a.some((v) => Math.hypot(v.x - x, v.y - y) < (compact ? 23 : 14)))) continue;
       group.push({ p, x, y });
       visible.add(id);
@@ -296,7 +317,7 @@ export function labels(select: (id: string) => void, hover: (id: string) => void
     }
     sides.forEach((group, i) => {
       const s = i === 0 ? -1 : 1;
-      group.sort((a, b) => a.y - b.y);
+      group.sort((a, b) => (stacked ? a.x - b.x : a.y - b.y));
       const margin = compact ? 16 : 25;
       const min = top + margin,
         max = bottom - margin;
@@ -309,14 +330,29 @@ export function labels(select: (id: string) => void, hover: (id: string) => void
         if (!tags.has(p.id)) tags.set(p.id, tag(p, select, hover));
         const { line, dot, b, name } = tags.get(p.id)!;
         const label = compact ? (concise[p.id.split('-')[0]] ?? p.title) : p.title;
+        b.classList.toggle('component', !!p.parentId);
         if (name.textContent !== label) name.textContent = label;
         b.hidden = false;
-        b.dataset.side = String(s);
+        b.dataset.side = stacked ? '0' : String(s);
         b.classList.toggle('hot', p.id === hot);
         line.style.display = dot.style.display = 'block';
-        b.style.maxWidth = mobile ? Math.floor(W * 0.255) + 'px' : '';
+        b.style.maxWidth = mobile
+          ? Math.floor(W * (stacked ? 0.31 : 0.265)) + 'px'
+          : p.parentId
+            ? Math.min(232, W * 0.215) + 'px'
+            : '';
         const w = b.offsetWidth,
           h = b.offsetHeight;
+        if (stacked) {
+          const tx = ((index + 0.5) * W) / group.length;
+          const ty = s < 0 ? top : bottom - h;
+          const end = s < 0 ? ty + h : ty;
+          b.style.transform = 'translate(' + Math.round(tx - w / 2) + 'px,' + Math.round(ty) + 'px)';
+          line.setAttribute('d', 'M' + x + ' ' + y + ' L' + tx + ' ' + (end - s * 10) + ' V' + end);
+          dot.setAttribute('cx', String(x));
+          dot.setAttribute('cy', String(y));
+          return;
+        }
         let ty = clamp(
           y + (y - (top + bottom) / 2) * 0.15,
           last + gap,

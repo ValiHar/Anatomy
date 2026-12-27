@@ -13,6 +13,10 @@ interface Elements {
 type Control =
   | View
   | 'family'
+  | 'pieces'
+  | 'inside'
+  | 'openInside'
+  | 'colors'
   | 'tag'
   | 'play'
   | 'reset'
@@ -45,6 +49,11 @@ type Block =
   | 'body'
   | 'heading'
   | 'familyName'
+  | 'focusBar'
+  | 'previews'
+  | 'resolution'
+  | 'detailTools'
+  | 'pieceCount'
   | 'quantity'
   | 'travel'
   | 'tools'

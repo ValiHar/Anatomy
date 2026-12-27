@@ -46,7 +46,7 @@ export function bindCamera(pose: Pose, { schedule, pick, hover }: CameraHandlers
     const x = px - view.clientWidth / 2,
       y = py - view.clientHeight / 2;
     const prev = pose.zoom;
-    pose.zoom = clamp(prev * f, 0.5, 5);
+    pose.zoom = clamp(prev * f, 0.5, 10);
     pan(((pose.panX - x) * pose.zoom) / prev + x, ((pose.panY - y) * pose.zoom) / prev + y);
     schedule(true);
   }
@@ -74,7 +74,7 @@ export function bindCamera(pose: Pose, { schedule, pick, hover }: CameraHandlers
       g = gesture;
     if (b) {
       const f = Math.hypot(b.x - a.x, b.y - a.y) / g.distance;
-      pose.zoom = clamp(g.zoom * f, 0.5, 5);
+      pose.zoom = clamp(g.zoom * f, 0.5, 10);
       const w = view.clientWidth / 2,
         h = view.clientHeight / 2;
       pan(
@@ -157,7 +157,7 @@ export function bindCamera(pose: Pose, { schedule, pick, hover }: CameraHandlers
   });
   let last = -2;
   function update() {
-    $('zoomin').disabled = pose.zoom >= 5;
+    $('zoomin').disabled = pose.zoom >= 10;
     $('zoomout').disabled = pose.zoom <= 0.5;
     const idx = angles.findIndex(
       (a) => Math.abs(Math.sin((pose.yaw - a.yaw) / 2)) < 0.001 && Math.abs(pose.pitch - a.pitch) < 0.001,

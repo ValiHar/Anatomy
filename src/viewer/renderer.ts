@@ -1,7 +1,9 @@
 import * as T from 'three';
 import { side, nmat, studio } from './lighting.ts';
-import { decodeGeometry } from './decode.ts';
+import { components, lookup } from '../model/components.ts';
+import { decodeGeometry, splitGeometry } from './decode.ts';
 import { raster } from './raster.ts';
+declare const DETAIL_FILES: Record<string, string>;
 export type Parts = Record<string, T.Mesh<T.BufferGeometry, T.ShaderMaterial>>;
 export async function makeView(canvas: HTMLCanvasElement) {
   const raw = atob(document.getElementById('geometry')!.textContent.trim());
@@ -20,19 +22,20 @@ export async function makeView(canvas: HTMLCanvasElement) {
   tex.minFilter = T.LinearFilter;
   tex.needsUpdate = true;
 
-  for (const [id, g] of Object.entries(decodeGeometry(bytes))) {
+  const base = decodeGeometry(bytes);
+  function attach(id: string, g: T.BufferGeometry) {
     let mat = new T.ShaderMaterial({
-      uniforms: { atlas: { value: tex }, emph: { value: 0 } },
+      uniforms: { atlas: { value: tex }, emph: { value: 0 }, tint: { value: new T.Vector3(1, 1, 1) } },
       vertexShader: `
     attribute float finish,ao;
     varying vec3 vN;varying float vF,vA;
     void main(){vF=finish;vA=ao;vN=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
    `,
       fragmentShader: `
-    varying vec3 vN;varying float vF,vA; uniform sampler2D atlas;uniform float emph;
+    varying vec3 vN;varying float vF,vA; uniform sampler2D atlas;uniform float emph;uniform vec3 tint;
     void main(){
       vec2 uv=normalize(vN).xy*.496+.5;uv.y=(uv.y+vF)/${nmat}.;
-      vec3 c=texture2D(atlas,uv).rgb*(vA*.91+.09);
+      vec3 c=texture2D(atlas,uv).rgb*tint*(vA*.91+.09);
       if(emph>0.)c=mix(c,vec3(.52,1.,.87)*(.53+c.r*.69),emph);
       if(emph<0.)c=mix(c,vec3(.07,.135,.137),-emph);
       gl_FragColor=vec4(c,1.);
@@ -42,6 +45,69 @@ export async function makeView(canvas: HTMLCanvasElement) {
     mesh.name = id;
     scene.add(mesh);
     parts[id] = mesh;
+  }
+  for (const [id, g] of Object.entries(base)) attach(id, g);
+
+  // The offline model has every component. Online, replace just the current
+  // assembly with its fine surfaces. Keep at most one resolution upgrade alive.
+  let active = '',
+    pending: AbortController | undefined;
+  function detach() {
+    if (!active) return;
+    for (const child of components[active] ?? []) {
+      const mesh = parts[child.id];
+      scene.remove(mesh);
+      mesh.geometry.dispose();
+      mesh.material.dispose();
+      delete parts[child.id];
+    }
+    const mesh = parts[active];
+    if (mesh.geometry !== base[active]) {
+      mesh.geometry.dispose();
+      mesh.geometry = base[active];
+    }
+  }
+  function mount(geo: T.BufferGeometry) {
+    const children = components[active];
+    if (!children) {
+      parts[active].geometry = geo;
+      return;
+    }
+    const pieces = splitGeometry(lookup[active], geo);
+    for (const [id, g] of Object.entries(pieces)) attach(id, g);
+    children.forEach((p, i) => {
+      // Keep corresponding skull bones the same colour on both sides.
+      parts[p.id].userData.order =
+        active === 'schaedel' ? [0, 1, 2, 3, 3, 4, 0, 1, 1, 2, 2, 0, 0, 3, 3, 4, 4, 1, 1, 2, 2][i] : i;
+    });
+  }
+  function activate(id: string, changed: (state: 'base' | 'loading' | 'ready') => void) {
+    const next = lookup[id]?.parentId ?? id;
+    if (next === active) return;
+    pending?.abort();
+    detach();
+    active = next;
+    if (!active) return;
+    mount(base[active]);
+    const version = DETAIL_FILES[next];
+    const online = version && /^https?:$/.test(location.protocol);
+    changed(online ? 'loading' : 'base');
+    if (!online) return;
+    pending = new AbortController();
+    const { signal } = pending;
+    async function refine() {
+      const res = await fetch('./detail/' + next + '.bin?v=' + version, { signal });
+      if (!res.ok || !res.body) throw Error('Detail ' + res.status);
+      const data = await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      if (signal.aborted) return;
+      const geo = decodeGeometry(new DataView(data), [next])[next];
+      detach();
+      mount(geo);
+      changed('ready');
+    }
+    refine().catch(() => {
+      if (!signal.aborted) changed('base');
+    });
   }
   let renderer: T.WebGLRenderer | undefined,
     ctx: CanvasRenderingContext2D | null = null;
@@ -83,5 +149,22 @@ export async function makeView(canvas: HTMLCanvasElement) {
       false,
     )[0]?.object.name;
   }
-  return { parts, camera, pick, render };
+  // Render the shortcut thumbnails from the same embedded model, even
+  // offline. No additional downloads or extra WebGL contexts are needed.
+  function thumbnail(id: string, canvas: HTMLCanvasElement, yaw: number) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const g = base[id],
+      center = g.boundingBox!.getCenter(new T.Vector3());
+    const size = g.boundingBox!.getSize(new T.Vector3());
+    const extent = Math.max(size.x, size.y, size.z) * 0.55;
+    const cam = new T.OrthographicCamera(-extent, extent, extent, -extent, 1, 2000);
+    cam.position.set(Math.sin(yaw) * 650, 98, Math.cos(yaw) * 650).add(center);
+    cam.lookAt(center);
+    cam.updateMatrixWorld(true);
+    const preview = new T.Scene();
+    preview.add(new T.Mesh(g, parts[id].material));
+    raster(ctx, preview, cam, atlas, canvas.width, canvas.height);
+  }
+  return { parts, camera, pick, render, activate, thumbnail };
 }

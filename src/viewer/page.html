@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0e1618" />
     <meta
       name="description"
-      content="Erkunde den menschlichen Körper in 3D. Drehe das Modell, trenne seine Schichten und beobachte Lunge und Zwerchfell beim Atmen."
+      content="Erkunde den menschlichen Körper in 3D, vom Skelett bis zu den einzelnen Schädelknochen. Sieh ins Herz und beobachte die Lunge beim Atmen."
     />
     <link
       rel="icon"
@@ -79,9 +79,24 @@
           <button id="fullscreen" aria-label="Vollbild" title="Vollbild" data-i="full"></button>
         </div>
       </header>
-      <button hidden id="family" data-i="arrow">
-        <span id="backLabel"></span><span id="familyName"></span>
-      </button>
+      <div hidden id="previews" role="group" aria-label="Direkt ins Detail">
+        <span>Im Detail</span>
+      </div>
+      <div hidden id="focusBar">
+        <button id="family" data-i="arrow"><span id="backLabel"></span><span id="familyName"></span></button>
+        <span hidden id="resolution" role="status"></span>
+        <div hidden id="detailTools">
+          <button id="pieces" data-i="list" aria-controls="panel"><span id="pieceCount"></span></button>
+          <button id="inside" aria-pressed="false">Innenansicht</button>
+          <button
+            id="colors"
+            data-i="palette"
+            title="Teile farblich unterscheiden"
+            aria-label="Teile farblich unterscheiden"
+            aria-pressed="false"
+          ></button>
+        </div>
+      </div>
       <div id="tools" role="group" aria-label="Kamera und Beschriftungen">
         <div class="glass zoom">
           <button data-i="plus" title="Vergrößern" aria-label="Vergrößern" id="zoomin"></button>

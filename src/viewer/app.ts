@@ -1,4 +1,5 @@
-import { catalog, views, nameOf, type Route, type View, type Group } from '../model/catalog.ts';
+import { lookup as catalog, interiors } from '../model/components.ts';
+import { views, nameOf, type Route, type View, type Group } from '../model/catalog.ts';
 import { search } from '../model/search.ts';
 import { bindCamera } from './camera.ts';
 import { initDocument } from './document.ts';
@@ -15,7 +16,7 @@ async function begin() {
     slider = $('slider'),
     panel = $('panel'),
     app = $('app');
-  const { parts, camera, pick, render } = await makeView(view);
+  const { parts, camera, pick, render, activate, thumbnail } = await makeView(view);
   const anchors = landmarks(parts);
   const nav = new Navigation(),
     pose = nav.pose;
@@ -26,6 +27,7 @@ async function begin() {
   let query = '',
     expanded: string[] = [],
     scroll = 0,
+    listContext = '',
     fromList = false;
   let animation: { start: number; from: number; to: number; ms: number } | null = null;
   let raf = 0,
@@ -49,7 +51,7 @@ async function begin() {
       else detail(id);
     },
     hover(point) {
-      hoverPoint = !mode && !nav.alone && !animation ? point : null;
+      hoverPoint = !mode && !nav.single && !animation ? point : null;
       if (!hoverPoint) setHot('');
       else if (!raf) raf = requestAnimationFrame(frame);
     },
@@ -71,7 +73,7 @@ async function begin() {
     if (animation) {
       const { start, ms, from, to } = animation;
       const elapsed = Math.max(0, now - start) / ms;
-      if (nav.route === 'atmung') pose.progress = (from + elapsed) % 1;
+      if (nav.breathing) pose.progress = (from + elapsed) % 1;
       else {
         const t = clamp(elapsed, 0, 1);
         pose.progress = from + (to - from) * t * t * (3 - 2 * t);
@@ -86,13 +88,17 @@ async function begin() {
     }
     if (!dirty || !app.clientWidth || !app.clientHeight) return;
     dirty = false;
-    const viewport = frameModel(nav, parts, anchors, camera, mode, selected, hot);
+    $('previews').classList.toggle(
+      'obscured',
+      pose.progress > 0.08 || pose.zoom > 1.3 || Math.abs(pose.panX) > 60,
+    );
+    const viewport = frameModel(nav, parts, anchors, camera, mode, selected, hot, moving);
     const pct = Math.round(pose.progress * 100);
     slider.value = String(pct);
     $('pct').value = pct + ' %';
     slider.setAttribute('aria-valuetext', $('pct').value);
     slider.style.setProperty('--pct', pct + '%');
-    const breathing = nav.route === 'atmung';
+    const breathing = nav.breathing;
     if (breathing) {
       $('travel').textContent =
         pct === 0 || pct === 100
@@ -104,7 +110,7 @@ async function begin() {
               : 'Ausatmen · Zwerchfell steigt';
     }
     controls.update();
-    arrange(viewport, nav.route, pose, !mode && !nav.alone && (!animation || breathing), hot);
+    arrange(viewport, nav.route, pose, !mode && !nav.single && (!animation || breathing), hot);
     render(viewport.W, viewport.H, moving || controls.dragging());
     $('loading').hidden = true;
   }
@@ -122,7 +128,7 @@ async function begin() {
     if (from >= 1) direction = -1;
     else if (from <= 0) direction = 1;
     const to = direction > 0 ? 1 : 0;
-    const ms = nav.route === 'atmung' ? 5200 : Math.max(500, Math.abs(to - from) * 5400);
+    const ms = nav.breathing ? 5200 : Math.max(500, Math.abs(to - from) * 5400);
     animation = { start: performance.now(), from, to, ms };
     setButton('play', 'pause', 'Animation anhalten');
     schedule();
@@ -136,7 +142,7 @@ async function begin() {
   function update() {
     const { route, alone } = nav,
       current = tab(route),
-      breathing = route === 'atmung';
+      breathing = nav.breathing;
     app.dataset.section = current;
     for (const key of Object.keys(views) as View[]) {
       $(key).setAttribute('aria-pressed', String(key === current));
@@ -144,19 +150,28 @@ async function begin() {
       else $(key).removeAttribute('aria-current');
     }
     document.title = (alone ? nameOf(catalog[alone]) : title(route)) + ' · Anatomie 3D';
-    $('family').hidden = !isGroup(route) || !!alone || !!mode;
-    $('familyName').textContent = title(route);
-    $('backLabel').textContent = title(parent(route));
-    $('returnLabel').textContent = 'Zurück zu ' + title(route);
-    $('return').hidden = !alone;
-    $('dock').hidden = !!alone;
+    $('previews').hidden = route !== 'uebersicht' || !!alone || !!mode;
+    $('focusBar').hidden = (!isGroup(route) && !alone) || !!mode;
+    $('familyName').textContent = alone ? nameOf(catalog[alone]) : title(route);
+    const back = nav.backTo ? nameOf(catalog[nav.backTo]) : title(route);
+    $('backLabel').textContent = alone ? back : title(parent(route));
+    $('returnLabel').textContent = 'Zurück zu ' + back;
+    $('return').hidden = !nav.single;
+    $('dock').hidden = nav.single;
+    $('detailTools').hidden = !nav.assembly;
+    $('resolution').hidden = !alone || !$('resolution').textContent;
+    $('pieceCount').textContent = (nav.assembly?.length ?? 0) + ' Teile';
+    $('inside').hidden = !interiors[alone];
+    $('inside').setAttribute('aria-pressed', String(nav.interior));
+    $('inside').textContent = nav.interior ? 'Alle Teile' : 'Innenansicht';
+    $('colors').setAttribute('aria-pressed', String(pose.colors));
     $('dock').setAttribute('aria-label', breathing ? 'Atmung' : 'Explosionsansicht');
     $('quantity').textContent = breathing ? 'Atemzyklus' : 'Explosionsgrad';
     $('travel').hidden = !breathing;
     $('start').hidden = $('end').hidden = breathing;
-    $('tag').hidden = !!alone;
+    $('tag').hidden = nav.single;
     $('tag').setAttribute('aria-pressed', String(pose.labels));
-    $('restore').hidden = !nav.removed.size || !!mode || !!alone;
+    $('restore').hidden = !nav.removed.size || !!mode || nav.single || nav.interior;
     $('restore').textContent = nav.removed.size + ' einblenden';
     $('tools').hidden = $('cameraWrap').hidden = !!mode;
     panel.hidden = !mode;
@@ -194,12 +209,20 @@ async function begin() {
     controls.hide();
     controls.cancel();
     nav.visit(route, alone, reset);
+    activate(alone, (state) => {
+      const badge = $('resolution');
+      badge.textContent = state === 'ready' ? 'HD' : state === 'loading' ? 'HD …' : '';
+      badge.title = state === 'ready' ? 'Hohe Auflösung' : 'Detailmodell wird geladen';
+      badge.hidden = state === 'base';
+      schedule();
+    });
     direction = pose.progress >= 1 ? -1 : 1;
     fromList = false;
     const hash = fragment(route, alone);
     if (!external && location.hash !== hash) {
       if (location.protocol === 'file:') location.hash = hash;
-      else history.pushState(null, '', location.pathname + location.search + hash);
+      else if (/^https?:$/.test(location.protocol))
+        history.pushState(null, '', location.pathname + location.search + hash);
     }
     close();
   }
@@ -208,9 +231,24 @@ async function begin() {
     if (!p) return;
     fromList = fromSearch;
     selected = id;
-    const canHide = !nav.alone && nav.visible.length > 1;
-    open('detail', nameOf(p), details(p, !!nav.alone, canHide));
-    $('solo').onclick = () => go(nav.route, nav.alone ? '' : id);
+    const canHide = !nav.single && nav.visible.length > 1;
+    open('detail', nameOf(p), details(p, nav.single, canHide));
+    $('solo').onclick = () => go(nav.route, nav.single ? nav.backTo : id);
+    if (interiors[id])
+      $('openInside').onclick = () => {
+        go(nav.route, id);
+        nav.showInterior(true);
+        update();
+      };
+    $('body').onclick = (e) => {
+      const part =
+        e.target instanceof Element ? e.target.closest<HTMLButtonElement>('[data-part]')?.dataset.part : null;
+      if (!part || mode !== 'detail') return;
+      go(nav.route, id);
+      nav.removed.delete(part);
+      controls.fit();
+      detail(part);
+    };
     $('all').onclick = () => showMenu();
     $('region').onclick = () => go(p.group);
     if (canHide)
@@ -228,7 +266,8 @@ async function begin() {
   }
   function showMenu(restore = false, focus = false) {
     selected = '';
-    open('list', 'Strukturen', menu());
+    if (!restore) listContext = nav.alone;
+    open('list', 'Strukturen', menu(listContext));
     const input = $('partSearch'),
       results = $('results');
     const sections = Array.from(panel.querySelectorAll('details'));
@@ -236,7 +275,7 @@ async function begin() {
       const term = input.value.trim();
       $('groups').hidden = !!term;
       results.hidden = !term;
-      results.innerHTML = term ? rows(search(term)) : '';
+      results.innerHTML = term ? rows(search(term), true) : '';
       panel.scrollTop = 0;
     }
     input.oninput = filter;
@@ -259,6 +298,7 @@ async function begin() {
     $('body').onclick = (e) => {
       const b = e.target instanceof Element ? e.target.closest('button') : null;
       if (!b || mode !== 'list') return;
+      if (b.dataset.zoom) return go(catalog[b.dataset.zoom].group, b.dataset.zoom);
       if (b.dataset.show) return go(b.dataset.show as Group);
       const id = b.dataset.part;
       if (!id) return;
@@ -266,7 +306,7 @@ async function begin() {
       scroll = panel.scrollTop;
       expanded = sections.filter((s) => s.open).map((s) => s.id);
       if (!nav.visible.some((p) => p.id === id)) {
-        go(catalog[id].group);
+        go(catalog[id].group, catalog[id].parentId ?? '');
         nav.removed.delete(id);
       }
       controls.fit();
@@ -281,9 +321,36 @@ async function begin() {
     if (focus || matchMedia('(pointer:fine)').matches) input.focus({ preventScroll: true });
   }
 
+  for (const [id, yaw] of [
+    ['schaedel', -0.58],
+    ['grosshirn', 1.04],
+    ['herz', 0.32],
+  ] as const) {
+    const b = document.createElement('button'),
+      thumb = document.createElement('canvas');
+    const p = catalog[id];
+    b.innerHTML = '<span>' + p.title + '</span><small>' + p.sources.length + ' Teile</small>';
+    b.setAttribute('aria-label', p.title + ' im Detail, ' + p.sources.length + ' Teile');
+    b.onclick = () => go(p.group, id);
+    thumb.height = thumb.width = 164;
+    thumb.setAttribute('aria-hidden', 'true');
+    b.prepend(thumb);
+    $('previews').append(b);
+    thumbnail(id, thumb, yaw);
+  }
   for (const key of Object.keys(views) as View[]) $(key).onclick = () => go(key);
-  $('family').onclick = () => go(parent(nav.route));
-  $('return').onclick = () => go(nav.route);
+  $('family').onclick = () => (nav.alone ? go(nav.route, nav.backTo) : go(parent(nav.route)));
+  $('return').onclick = () => go(nav.route, nav.backTo);
+  $('pieces').onclick = () => showMenu();
+  $('colors').onclick = () => {
+    pose.colors = !pose.colors;
+    update();
+  };
+  $('inside').onclick = () => {
+    stop();
+    nav.showInterior(!nav.interior);
+    update();
+  };
   $('home').onclick = $('reset').onclick = () => go('uebersicht', '', true);
   $('restore').onclick = () => {
     nav.removed.clear();
@@ -315,22 +382,26 @@ async function begin() {
       /* camera handled it */
     } else if (e.key === 'Escape') {
       if (mode) close();
-      else if (nav.alone) go(nav.route);
+      else if (nav.alone) go(nav.route, nav.backTo);
       else if (animation) stop();
       else if (nav.route !== 'uebersicht') go(parent(nav.route));
     } else if (e.key.toLowerCase() === 'r') go('uebersicht', '', true);
-    else if (e.key === ' ' && !mode && !nav.alone && !(e.target instanceof HTMLButtonElement) && !input)
+    else if (e.key === ' ' && !mode && !nav.single && !(e.target instanceof HTMLButtonElement) && !input)
       animate();
     else return;
     e.preventDefault();
   });
-  function openHash() {
+  function openHash(event?: Event) {
     const { route, alone } = parse(location.hash);
+    // A file: navigation already changed the UI synchronously. Do not close
+    // a result panel again when the browser later dispatches hashchange.
+    if (event && route === nav.route && alone === nav.alone) return;
     go(route, alone, false, true);
   }
   window.addEventListener('hashchange', openHash);
   new ResizeObserver(() => schedule()).observe(app);
   new ResizeObserver(() => schedule()).observe(panel);
+  new ResizeObserver(() => schedule()).observe($('focusBar'));
   document.fonts.ready.then(() => schedule());
   openHash();
 }

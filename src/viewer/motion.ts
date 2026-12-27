@@ -5,6 +5,8 @@ import type { Mesh } from 'three';
 // Pull the visible muscles to one side and the viscera to the other,
 // leaving the central skeleton as a landmark.
 const cutaway: Record<string, Vector> = {
+  sehbahn: [565, -60, 120],
+  zwischenhirn: [685, 95, 10],
   grosshirn: [572, 43, 24],
   kleinhirn: [750, 66, -10],
   hirnstamm: [717, -8, 63],
@@ -51,6 +53,8 @@ export function travel(route: Route, p: Part): Vector {
     // Each group fans out from an intact skeleton. Related structures
     // use the same relative spacing in their regional views.
     if (groups[p.group][1] === 'skelett') return [0, 0, 0];
+    if (p.id === 'zwischenrippen') return [1350, 970, 100];
+    if (p.id.startsWith('strecksystem-')) return [1610 * p.side, 200, z];
     if (p.group === 'stamm') return [x + 340 * p.side, y + 235, z];
     if (p.group === 'armmuskeln') return [x + 1000 * p.side, y + 360, z];
     return [x + 320 * p.side, y - 523, z];

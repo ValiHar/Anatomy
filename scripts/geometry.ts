@@ -3,12 +3,12 @@ import { execFileSync } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { parts, sourceId, groups, type Part } from '../src/model/catalog.ts';
-import { materials, type Finish } from '../src/model/materials.ts';
+import { materials, tissue } from '../src/model/materials.ts';
 import { bake } from './bake.ts';
 
-const directory = 'BodyParts3D_3.0_obj_99';
+const archive = (detail: boolean) => 'BodyParts3D_3.0_obj_' + (detail ? '95' : '99');
 const source = 'https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/';
-function fetchData() {
+function fetchData(directory: string) {
   const zip = '.cache/' + directory + '.zip';
   mkdirSync('.cache', { recursive: true });
   if (!existsSync(zip)) {
@@ -19,16 +19,9 @@ function fetchData() {
   }
   execFileSync('unzip', ['-oq', zip, '-d', '.cache']);
 }
-function finishOf(part: Part, id: string): Finish {
-  if (part.id === 'herz' && id !== '7274')
-    return ['4706', '4707', '4713', '71567'].includes(id) ? 'vein' : 'coronary';
-  if (id === '7337' || id === '7371') return 'lowerLung';
-  return part.finish;
-}
-
 // BodyParts3D includes one normal per position and triangular faces. Preserve
 // the common origin, rotate Z-up into Y-up and place the chest near Z=0.
-function parse(source: string, part: Part) {
+function parse(source: string, part: Part, detail: boolean) {
   const pos: number[] = [],
     norm: number[] = [],
     index: number[] = [];
@@ -71,7 +64,20 @@ function parse(source: string, part: Part) {
   const system = groups[part.group][1];
   const ratio =
     part.finish === 'lung' ? 0.95 : system === 'muskeln' ? 0.08 : part.group === 'gehirn' ? 0.21 : 0.32;
-  const target = Math.min(triangles, Math.round(190 + triangles * ratio), part.id === 'herz' ? 28000 : 13000);
+  // Close-ups have their own budget, independent of the full-body model.
+  const cap =
+    part.id === 'herz'
+      ? triangles
+      : part.id === 'grosshirn'
+        ? 22000
+        : part.id === 'schaedel'
+          ? 56000
+          : part.sources.length > 8
+            ? 39000
+            : 130000;
+  const target = detail
+    ? Math.min(triangles, cap)
+    : Math.min(triangles, Math.round(240 + triangles * ratio), part.id === 'herz' ? 28000 : 13000);
   const [k] = MeshoptSimplifier.simplify(new Uint32Array(index), p, 3, target * 3, 0.026, [
     'RegularizeLight',
   ]);
@@ -91,10 +97,11 @@ function parse(source: string, part: Part) {
     throw Error('Invalid simplification for ' + part.id);
   return { positions, normals, k };
 }
-function assemble(part: Part) {
+function assemble(part: Part, detail: boolean) {
+  const directory = archive(detail);
   const meshes = part.sources.map((id) => ({
-    ...parse(read('.cache/' + directory + '/' + sourceId(id) + '.obj', 'utf8'), part),
-    finish: Object.keys(materials).indexOf(finishOf(part, String(id))),
+    ...parse(read('.cache/' + directory + '/' + sourceId(id) + '.obj', 'utf8'), part, detail),
+    finish: Object.keys(materials).indexOf(tissue(id, part.finish)),
   }));
   const count = meshes.reduce((sum, g) => sum + g.positions.length / 3, 0);
   const p = new Float32Array(count * 3),
@@ -110,18 +117,19 @@ function assemble(part: Part) {
     for (const i of g.k) k[t++] = v + i;
     v += g.positions.length / 3;
   }
-  return { p, n, m, k };
+  const ranges = Uint32Array.from(meshes.flatMap((g) => [g.positions.length / 3, g.k.length]));
+  return { p, n, m, k, ranges };
 }
 const bytes = (a: ArrayBufferView) => Buffer.from(a.buffer, a.byteOffset, a.byteLength);
 
 // Bake contact shadows with neighbouring parts of the same system in place.
 // Never let the enclosing skull cast a permanent shadow on the brain, etc.
-function occlusion(data: ReturnType<typeof assemble>[]) {
+function occlusion(data: ReturnType<typeof assemble>[], models: Part[]) {
   const batches: Buffer[] = [];
   let at = 0;
   while (at < data.length) {
     const key = (i: number) =>
-      groups[parts[i].group][1] === 'organe' ? parts[i].group : groups[parts[i].group][1];
+      groups[models[i].group][1] === 'organe' ? models[i].group : groups[models[i].group][1];
     let end = at + 1;
     while (end < data.length && key(end) === key(at)) end++;
     const batch = data.slice(at, end);
@@ -150,11 +158,14 @@ function occlusion(data: ReturnType<typeof assemble>[]) {
   );
 }
 
-export async function encode(preview = false) {
-  if (!existsSync('.cache/' + directory)) fetchData();
+export async function prepare(detail: boolean) {
+  const directory = archive(detail);
+  if (!existsSync('.cache/' + directory)) fetchData(directory);
   await Promise.all([MeshoptEncoder.ready, MeshoptSimplifier.ready]);
+}
+export function encode(preview = false) {
   console.time('mesh preparation');
-  const data = parts.map(assemble);
+  const data = parts.map((p) => assemble(p, false));
   console.timeEnd('mesh preparation');
   const total = data.reduce((sum, g) => sum + g.m.length, 0);
   console.log(
@@ -166,14 +177,23 @@ export async function encode(preview = false) {
     'triangles',
   );
   console.time('ambient occlusion');
-  const ao = preview ? Buffer.alloc(total, 235) : occlusion(data);
+  const ao = preview ? Buffer.alloc(total, 235) : occlusion(data, parts);
   console.timeEnd('ambient occlusion');
+  return pack(data, ao, preview);
+}
+
+export function encodeDetail(p: Part) {
+  const g = assemble(p, true);
+  return { geometry: pack([g], occlusion([g], [p]), false), triangles: g.k.length / 3 };
+}
+
+function pack(data: ReturnType<typeof assemble>[], ao: Buffer, preview: boolean) {
   // Same delta streams as the B48 viewer. Store occlusion in a narrower
   // range because some surfaces are intentionally nested at rest.
   const out: Buffer[] = [];
   let ix = 0;
-  for (const { p, n, k, m } of data) {
-    out.push(bytes(Uint32Array.of(m.length, k.length)));
+  for (const { p, n, k, m, ranges } of data) {
+    out.push(bytes(ranges));
     for (let j = 0; j < 3; j++) {
       const coords = new Int32Array(m.length),
         norm = new Int8Array(m.length);

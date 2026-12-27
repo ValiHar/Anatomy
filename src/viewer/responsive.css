@@ -138,7 +138,7 @@
   #partSearch::placeholder {
     font-size: 13px;
   }
-  #family {
+  #focusBar {
     top: calc(var(--header) + 5px);
     left: 50%;
     transform: translateX(-50%);
@@ -299,7 +299,7 @@
     bottom: auto;
     top: calc(var(--header) + 3px);
   }
-  #family {
+  #focusBar {
     left: 60px;
     transform: none;
   }
@@ -389,5 +389,110 @@
   }
   #tools button {
     width: 32px;
+  }
+}
+@media (max-width: 935px), (max-height: 520px) {
+  #focusBar {
+    gap: 6px;
+  }
+  #family {
+    max-width: min(44vw, 340px);
+  }
+  #detailTools button {
+    min-height: 32px;
+    font-size: 11px;
+    padding: 5px 9px;
+  }
+  #detailTools #colors {
+    width: 32px;
+  }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  #focusBar {
+    width: calc(100% - 2 * var(--gap));
+    justify-content: center;
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  #family {
+    max-width: calc(100% - 60px);
+    padding-inline: 6px;
+  }
+  #detailTools {
+    justify-content: center;
+    width: 100%;
+  }
+  #app:has(#detailTools:not([hidden])) #restore {
+    top: calc(var(--header) + 77px);
+  }
+  .callout.component {
+    font-size: clamp(10px, 2.7vw, 12px);
+    padding: 3px;
+  }
+  .callout.component span {
+    -webkit-line-clamp: 3;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #focusBar {
+    max-width: calc(100% - 72px);
+  }
+  #focusBar #backLabel,
+  #focusBar #familyName::before {
+    display: none;
+  }
+  #focusBar #family {
+    max-width: 26vw;
+  }
+  #focusBar #detailTools button {
+    min-height: 29px;
+    font-size: 10px;
+  }
+  #restore {
+    top: calc(var(--header) + 40px);
+    padding: 6px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 1260px), (max-height: 650px) {
+  #previews {
+    display: none;
+  }
+}
+@media (max-width: 720px) and (min-height: 750px) {
+  #previews {
+    top: calc(var(--header) + 7px);
+    left: var(--gap);
+    right: var(--gap);
+    display: flex;
+    justify-content: center;
+    transform: none;
+    flex-direction: row;
+    gap: 6px;
+  }
+  #previews button {
+    padding: 3px 8px 3px 4px;
+    flex: 1;
+    flex-direction: row;
+    font-size: clamp(10px, 2.7vw, 12px);
+    max-width: 142px;
+  }
+  #previews canvas {
+    width: 29px;
+    height: 29px;
+  }
+  #previews > span,
+  #previews small {
+    display: none;
+  }
+}
+@media (max-width: 930px), (max-height: 580px) {
+  .callout.component small {
+    display: none;
+  }
+}
+@media (min-width: 1261px) {
+  #previews.obscured {
+    display: none;
   }
 }

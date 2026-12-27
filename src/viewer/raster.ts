@@ -1,4 +1,6 @@
 import * as T from 'three';
+import type { Part } from '../model/catalog.ts';
+import type { Parts } from './renderer.ts';
 import { side } from './lighting.ts';
 // Fallback for environments where WebGL2 is disabled. The same Three.js meshes,
 // camera and transforms are rasterized with a depth buffer in orthographic view.
@@ -16,11 +18,24 @@ export function raster(
     frame = ctx.createImageData(W, H);
     depth = new Float32Array(W * H);
   }
+  frame.data.fill(0);
+  project(scene.children as Parts[string][], cam, W, H, depth, { out: frame.data, atlas });
+  ctx.putImageData(frame, 0, 0);
+}
+
+// A small object-ID pass uses exactly the same projection and depth test
+// as the fallback renderer. No readback from WebGL or DOM hit testing.
+function project(
+  objects: Parts[string][],
+  cam: T.OrthographicCamera,
+  W: number,
+  H: number,
+  depth: Float32Array,
+  target: { out: Uint8ClampedArray; atlas: Uint8Array } | { owner: Uint16Array },
+) {
   depth.fill(-1e8);
-  let out = frame.data;
-  out.fill(0);
   let vp = new T.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
-  for (const o of scene.children as T.Mesh<T.BufferGeometry, T.ShaderMaterial>[]) {
+  for (const [objectIndex, o] of objects.entries()) {
     if (!o.visible) continue;
     const g = o.geometry,
       a = g.attributes,
@@ -32,7 +47,7 @@ export function raster(
     const q = new T.Matrix4().multiplyMatrices(vp, o.matrixWorld).elements,
       r = new T.Matrix4().multiplyMatrices(cam.matrixWorldInverse, o.matrixWorld).elements;
     let v = buffers.get(o);
-    if (!v) {
+    if (!v || v.length !== p.length * 2) {
       v = new Float32Array(p.length * 2);
       buffers.set(o, v);
     }
@@ -43,6 +58,7 @@ export function raster(
       v[j] = (q[0] * x + q[4] * y + q[8] * z + q[12] + 1) * W * 0.5;
       v[j + 1] = (1 - q[1] * x - q[5] * y - q[9] * z - q[13]) * H * 0.5;
       v[j + 2] = -(q[2] * x + q[6] * y + q[10] * z + q[14]) * 4096;
+      if ('owner' in target) continue;
       x = n[i];
       y = n[i + 1];
       z = n[i + 2];
@@ -50,7 +66,8 @@ export function raster(
       v[j + 4] = r[1] * x + r[5] * y + r[9] * z;
       v[j + 5] = r[2] * x + r[6] * y + r[10] * z;
     }
-    let emp = o.material.uniforms.emph.value;
+    const emp = 'out' in target ? o.material.uniforms.emph.value : 0,
+      tint: T.Vector3 = 'out' in target ? o.material.uniforms.tint.value : null;
     for (let f = 0; f < ix.length; f += 3) {
       let ia = ix[f],
         ib = ix[f + 1],
@@ -82,15 +99,20 @@ export function raster(
             l = py * W + px;
           if (z <= depth[l]) continue;
           depth[l] = z;
+          if ('owner' in target) {
+            target.owner[l] = objectIndex + 1;
+            continue;
+          }
+          const { atlas, out } = target;
           const nx = v[i + 3] * aa + v[j + 3] * b + v[k + 3] * c,
             ny = v[i + 4] * aa + v[j + 4] * b + v[k + 4] * c,
             nz = v[i + 5] * aa + v[j + 5] * b + v[k + 5] * c;
           const sc = (side * 0.496) / Math.sqrt(nx * nx + ny * ny + nz * nz + 1e-8);
           let idx = 4 * (bm + ((nx * sc + side * 0.5) | 0) + side * ((ny * sc + side * 0.5) | 0)),
             s = ((aa * oc[ia] + b * oc[ib] + c * oc[ic]) * 0.91) / 255 + 0.09;
-          let cr = atlas[idx] * s,
-            cg = atlas[idx + 1] * s,
-            cb = atlas[idx + 2] * s;
+          let cr = atlas[idx] * s * tint.x,
+            cg = atlas[idx + 1] * s * tint.y,
+            cb = atlas[idx + 2] * s * tint.z;
           if (emp < 0) {
             cr += (cr - 18) * emp;
             cg += (cg - 34) * emp;
@@ -110,5 +132,56 @@ export function raster(
       }
     }
   }
-  ctx.putImageData(frame, 0, 0);
+}
+
+export function surfaceLabels(
+  list: Part[],
+  meshes: Parts,
+  cam: T.OrthographicCamera,
+  width: number,
+  height: number,
+) {
+  const scale = Math.min(0.55, 480 / Math.max(width, height));
+  const w = Math.ceil(width * scale),
+    h = Math.ceil(height * scale);
+  const owner = new Uint16Array(w * h);
+  const objects = list.map((p) => meshes[p.id]);
+  objects.forEach((o) => o.updateMatrixWorld(true));
+  project(objects, cam, w, h, new Float32Array(owner.length), { owner });
+  const stats = list.map((p) => ({ p, x: 0, y: 0, n: 0, score: -Infinity, px: 0, py: 0 }));
+  // Estimate distance to the component's silhouette in two passes.
+  // Prefer broad visible patches near the centroid over isolated tips.
+  const margin = new Uint16Array(owner.length);
+  for (let i = 0; i < owner.length; i++) {
+    const id = owner[i];
+    if (!id) continue;
+    const s = stats[id - 1];
+    s.n++;
+    s.x += i % w;
+    s.y += Math.floor(i / w);
+    if (i % w && id === owner[i - 1] && id === owner[i - w])
+      margin[i] = 1 + Math.min(margin[i - 1], margin[i - w]);
+  }
+  for (let i = owner.length - 1; i >= 0; i--) {
+    const id = owner[i];
+    if (!id) continue;
+    const s = stats[id - 1];
+    margin[i] =
+      (i + 1) % w && id === owner[i + 1] && id === owner[i + w]
+        ? Math.min(margin[i], 1 + Math.min(margin[i + 1], margin[i + w]))
+        : 0;
+    const x = i % w,
+      y = Math.floor(i / w);
+    const score = Math.min(margin[i], 8) - 0.07 * Math.hypot(x - s.x / s.n, y - s.y / s.n);
+    if (score > s.score) {
+      s.px = x;
+      s.py = y;
+      s.score = score;
+    }
+  }
+  const coords = new Map<Part, [number, number]>();
+  for (const s of stats.sort((a, b) => b.n - a.n)) {
+    if (s.n >= 12) coords.set(s.p, [(s.px * width) / w, (s.py * height) / h]);
+  }
+  return coords;
 }

@@ -307,3 +307,48 @@ details[open] summary svg {
     transform: none;
   }
 }
+.part-row button span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+.part-row em {
+  color: var(--accent);
+  font-size: 10px;
+  font-style: normal;
+  white-space: nowrap;
+}
+#panel .components button {
+  padding-left: 9px;
+}
+#panel .context {
+  color: var(--blush);
+  font-size: 12px;
+  font-weight: 600;
+}
+#panel .context + p {
+  margin-top: 5px;
+}
+#panel .actions button {
+  white-space: normal;
+}
+#panel .shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 15px;
+}
+#panel .shortcuts button {
+  font-size: 12px;
+  border: 1px solid #78b9ad47;
+  background: #364f4c38;
+  border-radius: 20px;
+  padding: 8px 11px;
+}
+#panel .shortcuts small {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+#panel .shortcuts button:hover {
+  background: #365653;
+}
