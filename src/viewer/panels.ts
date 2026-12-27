@@ -73,7 +73,11 @@ export const about = `<p>Die Übersicht zeigt den ganzen Körper mit allen model
 <h3>Modell bedienen</h3>
 <p>Ziehe zum Drehen, halte die Umschalttaste zum Verschieben. Zoome mit dem Mausrad oder zwei Fingern. Wähle eine Beschriftung oder eine Struktur direkt im Modell aus.</p>
 <p>Mit dem Regler trennst du die Strukturen. In der Ansicht „Atmung“ durchläufst du damit einen Atemzug.</p>
-<p class="small">/ Suche · 1–7 Blickwinkel · Pfeiltasten drehen · + und − zoomen · Leertaste Wiedergabe · Esc zurück · R zurücksetzen</p>
+<h3>Beschriftungen</h3>
+<p>Beim Heranzoomen erscheinen die Namen der sichtbaren Einzelteile. Fahre mit der Maus über eine Stelle, um auch Teile ohne eigene Linie zu erkennen. R steht für rechts und L für links.</p>
+<p>Über den Pfeil am Etikettensymbol kannst du „Einzelteile“ schon in der Gesamtansicht zeigen. „Kompakt“ reduziert die Zahl der Linien. Im selben Menü schaltest du die lateinischen Namen ein und aus.</p>
+<p class="small">/ Suche · L Beschriftungen · 1–7 Blickwinkel · Pfeiltasten drehen · + und − zoomen · Leertaste Wiedergabe · Esc zurück · R zurücksetzen</p>
+<h3>Einzelteile erkunden</h3>
 <p>Wähle „Teile erkunden“, um eine Gruppe zu öffnen. Der Regler trennt jetzt ihre Einzelteile. Das Farbsymbol hebt Grenzen hervor. Bei Herz, Schädel und Großhirn legt die Innenansicht verdeckte Strukturen frei.</p>
 <h3>Umfang und Grenzen</h3>
 <p>${leaves.length} einzeln aufrufbare Teilmodelle eines Erwachsenen. ${Object.keys(components).length} Gruppen lassen sich zerlegen. Die Online-Nahansichten laden feinere Oberflächen nach (HD). Die Offline-Kopie enthält alle Teile in Grundauflösung.</p>

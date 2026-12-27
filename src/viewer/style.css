@@ -165,10 +165,24 @@ svg {
   stroke-width: 1;
   stroke-linejoin: round;
 }
+#leaders {
+  filter: drop-shadow(0 1px 1px #0e171c9c);
+}
 #leaders circle {
   fill: var(--accent);
   stroke: #163b35;
   stroke-width: 1.6;
+}
+#leaders path.hot {
+  opacity: 1;
+  stroke: #b6ffeb;
+  stroke-width: 2;
+}
+#leaders circle.hot {
+  fill: #fff;
+  stroke: #3e907a;
+  stroke-width: 3;
+  r: 5px;
 }
 .callout {
   position: absolute;
@@ -179,6 +193,9 @@ svg {
   letter-spacing: -0.012em;
   color: #e3eeeb;
   text-shadow: 0 1px 5px #031210b3;
+}
+.callout.overlay {
+  background: #101f21e8;
 }
 .callout.hot,
 .callout:hover,
@@ -382,7 +399,7 @@ kbd {
   border-radius: 50%;
 }
 #cutaway,
-#tag {
+#labelTools {
   align-self: center;
 }
 #tools button[aria-pressed='true'] {
@@ -613,6 +630,11 @@ output {
   top: 0;
   display: grid;
   gap: 3px;
+  width: max-content;
+  max-width: 290px;
+  white-space: normal;
+  hyphens: auto;
+  overflow-wrap: anywhere;
   font-weight: 570;
   font-size: clamp(13px, 1vw, 16px);
   text-align: left;
@@ -684,21 +706,6 @@ output {
   border-color: #80cdb962;
   color: var(--accent);
 }
-.callout.component {
-  white-space: normal;
-  overflow-wrap: anywhere;
-  line-height: 1.28;
-}
-.callout.component span,
-.callout.component small {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
-  overflow: hidden;
-}
-.callout.component span {
-  -webkit-line-clamp: 2;
-}
 #restore {
   z-index: 1;
   background-color: #172629;
@@ -749,4 +756,138 @@ output {
 .callout[data-side='0'] {
   text-align: center;
   justify-items: center;
+}
+.term {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.term b {
+  flex: none;
+  color: var(--accent);
+  font-size: 0.72em;
+  font-weight: 660;
+  background: #75c4b115;
+  border: 1px solid #94d0c543;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  width: 1.63em;
+  height: 1.63em;
+}
+.callout[data-side='-1'] .term {
+  flex-direction: row-reverse;
+}
+#labels:not(.bilingual) small {
+  display: none;
+}
+#hint {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  display: grid;
+  gap: 4px;
+  max-width: min(320px, 85vw);
+  background: #101f21f7;
+  box-shadow: 0 8px 26px #05080b59;
+  border: 1px solid #80cdb96b;
+  border-radius: 12px;
+  padding: 11px 15px;
+  font-size: 14px;
+}
+#hint strong {
+  font-weight: 610;
+}
+#hint span {
+  color: var(--accent);
+  font-size: 11px;
+}
+#hint span:empty {
+  display: none;
+}
+#hint small {
+  color: #b7c9c6;
+}
+#tools {
+  z-index: 2;
+}
+#labelTools {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-radius: 26px;
+  padding: 2px;
+}
+#tools #labelSettings {
+  height: 28px;
+  border-radius: 14px;
+}
+#labelSettings svg {
+  width: 16px;
+  height: 16px;
+  transform: rotate(90deg);
+}
+#labelSettings[aria-expanded='true'] svg {
+  transform: rotate(-90deg);
+}
+#labelOptions {
+  position: absolute;
+  right: calc(100% + 13px);
+  bottom: -3px;
+  width: min(275px, 90vw);
+  background-color: #101c20;
+  padding: 10px;
+  max-height: calc(100dvh - var(--header) - 30px);
+  overflow: auto;
+}
+#labelOptions strong {
+  font-size: 14px;
+  padding: 6px 10px 12px;
+  display: block;
+  font-weight: 610;
+}
+#tools #labelOptions button {
+  width: 100%;
+  height: auto;
+  display: grid;
+  grid-template-columns: 17px 1fr;
+  text-align: left;
+  border-radius: 10px;
+  padding: 10px;
+  line-height: 1.35;
+  white-space: normal;
+  gap: 3px 9px;
+}
+#labelOptions small {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 450;
+}
+#labelOptions button[aria-pressed='false'] svg {
+  visibility: hidden;
+}
+#labelOptions label {
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  cursor: pointer;
+  margin-top: 6px;
+  padding: 12px 10px;
+}
+#labelOptions input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+#labelOptions p {
+  font-size: 11px;
+  margin: 3px 10px;
+  color: var(--muted);
 }

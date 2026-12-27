@@ -65,12 +65,20 @@ export function decodeGeometry(bytes: DataView, ids = meshIds) {
 
 // Attribute slices share the packed assembly's memory. Only the local
 // indices must change when a part becomes independently selectable.
-interface Range {
+export interface Range {
   id: string;
   start: number;
   first: number;
   vertices: number;
   indices: number;
+}
+// A hit on a packed mesh still identifies one source model. The raycaster
+// gives us a triangle number, while the decoder stores index offsets.
+export function hitPart(id: string, geometry: T.BufferGeometry, face: number) {
+  const ranges: Range[] | undefined = geometry.userData.ranges;
+  if (!ranges || ranges.length < 2) return id;
+  const index = face * 3;
+  return ranges.find((r) => index >= r.first && index < r.first + r.indices)?.id ?? id;
 }
 export function splitGeometry(p: Part, whole: T.BufferGeometry) {
   const ranges: Range[] = whole.userData.ranges;

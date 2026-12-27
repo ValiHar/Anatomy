@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { Box3, Mesh, OrthographicCamera, ShaderMaterial, Vector3 } from 'three';
 import { parts, sourceId, catalog, type Part } from '../src/model/catalog.ts';
 import { components, lookup, leaves } from '../src/model/components.ts';
-import { decodeGeometry, splitGeometry } from '../src/viewer/decode.ts';
+import { decodeGeometry, hitPart, splitGeometry } from '../src/viewer/decode.ts';
 import { signature } from '../scripts/layout.ts';
 import { spread } from '../src/viewer/explode.ts';
 import { surfaceLabels } from '../src/viewer/raster.ts';
@@ -41,7 +41,10 @@ function inspect(p: Part, g: Mesh['geometry']) {
     const x = piece.boundingBox!.getCenter(new Vector3()).x;
     // Cardiac laterality refers to the chambers, not the body's midline.
     if (part.side && p.id !== 'herz') assert.equal(Math.sign(x), part.side, id);
+    assert.equal(hitPart(p.id, g, indices / 3), id);
     indices += piece.index!.count;
+    assert.equal(hitPart(p.id, g, indices / 3 - 1), id);
+    assert.equal(hitPart(id, piece, 0), id);
     meshes[id] = new Mesh(piece, material);
   }
   assert.equal(indices, g.index!.count);
@@ -86,6 +89,21 @@ for (const p of parts) {
     assert(labels.has(lookup.FMA7274));
     assert(!labels.has(lookup.FMA7235), 'Mitral valve occluded by wall');
     assert(surfaceLabels([lookup.FMA7235], high, camera, 720, 720).has(lookup.FMA7235));
+  }
+  if (p === catalog['lunge-r']) {
+    const camera = new OrthographicCamera(-150, 150, 150, -150, 0.1, 1000);
+    camera.position.copy(a.getCenter(new Vector3())).add(new Vector3(0, 0, 500));
+    camera.updateMatrixWorld(true);
+    const packed = { [p.id]: new Mesh(small, material) };
+    const group = surfaceLabels([p], packed, camera, 720, 720);
+    assert.deepEqual([...group.keys()], [p]);
+    const individual = surfaceLabels([p], packed, camera, 720, 720, { individual: true });
+    const split = surfaceLabels(components[p.id], low, camera, 720, 720);
+    assert.equal(individual.size, 3, 'All three right lung lobes are visible');
+    assert.deepEqual(individual, split, 'Label the same lobe at the same spot in either view');
+    const clipped = surfaceLabels([p], packed, camera, 720, 720, { individual: true, top: 180, bottom: 320 });
+    assert(clipped.size);
+    for (const [, y] of clipped.values()) assert(y >= 180 && y < 320);
   }
 }
 assert.throws(() => decodeGeometry(new DataView(new ArrayBuffer(16)), ['herz']));

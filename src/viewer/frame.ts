@@ -7,41 +7,6 @@ import type { Parts } from './renderer.ts';
 import type { Navigation, Panel } from './navigation.ts';
 import { $ } from './ui.ts';
 
-// Choose representative surface vertices. Long vessels, curved ribs and
-// hollow organs need specific landmarks instead of the bounding box centre.
-const points: Record<string, Vector> = {
-  schaedel: [40, 1595, 68],
-  'schlaefe-r': [-65, 1550, 20],
-  'kopfwender-r': [-38, 1415, 34],
-  'rippen-r': [-90, 1222, 81],
-  'rippen-l': [96, 1222, 80],
-  'lunge-r': [-80, 1285, 87],
-  'lunge-l': [84, 1298, 83],
-  herz: [36, 1227, 76],
-  leber: [-64, 1100, 90],
-  magen: [45, 1086, 90],
-  duenndarm: [-30, 940, 83],
-  dickdarm: [90, 975, 65],
-  'becken-l': [103, 925, 12],
-  'becken-r': [-103, 925, 12],
-  'delta-r': [-197, 1300, 16],
-  'delta-l': [196, 1300, 15],
-  'bizeps-r': [-202, 1158, 0],
-  'bizeps-l': [202, 1158, 0],
-  'quadrizeps-r': [-100, 598, 49],
-  'quadrizeps-l': [95, 598, 49],
-  'zwilling-l': [60, 295, -87],
-  'fussheber-r': [-94, 257, 2],
-  'handbeuger-r': [-239, 961, 0],
-  'speichenmuskel-r': [-243, 996, -5],
-  aorta: [10, 1313, 39],
-  vene: [-20, 1277, 30],
-  zwerchfell: [-62, 1137, 93],
-  bronchien: [6, 1297, 0],
-  grosshirn: [0, 1587, 65],
-  blase: [0, 805, 39],
-  'bauch-l': [19, 1005, 108],
-};
 // Alternate display colours make adjacent bones and convolutions legible.
 const palette: Vector[] = [
   [1.01, 0.82, 0.7],
@@ -52,27 +17,6 @@ const palette: Vector[] = [
   [1, 0.95, 0.99],
   [0.85, 1.05, 0.84],
 ];
-export function landmarks(meshes: Parts) {
-  const anchors: Record<string, V> = {};
-  for (const [id, mesh] of Object.entries(meshes)) {
-    const g = mesh.geometry;
-    const target = points[id] ? new V(...points[id]) : g.boundingBox!.getCenter(new V());
-    const temp = new V(),
-      best = new V();
-    let min = Infinity;
-    for (let i = 0; i < g.attributes.position.count; i++) {
-      temp.fromBufferAttribute(g.attributes.position, i);
-      const d = temp.distanceToSquared(target);
-      if (d < min) {
-        min = d;
-        best.copy(temp);
-      }
-    }
-    anchors[id] = best;
-  }
-  return anchors;
-}
-
 export interface Frame {
   W: number;
   H: number;
@@ -89,11 +33,9 @@ export interface Frame {
 export function frameModel(
   nav: Navigation,
   meshes: Parts,
-  anchors: Record<string, V>,
   camera: OrthographicCamera,
   mode: Panel,
   selected: string,
-  hot: string,
   moving: boolean,
 ): Frame {
   const { yaw, pitch, panX, panY, zoom, progress, labels } = nav.pose;
@@ -132,15 +74,6 @@ export function frameModel(
       maxY = Math.max(maxY, y);
     }
     const focus = p.id === selected;
-    mesh.material.uniforms.emph.value = nav.single
-      ? 0
-      : selected
-        ? focus
-          ? 0.6
-          : -0.57
-        : p.id === hot
-          ? 0.58
-          : 0;
     // In orthographic projection a shift along the view ray leaves every
     // pixel in place. Bring an occluded search hit in front of its context.
     if (focus && !nav.single) mesh.position.addScaledVector(dir, 3000);
@@ -195,19 +128,14 @@ export function frameModel(
   camera.bottom = -camera.top;
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld(true);
-  // With all layers present, static anchors can point at deeper organs
-  // through overlying muscles. Place overview labels on visible surfaces.
-  const surface = nav.assembly || (!nav.alone && nav.route === 'uebersicht');
   const coords: Frame['coords'] =
-    surface && showLabels && !moving && zoom < 1.85
-      ? surfaceLabels(visible, meshes, camera, W, H)
+    showLabels && (!moving || nav.breathing)
+      ? surfaceLabels(visible, meshes, camera, W, H, {
+          individual: nav.individualLabels,
+          top: top + (stacked ? 54 : 4),
+          bottom: bottom - (stacked ? 54 : 4),
+        })
       : new Map();
-  if (!nav.alone && !surface)
-    for (const p of visible) {
-      const mesh = meshes[p.id];
-      const a = anchors[p.id].clone().multiply(mesh.scale).add(mesh.position).project(camera);
-      coords.set(p, [((a.x + 1) * W) / 2, ((1 - a.y) * H) / 2]);
-    }
   const width = (maxX - minX) * scale;
   Object.assign($('shade').style, {
     left: midX + 'px',

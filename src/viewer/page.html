@@ -26,7 +26,10 @@
         id="view"
       ></canvas>
       <svg id="leaders" aria-hidden="true"></svg>
-      <div id="labels"></div>
+      <div id="labels" role="group" aria-label="Beschriftungen"></div>
+      <div id="hint" hidden aria-hidden="true">
+        <span id="hintGroup"></span><strong id="hintName"></strong><small id="hintLatin" lang="la"></small>
+      </div>
       <header id="header">
         <h1>
           <button id="home" aria-label="Anatomie – Modell zurücksetzen">
@@ -111,14 +114,38 @@
           aria-pressed="false"
           title="Schnittansicht öffnen"
         ></button>
-        <button
-          id="tag"
-          data-i="tag"
-          class="glass"
-          title="Beschriftungen"
-          aria-label="Beschriftungen"
-          aria-pressed="true"
-        ></button>
+        <div id="labelTools" class="glass">
+          <button
+            id="tag"
+            data-i="tag"
+            title="Beschriftungen (L)"
+            aria-label="Beschriftungen"
+            aria-pressed="true"
+            aria-keyshortcuts="L"
+          ></button>
+          <button
+            id="labelSettings"
+            data-i="down"
+            title="Beschriftungen anpassen"
+            aria-label="Beschriftungen anpassen"
+            aria-expanded="false"
+            aria-controls="labelOptions"
+          ></button>
+          <div id="labelOptions" role="group" aria-label="Beschriftungen anpassen" class="glass" hidden>
+            <strong>Beschriftungen</strong>
+            <button data-level="auto" data-i="check">
+              Automatisch<small>Beim Zoomen mehr Details</small>
+            </button>
+            <button data-level="parts" data-i="check">
+              Einzelteile<small>Feine Strukturen auch aus der Ferne</small>
+            </button>
+            <button data-level="compact" data-i="check">
+              Kompakt<small>Weniger Namen und Linien</small>
+            </button>
+            <label><input id="latin" type="checkbox" />Lateinische Namen</label>
+            <p>R und L gelten aus Sicht des Körpers.</p>
+          </div>
+        </div>
       </div>
       <button id="restore" class="glass" hidden></button>
       <button

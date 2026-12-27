@@ -3,8 +3,8 @@ import { views, nameOf, type Route, type View, type Group } from '../model/catal
 import { search } from '../model/search.ts';
 import { bindCamera } from './camera.ts';
 import { initDocument } from './document.ts';
-import { frameModel, landmarks } from './frame.ts';
-import { labels } from './labels.ts';
+import { frameModel } from './frame.ts';
+import { labels, labelControls, hint } from './labels.ts';
 import { Navigation, fragment, parse, parent, tab, title, isGroup, type Panel } from './navigation.ts';
 import { makeView } from './renderer.ts';
 import { about, details, menu, rows } from './panels.ts';
@@ -17,7 +17,6 @@ async function begin() {
     panel = $('panel'),
     app = $('app');
   const { parts, camera, pick, render, activate, thumbnail } = await makeView(view);
-  const anchors = landmarks(parts);
   const nav = new Navigation(),
     pose = nav.pose;
   let mode: Panel = '',
@@ -33,22 +32,36 @@ async function begin() {
   let raf = 0,
     moving = false,
     dirty = false,
+    repaint = false,
     timer: number | undefined;
   let hoverPoint: [number, number] | null = null;
   function setHot(id: string) {
+    if (!id) $('hint').hidden = true;
     if (hot === id) return;
     hot = id;
     view.classList.toggle('hit', !!hot);
-    schedule();
+    repaint = true;
+    if (!raf) raf = requestAnimationFrame(frame);
   }
-  const arrange = labels(detail, setHot);
+  const { arrange, highlight } = labels(selectPart, setHot);
+  const labelMenu = labelControls(pose, update);
+  const precise = () => pose.labels && pose.labelMode !== 'compact' && !mode && !nav.single;
+  function selectPart(id: string) {
+    const parentId = catalog[id].parentId;
+    if (parentId && nav.alone !== parentId && nav.alone !== id) {
+      go(nav.route, parentId);
+      nav.removed.delete(id);
+      controls.fit();
+    }
+    detail(id);
+  }
   const controls = bindCamera(pose, {
     schedule,
     pick(x, y) {
       if (mode === 'list' || mode === 'about') return close();
-      const id = pick(x, y);
+      const id = pick(x, y, precise());
       if (!id || selected === id) close();
-      else detail(id);
+      else selectPart(id);
     },
     hover(point) {
       hoverPoint = !mode && !nav.single && !animation ? point : null;
@@ -59,6 +72,8 @@ async function begin() {
   function schedule(fast = false) {
     dirty = true;
     if (fast) {
+      hoverPoint = null;
+      setHot('');
       moving = true;
       clearTimeout(timer);
       timer = window.setTimeout(() => {
@@ -67,6 +82,11 @@ async function begin() {
       }, 180);
     }
     if (!raf) raf = requestAnimationFrame(frame);
+  }
+  function paint() {
+    highlight(hot);
+    render(app.clientWidth, app.clientHeight, moving || controls.dragging(), nav.single ? '' : selected, hot);
+    repaint = false;
   }
   function frame(now: number) {
     raf = 0;
@@ -84,15 +104,22 @@ async function begin() {
     if (hoverPoint) {
       const [x, y] = hoverPoint;
       hoverPoint = null;
-      setHot(pick(x / view.clientWidth, y / view.clientHeight) ?? '');
+      const id = pick(x / view.clientWidth, y / view.clientHeight, precise());
+      setHot(id);
+      if (id && pose.labels) hint(catalog[id], x, y);
     }
-    if (!dirty || !app.clientWidth || !app.clientHeight) return;
+    if (!app.clientWidth || !app.clientHeight) return;
+    // Hover never changes the projection. Reuse all label positions.
+    if (!dirty) {
+      if (repaint) paint();
+      return;
+    }
     dirty = false;
     $('previews').classList.toggle(
       'obscured',
       pose.progress > 0.08 || pose.zoom > 1.3 || Math.abs(pose.panX) > 60,
     );
-    const viewport = frameModel(nav, parts, anchors, camera, mode, selected, hot, moving);
+    const viewport = frameModel(nav, parts, camera, mode, selected, moving);
     const pct = Math.round(pose.progress * 100);
     slider.value = String(pct);
     $('pct').value = pct + ' %';
@@ -110,8 +137,8 @@ async function begin() {
               : 'Ausatmen · Zwerchfell steigt';
     }
     controls.update();
-    arrange(viewport, nav.route, pose, !mode && !nav.single && (!animation || breathing), hot);
-    render(viewport.W, viewport.H, moving || controls.dragging());
+    arrange(viewport, nav, !mode && !nav.single && (!animation || breathing));
+    paint();
     $('loading').hidden = true;
   }
   function stop() {
@@ -172,8 +199,12 @@ async function begin() {
     $('cutaway').hidden = route !== 'uebersicht' || !!alone;
     $('cutaway').setAttribute('aria-pressed', String(pose.cutaway));
     $('cutaway').title = pose.cutaway ? 'Ganzen Körper zeigen' : 'Schnittansicht öffnen';
-    $('tag').hidden = nav.single;
-    $('tag').setAttribute('aria-pressed', String(pose.labels));
+    $('labelTools').hidden = nav.single;
+    labelMenu.sync();
+    if (!pose.labels || mode || nav.single) {
+      setHot('');
+      labelMenu.close();
+    }
     $('restore').hidden = !nav.removed.size || !!mode || nav.single || nav.interior;
     $('restore').textContent = nav.removed.size + ' einblenden';
     $('tools').hidden = $('cameraWrap').hidden = !!mode;
@@ -371,10 +402,6 @@ async function begin() {
     pose.cutaway = !pose.cutaway;
     update();
   };
-  $('tag').onclick = () => {
-    pose.labels = !pose.labels;
-    update();
-  };
   $('play').onclick = animate;
   $('start').onclick = () => seek(0);
   $('end').onclick = () => seek(1);
@@ -384,7 +411,9 @@ async function begin() {
     const input = e.target instanceof HTMLInputElement ? e.target : null;
     if (input?.type === 'search' && (e.key !== 'Escape' || input.value)) return;
     if (input?.type === 'range' && e.key.startsWith('Arrow')) return;
-    if (e.key === '/') showMenu(false, true);
+    if (!mode && labelMenu.keydown(e.key, nav.single)) {
+      /* label controls handled it */
+    } else if (e.key === '/') showMenu(false, true);
     else if (!mode && controls.keydown(e.key)) {
       /* camera handled it */
     } else if (e.key === 'Escape') {

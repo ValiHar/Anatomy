@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { side, nmat, studio } from './lighting.ts';
 import { components, lookup } from '../model/components.ts';
-import { decodeGeometry, splitGeometry } from './decode.ts';
+import { decodeGeometry, hitPart, splitGeometry, type Range } from './decode.ts';
 import { raster } from './raster.ts';
 declare const DETAIL_FILES: Record<string, string>;
 export type Parts = Record<string, T.Mesh<T.BufferGeometry, T.ShaderMaterial>>;
@@ -25,19 +25,30 @@ export async function makeView(canvas: HTMLCanvasElement) {
   const base = decodeGeometry(bytes);
   function attach(id: string, g: T.BufferGeometry) {
     let mat = new T.ShaderMaterial({
-      uniforms: { atlas: { value: tex }, emph: { value: 0 }, tint: { value: new T.Vector3(1, 1, 1) } },
+      uniforms: {
+        atlas: { value: tex },
+        emph: { value: 0 },
+        highlight: { value: new T.Vector2() },
+        tint: { value: new T.Vector3(1, 1, 1) },
+      },
       vertexShader: `
     attribute float finish,ao;
-    varying vec3 vN;varying float vF,vA;
-    void main(){vF=finish;vA=ao;vN=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
+    uniform vec2 highlight;
+    uniform float emph;
+    varying vec3 vN;varying float vF,vA,vEmph;
+    void main(){
+      float i=float(gl_VertexID);
+      vEmph = emph > 0. && (i < highlight.x || i >= highlight.y) ? 0. : emph;
+      vF=finish;vA=ao;vN=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+    }
    `,
       fragmentShader: `
-    varying vec3 vN;varying float vF,vA; uniform sampler2D atlas;uniform float emph;uniform vec3 tint;
+    varying vec3 vN;varying float vF,vA,vEmph; uniform sampler2D atlas;uniform vec3 tint;
     void main(){
       vec2 uv=normalize(vN).xy*.496+.5;uv.y=(uv.y+vF)/${nmat}.;
       vec3 c=texture2D(atlas,uv).rgb*tint*(vA*.91+.09);
-      if(emph>0.)c=mix(c,vec3(.52,1.,.87)*(.53+c.r*.69),emph);
-      if(emph<0.)c=mix(c,vec3(.07,.135,.137),-emph);
+      if(vEmph>0.)c=mix(c,vec3(.52,1.,.87)*(.53+c.r*.69),vEmph);
+      if(vEmph<0.)c=mix(c,vec3(.07,.135,.137),-vEmph);
       gl_FragColor=vec4(c,1.);
     }`,
     });
@@ -121,7 +132,27 @@ export async function makeView(canvas: HTMLCanvasElement) {
   else ctx = canvas.getContext('2d', { alpha: true });
   let w = 1,
     h = 1;
-  function render(width: number, height: number, moving = false) {
+  function render(width: number, height: number, moving: boolean, selected: string, hot: string) {
+    // Both renderers highlight just the picked vertices, including in an
+    // overview where a whole assembly is drawn as a single mesh.
+    for (const mesh of Object.values(parts)) {
+      if (!mesh.visible) continue;
+      const { name, geometry, material } = mesh;
+      const ranges: Range[] | undefined = geometry.userData.ranges;
+      const range = lookup[hot]?.parentId === name ? ranges?.find((r) => r.id === hot) : undefined;
+      const start = range?.start ?? 0;
+      material.uniforms.highlight.value.set(
+        start,
+        start + (range?.vertices ?? geometry.attributes.position.count),
+      );
+      material.uniforms.emph.value = selected
+        ? selected === name
+          ? 0.6
+          : -0.57
+        : name === hot || range
+          ? 0.58
+          : 0;
+    }
     let ratio = renderer
       ? Math.min(2.2, Math.max(1.35, window.devicePixelRatio || 1))
       : Math.min(moving ? 0.8 : 2, Math.sqrt((moving ? 650000 : 3100000) / (width * height)));
@@ -142,12 +173,15 @@ export async function makeView(canvas: HTMLCanvasElement) {
     else throw Error('Rendering unavailable');
   }
   const pointer = new T.Vector2();
-  function pick(x: number, y: number) {
+  function pick(x: number, y: number, individual: boolean) {
     ray.setFromCamera(pointer.set(x * 2 - 1, 1 - y * 2), camera);
-    return ray.intersectObjects(
+    const hit = ray.intersectObjects(
       scene.children.filter((o) => o.visible),
       false,
-    )[0]?.object.name;
+    )[0];
+    if (!hit) return '';
+    const id = hit.object.name;
+    return individual && hit.faceIndex != null ? hitPart(id, parts[id].geometry, hit.faceIndex) : id;
   }
   // Render the shortcut thumbnails from the same embedded model, even
   // offline. No additional downloads or extra WebGL contexts are needed.

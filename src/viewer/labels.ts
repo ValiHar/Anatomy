@@ -1,8 +1,9 @@
 import { lookup, interiors } from '../model/components.ts';
-import { nameOf, type Part, type Route } from '../model/catalog.ts';
+import { nameOf, sideName, type Part, type Route } from '../model/catalog.ts';
 import { $, clamp } from './ui.ts';
+import { placeColumn } from './placement.ts';
 import type { Frame } from './frame.ts';
-import type { Pose } from './navigation.ts';
+import type { LabelMode, Navigation, Pose } from './navigation.ts';
 
 const cutaway = [
   'schaedel',
@@ -256,6 +257,87 @@ const concise: Record<string, string> = {
   lenden: 'Lendenwirbel',
   trapez: 'Trapezius',
 };
+export function labelControls(pose: Pose, update: () => void) {
+  const panel = $('labelOptions'),
+    trigger = $('labelSettings'),
+    toggle = $('tag');
+  const buttons = Array.from(panel.querySelectorAll<HTMLButtonElement>('[data-level]'));
+  function sync() {
+    toggle.setAttribute('aria-pressed', String(pose.labels));
+    for (const b of buttons) b.setAttribute('aria-pressed', String(pose.labelMode === b.dataset.level));
+  }
+  function close(focus = false) {
+    panel.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (focus) trigger.focus({ preventScroll: true });
+  }
+  toggle.onclick = () => {
+    pose.labels = !pose.labels;
+    update();
+  };
+  trigger.onclick = () => {
+    if (!panel.hidden) return close();
+    panel.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    buttons.find((b) => b.dataset.level === pose.labelMode)?.focus({ preventScroll: true });
+  };
+  for (const b of buttons) {
+    b.onclick = () => {
+      pose.labelMode = b.dataset.level as LabelMode;
+      pose.labels = true;
+      close(true);
+      update();
+    };
+  }
+  const latin = $('latin');
+  const room = matchMedia('(min-width: 931px) and (min-height: 581px)');
+  latin.checked = room.matches;
+  room.onchange = () => {
+    latin.checked = room.matches;
+    update();
+  };
+  latin.onchange = () => {
+    room.onchange = null;
+    pose.labels = true;
+    update();
+  };
+  for (const event of ['pointerdown', 'focusin']) {
+    document.addEventListener(event, (e) => {
+      if (!panel.hidden && e.target instanceof Node && e.target !== trigger && !panel.contains(e.target))
+        close();
+    });
+  }
+  function keydown(key: string, single: boolean) {
+    if (key.toLowerCase() === 'l' && !single) {
+      close();
+      toggle.click();
+    } else if (!panel.hidden && key === 'Escape') close(true);
+    else if (!panel.hidden && (key === 'ArrowUp' || key === 'ArrowDown')) {
+      const current = buttons.findIndex((b) => b === document.activeElement);
+      buttons[(current + (key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length].focus();
+    } else return false;
+    return true;
+  }
+  return { sync, close, keydown };
+}
+
+export function hint(p: Part, x: number, y: number) {
+  const el = $('hint');
+  if (el.dataset.id !== p.id) {
+    el.dataset.id = p.id;
+    $('hintName').textContent = nameOf(p);
+    $('hintLatin').textContent = p.latin;
+    $('hintGroup').textContent = p.parentId ? lookup[p.parentId].title : '';
+  }
+  el.hidden = false;
+  const w = el.offsetWidth,
+    h = el.offsetHeight;
+  const left = x + w + 26 > innerWidth ? x - w - 16 : x + 16;
+  const top = y - h - 16 < $('header').offsetHeight ? y + 18 : y - h - 16;
+  el.style.transform =
+    'translate(' + clamp(left, 6, innerWidth - w - 6) + 'px,' + clamp(top, 6, innerHeight - h - 6) + 'px)';
+}
+
 const ns = 'http://www.w3.org/2000/svg';
 function tag(p: Part, select: (id: string) => void, hover: (id: string) => void) {
   const line = document.createElementNS(ns, 'path'),
@@ -265,136 +347,241 @@ function tag(p: Part, select: (id: string) => void, hover: (id: string) => void)
   $('leaders').append(line, dot);
   $('labels').append(b);
   b.className = 'callout';
+  b.dataset.id = p.id;
   b.setAttribute('aria-label', nameOf(p));
+  b.setAttribute('aria-description', (p.parentId ? lookup[p.parentId].title + ' · ' : '') + p.latin);
+  const title = document.createElement('span');
+  title.className = 'term';
   const name = document.createElement('span');
-  name.textContent = p.title;
-  b.append(name);
+  title.append(name);
+  if (p.side) {
+    const badge = document.createElement('b');
+    badge.textContent = p.side < 0 ? 'R' : 'L';
+    badge.title = sideName(p);
+    badge.setAttribute('aria-hidden', 'true');
+    title.append(badge);
+  }
   const latin = document.createElement('small');
+  latin.lang = 'la';
   latin.textContent = p.latin;
-  b.append(latin);
+  b.append(title, latin);
   b.onclick = () => select(p.id);
   b.onpointerenter = () => hover(p.id);
-  b.onpointerleave = () => hover('');
+  b.onfocus = () => {
+    if (b.matches(':focus-visible')) hover(p.id);
+  };
+  b.onpointerleave = b.onblur = () => hover('');
   return { line, dot, b, name };
 }
+
+// Qualify terms like "Langer Kopf" when the group is not already in the heading.
+const qualify = new Set([
+  'bizeps',
+  'trizeps',
+  'brust',
+  'delta',
+  'kauen',
+  'trapez',
+  'zwilling',
+  'zwischenrippen',
+  'lunge',
+]);
+function caption(p: Part, short: boolean, assembly: boolean) {
+  const id = (p.parentId ?? p.id).split('-')[0];
+  if (!p.parentId) return short ? (concise[id] ?? p.title) : p.title;
+  if (!assembly && qualify.has(id)) {
+    const parent = lookup[p.parentId].title;
+    return (short ? (concise[id] ?? parent) : parent) + ' · ' + p.title;
+  }
+  return short && (id === 'oben' || id === 'unten') ? p.title.split(' · ')[0] : p.title;
+}
+
 type Label = { p: Part; x: number; y: number };
+function candidates(frame: Frame, route: Route, pose: Pose) {
+  const { W, top, bottom, coords } = frame;
+  const spread = pose.progress > 0.55 && route !== 'atmung';
+  const featuredIds =
+    route === 'uebersicht' && spread
+      ? exploded
+      : Math.cos(pose.yaw) < -0.4 && !spread
+        ? (back[route] ?? featured[route])
+        : pose.cutaway
+          ? cutaway
+          : featured[route];
+  // The surface pass returns the largest visible patches first. Start with
+  // one per landmark, then use other distinct names before mirrored pairs.
+  const first = new Map<string, Label>();
+  const rest: Label[] = [];
+  for (const [p, [x, y]] of coords) {
+    if (x < 7 || x > W - 7 || y < top || y > bottom) continue;
+    if (
+      p.parentId === 'herz' &&
+      pose.progress === 0 &&
+      coords.has(lookup.FMA7274) &&
+      interiors.herz.includes(p.id)
+    )
+      continue;
+    const id = p.parentId ?? p.id;
+    const item = { p, x, y };
+    if (featuredIds.includes(id) && !first.has(id)) first.set(id, item);
+    else rest.push(item);
+  }
+  const ranked = featuredIds.flatMap((id) => first.get(id) ?? []);
+  const seen = new Set(ranked.map(({ p }) => p.title));
+  const duplicates: Label[] = [];
+  for (const item of rest) {
+    (seen.has(item.p.title) ? duplicates : ranked).push(item);
+    seen.add(item.p.title);
+  }
+  return ranked.concat(duplicates);
+}
+
+function choose(frame: Frame, nav: Navigation) {
+  const { top, bottom, W, width, midY, mobile, landscape, stacked } = frame;
+  const compact = nav.pose.labelMode === 'compact';
+  const height = bottom - top;
+  const limit = stacked
+    ? 3
+    : Math.max(
+        1,
+        Math.min(
+          landscape ? 4 : mobile ? 6 : 14,
+          Math.floor((height / (landscape ? 58 : mobile ? 82 : 58)) * (compact ? 0.62 : 1)),
+        ),
+      );
+  const sides: [Label[], Label[]] = [[], []];
+  const queue = candidates(frame, nav.route, nav.pose);
+  const count = queue.length;
+  for (const [rank, item] of queue.entries()) {
+    const { p, x, y } = item;
+    const center = W / 2;
+    const central = !p.side && Math.abs(x - center) < Math.min(width * 0.075, W * 0.07);
+    const side = stacked
+      ? y < midY
+        ? -1
+        : 1
+      : !central
+        ? Math.sign(x - center)
+        : preferred[p.parentId ?? p.id] || (sides[0].length <= sides[1].length ? -1 : 1);
+    const group = sides[side < 0 ? 0 : 1];
+    if (group.length >= limit) continue;
+    if (stacked && group.some((v) => Math.abs(v.x - x) < W * 0.14)) continue;
+    const separation = mobile ? 19 : landscape ? 16 : 13;
+    if (sides.some((a) => a.some((v) => Math.hypot(v.x - x, v.y - y) < separation))) continue;
+    // Spread leaders along the whole silhouette before filling smaller gaps.
+    if (!stacked && rank < count && group.some((v) => Math.abs(v.y - y) < separation)) {
+      queue.push(item);
+      continue;
+    }
+    group.push(item);
+  }
+  return sides;
+}
+
 export function labels(select: (id: string) => void, hover: (id: string) => void) {
   const tags = new Map<string, ReturnType<typeof tag>>();
-  return function arrange(frame: Frame, route: Route, pose: Pose, show: boolean, hot: string) {
-    const { W, H, width, top, bottom, midX, coords, mobile, landscape, stacked } = frame;
-    show = show && pose.labels && pose.zoom < 1.85;
+  let active = new Set<string>();
+  function highlight(hot: string) {
+    const parent = lookup[hot]?.parentId;
+    for (const id of active) {
+      const { b, line, dot } = tags.get(id)!;
+      const on = id === hot || id === parent;
+      b.classList.toggle('hot', on);
+      line.classList.toggle('hot', on);
+      dot.classList.toggle('hot', on);
+    }
+  }
+  function arrange(frame: Frame, nav: Navigation, show: boolean) {
+    const { W, width, top, bottom, midX, mobile, landscape, stacked } = frame;
+    show = show && nav.pose.labels && frame.coords.size > 0;
     $('labels').hidden = !show;
     $('leaders').style.display = show ? 'block' : 'none';
     if (!show) return;
-    const spread = pose.progress > 0.55 && route !== 'atmung';
-    const children = Array.from(coords.keys()).filter((p) => p.parentId);
-    const list = children.length
-      ? children.map((p) => p.id)
-      : route === 'uebersicht' && spread
-        ? exploded
-        : Math.cos(pose.yaw) < -0.4 && !spread
-          ? (back[route] ?? featured[route])
-          : pose.cutaway
-            ? cutaway
-            : featured[route];
-    const compact = mobile || landscape || W < 850;
-    const sides: [Label[], Label[]] = [[], []];
     const visible = new Set<string>();
-    const limit = landscape
-      ? 2
-      : mobile
-        ? 3
-        : Math.max(3, Math.min(children.length ? 5 : 7, Math.floor((bottom - top) / 67)));
-    for (const id of list) {
-      const p = lookup[id],
-        xy = coords.get(p);
-      if (!xy) continue;
-      // A sliver of an enclosed mesh can peek through the wall where the
-      // source scans meet. Label it only after the wall has been moved.
-      if (
-        p.parentId === 'herz' &&
-        pose.progress === 0 &&
-        coords.has(lookup.FMA7274) &&
-        interiors.herz.includes(id)
-      )
-        continue;
-      const [x, y] = xy;
-      if (x < 8 || x > W - 8 || y < top - 4 || y > bottom + 4) continue;
-      const side = stacked
-        ? y < frame.midY
-          ? -1
-          : 1
-        : Math.abs(x - midX) > width * 0.075
-          ? Math.sign(x - midX)
-          : preferred[id] || p.side || (sides[0].length <= sides[1].length ? -1 : 1);
-      const group = sides[side < 0 ? 0 : 1];
-      if (group.length >= limit) continue;
-      if (compact && !p.parentId && (concise[p.id.split('-')[0]] ?? p.title).length > 15) continue;
-      if (sides.some((a) => a.some((v) => Math.hypot(v.x - x, v.y - y) < (compact ? 23 : 14)))) continue;
-      group.push({ p, x, y });
-      visible.add(id);
-    }
-    for (const [id, t] of tags) {
-      if (visible.has(id)) continue;
-      t.b.hidden = true;
-      t.line.style.display = t.dot.style.display = 'none';
-    }
+    const sides = choose(frame, nav);
+    const short = mobile || landscape || W < 850;
+    const pad = mobile ? 4 : landscape ? 12 : 22;
+    const left = Math.max(pad, $('previews').getBoundingClientRect().right + 10);
+    const right = mobile || landscape ? W - pad : $('tools').getBoundingClientRect().left - 12;
+    const maxWidth = mobile ? W * (stacked ? 0.317 : 0.29) : Math.min(290, W * 0.225);
+    $('labels').classList.toggle('bilingual', $('latin').checked);
     sides.forEach((group, i) => {
       const s = i === 0 ? -1 : 1;
-      group.sort((a, b) => (stacked ? a.x - b.x : a.y - b.y));
-      const margin = compact ? 16 : 25;
-      const min = top + margin,
-        max = bottom - margin;
-      const gap = Math.min(
-        (max - min) / Math.max(1, group.length - 1),
-        compact ? 45 : Math.max(63, (bottom - top) * 0.12),
-      );
-      let last = min - gap;
-      group.forEach(({ x, y, p }, index) => {
-        if (!tags.has(p.id)) tags.set(p.id, tag(p, select, hover));
-        const { line, dot, b, name } = tags.get(p.id)!;
-        const label = compact ? (concise[p.id.split('-')[0]] ?? p.title) : p.title;
-        b.classList.toggle('component', !!p.parentId);
-        if (name.textContent !== label) name.textContent = label;
-        b.hidden = false;
-        b.dataset.side = stacked ? '0' : String(s);
-        b.classList.toggle('hot', p.id === hot);
-        line.style.display = dot.style.display = 'block';
-        b.style.maxWidth = mobile
-          ? Math.floor(W * (stacked ? 0.31 : 0.265)) + 'px'
-          : p.parentId
-            ? Math.min(232, W * 0.215) + 'px'
-            : '';
-        const w = b.offsetWidth,
-          h = b.offsetHeight;
-        if (stacked) {
-          const tx = ((index + 0.5) * W) / group.length;
-          const ty = s < 0 ? top : bottom - h;
-          const end = s < 0 ? ty + h : ty;
-          b.style.transform = 'translate(' + Math.round(tx - w / 2) + 'px,' + Math.round(ty) + 'px)';
-          line.setAttribute('d', 'M' + x + ' ' + y + ' L' + tx + ' ' + (end - s * 10) + ' V' + end);
-          dot.setAttribute('cx', String(x));
-          dot.setAttribute('cy', String(y));
-          return;
+      const edge = i === 0 ? (landscape ? 54 : short ? pad : left) : right;
+      const center = W / 2;
+      const dist = short ? width * 0.5 + 20 : Math.max(width * 0.5 + 46, Math.min(W * 0.206, 355));
+      const labels = group
+        .filter(({ x }) => stacked || (edge - x) * s > 0)
+        .map(({ x, y, p }) => {
+          if (!tags.has(p.id)) tags.set(p.id, tag(p, select, hover));
+          const { b, name } = tags.get(p.id)!;
+          const label = caption(p, short, !!nav.assembly);
+          b.classList.toggle('component', !!p.parentId);
+          if (name.textContent !== label) name.textContent = label;
+          b.hidden = false;
+          b.dataset.side = stacked ? '0' : String(s);
+          b.style.maxWidth = Math.floor(maxWidth) + 'px';
+          return { x, y, p, b, tx: 0, ty: 0, w: 0, h: 0 };
+        });
+      // Measure wrapped names in one batch before placing the column.
+      for (const item of labels) {
+        item.w = item.b.offsetWidth;
+        item.h = item.b.offsetHeight;
+        const end = center + s * Math.min(dist, (edge - center) * s - item.w);
+        item.tx = s < 0 ? end - item.w : end;
+      }
+      if (stacked) {
+        labels.sort((a, b) => a.x - b.x);
+        labels.forEach((item, index) => {
+          item.tx = ((index + 0.5) * W) / labels.length - item.w / 2;
+          item.ty = s < 0 ? top : bottom - item.h;
+        });
+      } else {
+        const first =
+          s > 0 && !$('restore').hidden
+            ? Math.max(top, $('restore').getBoundingClientRect().bottom + 6)
+            : top;
+        while (!placeColumn(labels, first, bottom, short ? 6 : 10)) {
+          labels.pop()!.b.hidden = true;
         }
-        let ty = clamp(
-          y + (y - (top + bottom) / 2) * 0.15,
-          last + gap,
-          max - gap * (group.length - index - 1),
-        );
-        last = ty;
-        const gutter = mobile ? 3 : landscape ? 14 : 28;
-        const edge = i === 1 && !compact && Math.abs(ty - H / 2) < 130 ? W - 100 : W - gutter;
-        const dist = compact ? width * 0.5 + 23 : Math.max(width * 0.5 + 52, Math.min(W * 0.206, 355));
-        const end = s < 0 ? Math.max(w + gutter, midX - dist) : Math.min(edge - w, midX + dist);
-        if ((end - x) * s < 14) ty = clamp(ty + (y < (bottom + top) / 2 ? -28 : 28), min, max);
-        const knee = x + s * Math.max(0, Math.min(Math.abs(ty - y) * 1.12, (end - x) * s - 9));
-        b.style.transform =
-          'translate(' + Math.round(s < 0 ? end - w : end) + 'px,' + Math.round(ty - h / 2) + 'px)';
+      }
+      labels.forEach(({ x, y, p, b, w, h, tx, ty }) => {
+        visible.add(p.id);
+        const { line, dot } = tags.get(p.id)!;
+        line.style.display = dot.style.display = 'block';
         dot.setAttribute('cx', String(x));
         dot.setAttribute('cy', String(y));
-        line.setAttribute('d', 'M' + x + ' ' + y + ' L' + knee + ' ' + ty + ' H' + end);
+        if (stacked) {
+          const cx = tx + w / 2;
+          const end = s < 0 ? ty + h : ty;
+          line.setAttribute('d', 'M' + x + ' ' + y + ' L' + cx + ' ' + (end - s * 10) + ' V' + end);
+        } else {
+          const end = s < 0 ? tx + w : tx;
+          const cy = ty + h / 2;
+          if ((end - x) * s < 9) {
+            line.setAttribute(
+              'd',
+              'M' + x + ' ' + y + ' L' + clamp(x, tx + 6, tx + w - 6) + ' ' + (y < ty ? ty : ty + h),
+            );
+          } else {
+            const knee = x + s * Math.min(Math.abs(cy - y) * 1.12, (end - x) * s - 9);
+            line.setAttribute('d', 'M' + x + ' ' + y + ' L' + knee + ' ' + cy + ' H' + end);
+          }
+        }
+        b.classList.toggle(
+          'overlay',
+          Math.abs(midX - (tx + w / 2)) < (width + w) / 2 + 4 && (!stacked || nav.pose.zoom > 1.05),
+        );
+        b.style.transform = 'translate(' + Math.round(tx) + 'px,' + Math.round(ty) + 'px)';
       });
     });
-  };
+    for (const id of active) {
+      if (visible.has(id)) continue;
+      const { b, line, dot } = tags.get(id)!;
+      b.hidden = true;
+      line.style.display = dot.style.display = 'none';
+    }
+    active = visible;
+  }
+  return { arrange, highlight };
 }

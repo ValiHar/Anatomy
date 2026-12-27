@@ -3,12 +3,52 @@ import { catalog, parts, views, groups, nameOf, sourceId, type Route } from '../
 import { angles, fragment, includesPart, Navigation, parse, parent, tab } from '../src/viewer/navigation.ts';
 import { components, lookup, leaves, interiors } from '../src/model/components.ts';
 import { search } from '../src/model/search.ts';
+import { placeColumn } from '../src/viewer/placement.ts';
+
+// Crowded, multi-line labels at high zoom. All markers are inside
+// the label column, including two at nearly the same height.
+const column = [150, 152, 238, 365].map((y, i) => ({
+  x: 95,
+  y,
+  tx: 20,
+  ty: 0,
+  w: 110,
+  h: i === 1 ? 57 : 38,
+}));
+assert(!placeColumn(column, 60, 170, 6));
+assert(placeColumn(column, 60, 500, 6));
+let last = 60;
+for (const box of column) {
+  assert(box.ty >= last && box.ty + box.h <= 500);
+  assert(column.every(({ y }) => y < box.ty - 6 || y > box.ty + box.h + 6));
+  last = box.ty + box.h + 6;
+}
+const close = [
+  { x: 104, y: 120 },
+  { x: 204, y: 121 },
+].map((p) => ({ ...p, tx: 300, ty: 0, w: 96, h: 32 }));
+assert(placeColumn(close, 104, 250, 6));
+assert(Math.abs(close[0].ty + 16 - close[1].y) > 8);
 
 const nav = new Navigation();
 const start = parse('');
 assert.deepEqual(start, { route: 'uebersicht', alone: '' });
 nav.visit(start.route, start.alone);
 assert.equal(nav.pose.progress, 0);
+assert(!nav.individualLabels);
+nav.pose.zoom = 2;
+assert(nav.individualLabels);
+nav.pose.labelMode = 'compact';
+assert(!nav.individualLabels);
+nav.pose.zoom = 1;
+nav.pose.labelMode = 'parts';
+assert(nav.individualLabels);
+nav.visit('skelett');
+assert(!nav.individualLabels);
+nav.visit('uebersicht');
+assert(nav.individualLabels, 'Label detail is remembered per view');
+nav.visit('uebersicht', '', true);
+assert.equal(nav.pose.labelMode, 'auto');
 assert.deepEqual(nav.visible, parts, 'Start with all assemblies in place');
 assert.deepEqual(
   nav.visible.flatMap((p) => components[p.id] ?? [p]),

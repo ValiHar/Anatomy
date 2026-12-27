@@ -358,11 +358,6 @@
     animation: none !important;
   }
 }
-@media (max-width: 930px), (max-height: 580px) {
-  .callout small {
-    display: none;
-  }
-}
 @media (max-width: 720px) {
   .callout {
     hyphens: auto;
@@ -428,9 +423,6 @@
     font-size: clamp(10px, 2.7vw, 12px);
     padding: 3px;
   }
-  .callout.component span {
-    -webkit-line-clamp: 3;
-  }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   #focusBar {
@@ -485,13 +477,62 @@
     display: none;
   }
 }
-@media (max-width: 930px), (max-height: 580px) {
-  .callout.component small {
-    display: none;
-  }
-}
 @media (min-width: 1261px) {
   #previews.obscured {
     display: none;
+  }
+}
+@media (max-width: 720px), (max-height: 520px) {
+  #labelTools {
+    flex-direction: row;
+    padding: 0;
+  }
+  #tools #labelSettings {
+    height: var(--size);
+    width: 28px;
+  }
+  #labelSettings svg {
+    transform: rotate(180deg);
+  }
+  #labelSettings[aria-expanded='true'] svg {
+    transform: none;
+  }
+  #labelOptions {
+    right: 0;
+    bottom: calc(100% + 9px);
+    max-height: calc(100dvh - var(--header) - 168px);
+  }
+  .term {
+    gap: 3px;
+  }
+}
+@media (max-width: 400px) {
+  #tools {
+    gap: 4px;
+  }
+  #camera {
+    padding: 0 7px;
+  }
+}
+@media (max-width: 365px) {
+  #tools button {
+    width: 33px;
+  }
+  #camera svg:last-child {
+    display: none;
+  }
+  #cameraWrap {
+    left: calc(var(--gap) + 35px);
+  }
+  #about {
+    width: 32px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #labelOptions {
+    max-height: calc(100dvh - var(--header) - 70px);
+  }
+  #dock {
+    width: min(394px, 100% - 310px);
   }
 }

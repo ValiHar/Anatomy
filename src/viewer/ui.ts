@@ -5,6 +5,7 @@ type Icon = keyof typeof icons;
 interface Elements {
   view: HTMLCanvasElement;
   slider: HTMLInputElement;
+  latin: HTMLInputElement;
   pct: HTMLOutputElement;
   partSearch: HTMLInputElement;
   leaders: SVGSVGElement;
@@ -19,6 +20,7 @@ type Control =
   | 'colors'
   | 'cutaway'
   | 'tag'
+  | 'labelSettings'
   | 'play'
   | 'reset'
   | 'fit'
@@ -44,6 +46,12 @@ type Control =
 type Block =
   | 'app'
   | 'labels'
+  | 'labelTools'
+  | 'labelOptions'
+  | 'hint'
+  | 'hintGroup'
+  | 'hintName'
+  | 'hintLatin'
   | 'shade'
   | 'dock'
   | 'panel'

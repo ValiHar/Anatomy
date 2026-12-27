@@ -1,5 +1,7 @@
 import * as T from 'three';
 import type { Part } from '../model/catalog.ts';
+import { components } from '../model/components.ts';
+import type { Range } from './decode.ts';
 import type { Parts } from './renderer.ts';
 import { side } from './lighting.ts';
 // Fallback for environments where WebGL2 is disabled. The same Three.js meshes,
@@ -31,7 +33,9 @@ function project(
   W: number,
   H: number,
   depth: Float32Array,
-  target: { out: Uint8ClampedArray; atlas: Uint8Array } | { owner: Uint16Array },
+  target:
+    | { out: Uint8ClampedArray; atlas: Uint8Array }
+    | { owner: Uint16Array; offsets: number[]; individual: boolean },
 ) {
   depth.fill(-1e8);
   let vp = new T.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
@@ -66,9 +70,21 @@ function project(
       v[j + 4] = r[1] * x + r[5] * y + r[9] * z;
       v[j + 5] = r[2] * x + r[6] * y + r[10] * z;
     }
-    const emp = 'out' in target ? o.material.uniforms.emph.value : 0,
+    const emphasis = 'out' in target ? o.material.uniforms.emph.value : 0,
+      highlight: T.Vector2 = 'out' in target ? o.material.uniforms.highlight.value : null,
       tint: T.Vector3 = 'out' in target ? o.material.uniforms.tint.value : null;
+    // Components are contiguous in the packed index buffer. Advance at
+    // range boundaries, without splitting meshes or making extra passes.
+    const ranges: Range[] | undefined =
+      'owner' in target && target.individual ? g.userData.ranges : undefined;
+    let owner = 'owner' in target ? target.offsets[objectIndex] : 0;
+    let next = 1,
+      boundary = ranges?.[next]?.first ?? Infinity;
     for (let f = 0; f < ix.length; f += 3) {
+      if (f === boundary) {
+        owner++;
+        boundary = ranges?.[++next]?.first ?? Infinity;
+      }
       let ia = ix[f],
         ib = ix[f + 1],
         ic = ix[f + 2],
@@ -100,7 +116,7 @@ function project(
           if (z <= depth[l]) continue;
           depth[l] = z;
           if ('owner' in target) {
-            target.owner[l] = objectIndex + 1;
+            target.owner[l] = owner;
             continue;
           }
           const { atlas, out } = target;
@@ -113,6 +129,7 @@ function project(
           let cr = atlas[idx] * s * tint.x,
             cg = atlas[idx + 1] * s * tint.y,
             cb = atlas[idx + 2] * s * tint.z;
+          const emp = emphasis > 0 && (ia < highlight.x || ia >= highlight.y) ? 0 : emphasis;
           if (emp < 0) {
             cr += (cr - 18) * emp;
             cg += (cg - 34) * emp;
@@ -140,15 +157,25 @@ export function surfaceLabels(
   cam: T.OrthographicCamera,
   width: number,
   height: number,
+  { individual = false, top = 0, bottom = height } = {},
 ) {
   const scale = Math.min(0.55, 480 / Math.max(width, height));
   const w = Math.ceil(width * scale),
     h = Math.ceil(height * scale);
   const owner = new Uint16Array(w * h);
+  const targets: Part[] = [];
+  const offsets = list.map((p) => {
+    const offset = targets.length + 1;
+    targets.push(...(individual ? (components[p.id] ?? [p]) : [p]));
+    return offset;
+  });
   const objects = list.map((p) => meshes[p.id]);
   objects.forEach((o) => o.updateMatrixWorld(true));
-  project(objects, cam, w, h, new Float32Array(owner.length), { owner });
-  const stats = list.map((p) => ({ p, x: 0, y: 0, n: 0, score: -Infinity, px: 0, py: 0 }));
+  project(objects, cam, w, h, new Float32Array(owner.length), { owner, offsets, individual });
+  // Only rank the portion still visible between the controls when zoomed.
+  owner.fill(0, 0, Math.ceil((top * h) / height) * w);
+  owner.fill(0, Math.ceil((bottom * h) / height) * w);
+  const stats = targets.map((p) => ({ p, x: 0, y: 0, n: 0, score: -Infinity, px: 0, py: 0 }));
   // Estimate distance to the component's silhouette in two passes.
   // Prefer broad visible patches near the centroid over isolated tips.
   const margin = new Uint16Array(owner.length);

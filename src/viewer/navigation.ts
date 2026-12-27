@@ -10,6 +10,7 @@ export const angles = [
   { name: 'Von oben', yaw: 0, pitch: Math.PI / 2 - 0.0001 },
   { name: 'Von unten', yaw: 0, pitch: -Math.PI / 2 + 0.0001 },
 ];
+export type LabelMode = 'auto' | 'parts' | 'compact';
 export function initialPose() {
   return {
     yaw: 0,
@@ -18,6 +19,7 @@ export function initialPose() {
     panX: 0,
     panY: 0,
     labels: true,
+    labelMode: 'auto' as LabelMode,
     progress: 0,
     colors: false,
     cutaway: false,
@@ -75,6 +77,10 @@ export class Navigation {
   }
   get single() {
     return !!this.alone && !this.assembly;
+  }
+  get individualLabels() {
+    const { labelMode, zoom } = this.pose;
+    return labelMode === 'parts' || (labelMode === 'auto' && zoom >= 1.45);
   }
   get breathing() {
     return this.route === 'atmung' && !this.alone;

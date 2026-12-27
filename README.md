@@ -6,6 +6,14 @@ Der Atlas startet in der Vorderansicht mit allen 690 Teilmodellen in Körperlage
 
 [![Übersicht des menschlichen Körpers mit deutschen und lateinischen Beschriftungen](docs/anatomie.jpg)](https://valihar.github.io/Anatomy/)
 
+## Beschriftungen
+
+Zoome an eine Stelle heran. Ab etwa 1,45-facher Vergrößerung wechselt **Automatisch** von Gruppen zu ihren sichtbaren Einzelteilen. So werden aus dem Bizeps der lange und der kurze Kopf. Die Markierungen folgen der sichtbaren Oberfläche. Drehen, Verschieben oder Ausblenden legt weitere Strukturen frei.
+
+Mit dem Pfeil am Etikettensymbol kannst du **Einzelteile** schon in der Gesamtansicht wählen oder mit **Kompakt** die Zahl der Linien reduzieren. Dort schaltest du auch die lateinischen Bezeichnungen ein und aus. **R** steht für die rechte, **L** für die linke Körperseite der dargestellten Person. Das Etikettensymbol oder die Taste **L** blendet alle Beschriftungen ein und aus.
+
+Fahre mit der Maus über das Modell, um auch Strukturen ohne eigene Linie zu erkennen. Klicke oder tippe auf ein Einzelteil, um es in seiner Gruppe zu öffnen. Probiere in der [Atmung](https://valihar.github.io/Anatomy/#atmung) den Modus **Einzelteile** aus, um die Lungenlappen zu vergleichen.
+
 ## Bis zum einzelnen Knochen
 
 Öffne eine Struktur und wähle **Teile erkunden**. Der Regler trennt jetzt die Einzelteile dieser Gruppe. Wähle ein Teil direkt am Modell, über die Liste links oben oder mit der Suche. Über **Einzeln ansehen** kannst du es frei drehen. **Esc** führt eine Ebene zurück.
@@ -73,7 +81,7 @@ npm run build
 - `npm run build:detail` erzeugt die feineren Geometrien in `dist/detail/` aus dem zweiten OBJ-Archiv und aktualisiert die Dateiversionen im Viewer. Nach Änderungen an Reihenfolge, Zuordnung oder Materialien zuerst `npm run build:model`, dann `npm run build:detail` ausführen.
 - `python3 -m http.server 4182 --bind 127.0.0.1 --directory dist` stellt beide Auflösungen für einen lokalen Test unter `http://127.0.0.1:4182/` bereit.
 - `npm run build:preview` erzeugt eine Vorschau in `.cache/preview/` ohne vorberechnete Verschattung.
-- `npm run check` prüft Typen, Lint-Regeln, Formatierung, den Geometriedecoder, die Körperseiten, getrennte Teile in der Vorderansicht, den Atemzyklus, Suchbegriffe und Direktlinks.
+- `npm run check` prüft Typen, Lint-Regeln, Formatierung, den Geometriedecoder, die Körperseiten, die Zuordnung und Platzierung der Beschriftungen, getrennte Teile in der Vorderansicht, den Atemzyklus, Suchbegriffe und Direktlinks.
 
 Der [Katalog](src/model/catalog.ts) definiert die übergeordneten Strukturen. Die [Einzelteile](src/model/components.ts) sind über ihre Quelldateien zugeordnet. Ihre [Explosionsansicht](src/viewer/explode.ts) berücksichtigt die tatsächlichen Abmessungen. Die [Geometrieaufbereitung](scripts/geometry.ts) erhält die gemeinsame Ausgangslage der Organe. Die Y-Achse zeigt nach oben, positives X zur linken Körperseite und positives Z nach vorn. [Bewegungen](src/viewer/motion.ts), [Ansichten](src/viewer/navigation.ts) und [Beschriftungen](src/viewer/labels.ts) lassen sich getrennt anpassen.
 
