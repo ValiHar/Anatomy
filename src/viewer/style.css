@@ -395,7 +395,7 @@ kbd {
   padding: 0 10px;
   background: #101a1d9e;
   color: var(--muted);
-  max-width: calc(100% - var(--gap) * 2);
+  max-width: 100%;
 }
 #family svg {
   width: 16px;
@@ -780,6 +780,10 @@ output {
   filter: drop-shadow(0 6px 6px #030a0c99);
 }
 #previews small {
+  white-space: normal;
+  max-width: 100%;
+  line-height: 1.25;
+  text-wrap: balance;
   color: var(--accent);
   font-size: 10px;
   font-weight: 470;
@@ -926,4 +930,66 @@ output {
   font-size: 11px;
   margin: 3px 10px;
   color: var(--muted);
+}
+#studyNote {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(820px, calc(100% - 32px));
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--muted);
+  text-wrap: balance;
+}
+#studyNote a,
+.topic strong,
+.related h3 {
+  color: var(--accent);
+}
+#studyNote a {
+  text-underline-offset: 3px;
+}
+#network button {
+  white-space: nowrap;
+}
+.oxygen,
+.low {
+  white-space: nowrap;
+}
+.oxygen::before,
+.low::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 6px 1px;
+  border-radius: 50%;
+  background: #df7069;
+}
+.low::before {
+  background: #6599ed;
+}
+#app[data-section='nerven'] .callout.vertebra {
+  color: #b4d7ff;
+}
+#leaders circle.vertebra {
+  fill: #85b4fa;
+}
+.nested {
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+.related {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.topic {
+  padding: 10px 0;
+}
+@media (max-width: 720px), (max-height: 520px) {
+  #studyNote {
+    font-size: 11px;
+    width: calc(100% - 24px);
+  }
 }

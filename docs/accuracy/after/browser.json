@@ -1,0 +1,2563 @@
+{
+  "checks": [
+    {
+      "view": "cn2",
+      "ids": [
+        "FMA50875",
+        "trigeminus-r",
+        "vagus-r",
+        "hypoglossus-r",
+        "glossopharyngeus-r",
+        "accessorius-r",
+        "facialis-r",
+        "olfactorius-r",
+        "abducens-r",
+        "FMA50878",
+        "olfactorius-l",
+        "facialis-l",
+        "accessorius-l",
+        "vagus-l",
+        "hypoglossus-l",
+        "trigeminus-l",
+        "glossopharyngeus-l"
+      ],
+      "hovers": 17,
+      "failures": []
+    },
+    {
+      "view": "c8",
+      "ids": [
+        "rueckenmark",
+        "spinal-co-r",
+        "N-C8-r",
+        "N-Th5-r",
+        "N-S1-r",
+        "N-C2-r",
+        "N-C4-r",
+        "N-L2-r",
+        "N-Th8-r",
+        "FMA12525",
+        "FMA9165",
+        "FMA13072",
+        "N-L2-l",
+        "FMA13073",
+        "N-Th12-l",
+        "N-Th10-l",
+        "N-S1-l",
+        "FMA13076"
+      ],
+      "hovers": 18,
+      "failures": []
+    },
+    {
+      "view": "conus",
+      "ids": [
+        "rueckenmark",
+        "N-C8-r",
+        "N-Th5-r",
+        "N-S1-r",
+        "N-C2-r",
+        "N-C4-r",
+        "N-L2-r",
+        "FMA12525",
+        "FMA13072",
+        "N-L2-l",
+        "FMA13073",
+        "N-Th12-l",
+        "N-S1-l",
+        "N-Th7-l",
+        "N-Th9-l",
+        "N-Th5-l",
+        "N-Th3-l",
+        "N-L3-l"
+      ],
+      "hovers": 18,
+      "failures": []
+    },
+    {
+      "view": "jugular",
+      "ids": [
+        "basilaris",
+        "hirnmitte-r",
+        "jugularis-r",
+        "carotisexterna-r",
+        "halsschlagader-r",
+        "augearterie-r",
+        "vertebralis-r",
+        "wirbelarterie-r",
+        "carotis-r",
+        "hirnvorn-l",
+        "hirnhinten-l",
+        "hirnmitte-l",
+        "hirnhinten-r",
+        "kleinhirnarterien-r",
+        "hirnvorn-r"
+      ],
+      "hovers": 15,
+      "failures": []
+    },
+    {
+      "view": "vertebral",
+      "ids": [
+        "basilaris",
+        "hirnmitte-r",
+        "jugularis-r",
+        "carotis-l",
+        "wirbelarterie-l",
+        "vertebralis-l",
+        "hirnvorn-l",
+        "hirnhinten-l",
+        "hirnmitte-l",
+        "jugularis-l",
+        "halsschlagader-l",
+        "carotisexterna-l",
+        "hirnvorn-r",
+        "augearterie-l",
+        "kleinhirnarterien-l"
+      ],
+      "hovers": 15,
+      "failures": []
+    },
+    {
+      "view": "intercostal",
+      "ids": [],
+      "hovers": 0,
+      "failures": []
+    },
+    {
+      "view": "portal",
+      "ids": [
+        "pfortader",
+        "lebervene-r",
+        "FMA10951",
+        "milzvene",
+        "gekroesevene",
+        "gekroeseunten",
+        "lebervene-l",
+        "lebervenemitte"
+      ],
+      "hovers": 8,
+      "failures": []
+    },
+    {
+      "view": "arm",
+      "ids": [
+        "armplexus-r",
+        "medianus-r",
+        "musculocutaneus-r",
+        "thoracicus-r",
+        "axillaris-r",
+        "radialis-r",
+        "axillaris-l",
+        "radialis-l",
+        "ulnaris-l",
+        "thoracicus-l",
+        "armplexus-l",
+        "musculocutaneus-l"
+      ],
+      "hovers": 12,
+      "failures": []
+    },
+    {
+      "view": "leg",
+      "ids": [
+        "lumbalplexus-r",
+        "femoralis-r",
+        "tibialis-r",
+        "saphenus-r",
+        "obturatorius-r",
+        "ischias-r",
+        "sakralplexus-r",
+        "fibularishaut-r",
+        "sakralplexus-l",
+        "ischias-l",
+        "fibularisnerv-l",
+        "fibularishaut-l",
+        "suralis-l",
+        "femoralis-l",
+        "lumbalplexus-l",
+        "obturatorius-l",
+        "saphenus-l",
+        "fibularisnerv-r"
+      ],
+      "hovers": 18,
+      "failures": []
+    },
+    {
+      "view": "arm-vessels",
+      "ids": [
+        "cephalica-l",
+        "achselarterie-r",
+        "radialarterie-r",
+        "cephalica-r",
+        "armvenen-r",
+        "achselvene-r",
+        "schulterarterien-r",
+        "handarterien-r",
+        "fingerarterien-r",
+        "ellenvene-r",
+        "FMA22692",
+        "ulnararterie-l",
+        "basilica-l",
+        "handvenen-l",
+        "armvenen-l",
+        "achselvene-l",
+        "schulterarterien-l",
+        "radialarterie-l"
+      ],
+      "hovers": 18,
+      "failures": []
+    },
+    {
+      "view": "leg-vessels",
+      "ids": [
+        "femoralarterie-r",
+        "rosenvene-r",
+        "tibialisvorn-r",
+        "FMA21422",
+        "FMA44920",
+        "zehenvenen",
+        "fussvenen-r",
+        "kniearterie-r",
+        "tibialishinten-r",
+        "FMA21189",
+        "kniearterie-l",
+        "fussarterien-l",
+        "zehenrueckenarterien",
+        "femoralarterie-l",
+        "unterschenkelvenen-l",
+        "FMA21423",
+        "FMA44922",
+        "perforantes"
+      ],
+      "hovers": 18,
+      "failures": []
+    },
+    {
+      "view": "left-cortex",
+      "ids": [
+        "FMA72654",
+        "BP51",
+        "FMA72702",
+        "FMA72688",
+        "FMA72686",
+        "FMA72976",
+        "FMA72666",
+        "FMA72656",
+        "FMA72801",
+        "FMA72670",
+        "FMA72805",
+        "FMA72668",
+        "FMA72662",
+        "BP49",
+        "FMA72690"
+      ],
+      "hovers": 15,
+      "failures": []
+    },
+    {
+      "view": "right-cortex",
+      "ids": [
+        "FMA72655",
+        "FMA72800",
+        "FMA72661",
+        "FMA72804",
+        "FMA72689",
+        "FMA72667",
+        "FMA72701",
+        "BP51",
+        "FMA72687",
+        "FMA72685",
+        "FMA72669",
+        "FMA72665",
+        "FMA72975",
+        "BP50",
+        "FMA72653"
+      ],
+      "hovers": 15,
+      "failures": []
+    },
+    {
+      "view": "abdomen",
+      "ids": [
+        "fussheber-r",
+        "band-r",
+        "speichenmuskel-r",
+        "schneider-l",
+        "lineaalba",
+        "seitlich-r",
+        "FMA37686",
+        "FMA38928",
+        "FMA38463",
+        "FMA38932",
+        "FMA38460",
+        "FMA22322",
+        "FMA79980",
+        "FMA37397",
+        "FMA38931",
+        "FMA43884",
+        "FMA22457",
+        "beuger-l",
+        "FMA45875",
+        "FMA38641"
+      ],
+      "hovers": 20,
+      "failures": []
+    },
+    {
+      "view": "right-wall",
+      "ids": [
+        "fussheber-r",
+        "band-r",
+        "speichenmuskel-r",
+        "seitlich-r",
+        "ruecken-r",
+        "FMA37686",
+        "FMA38928",
+        "FMA38460",
+        "gesaess-r",
+        "FMA45888",
+        "FMA38501",
+        "FMA45891",
+        "FMA38498",
+        "FMA38930",
+        "FMA38640",
+        "FMA79979",
+        "FMA45874",
+        "FMA42404",
+        "FMA38519"
+      ],
+      "hovers": 19,
+      "failures": []
+    },
+    {
+      "view": "vena-cava",
+      "ids": [
+        "luftroehre",
+        "leber",
+        "duenndarm",
+        "dickdarm",
+        "lunge-r",
+        "sehbahn",
+        "kleinhirn",
+        "pankreas",
+        "FMA4755",
+        "FMA18806",
+        "grosshirn",
+        "FMA4761",
+        "lunge-l",
+        "herz",
+        "magen",
+        "blase",
+        "FMA3736",
+        "FMA18807",
+        "FMA4762",
+        "FMA4763"
+      ],
+      "hovers": 20,
+      "failures": []
+    },
+    {
+      "view": "valves",
+      "ids": [
+        "FMA7234",
+        "FMA7262",
+        "FMA7261",
+        "FMA7246",
+        "FMA7266",
+        "FMA7260",
+        "FMA9352nsn",
+        "FMA7235"
+      ],
+      "hovers": 8,
+      "failures": []
+    },
+    {
+      "view": "ventricle",
+      "ids": [],
+      "hovers": 0,
+      "failures": []
+    },
+    {
+      "view": "skull",
+      "ids": [
+        "FMA52738",
+        "FMA52788",
+        "FMA53649",
+        "FMA52892",
+        "FMA53647",
+        "FMA54737",
+        "FMA53645",
+        "FMA52734",
+        "FMA53650",
+        "FMA52789",
+        "FMA52736",
+        "FMA52893",
+        "FMA9710",
+        "FMA52739",
+        "FMA53648",
+        "FMA52740"
+      ],
+      "hovers": 16,
+      "failures": []
+    },
+    {
+      "view": "exhale",
+      "ids": [
+        "luftroehre",
+        "lunge-r",
+        "lunge-l",
+        "zwerchfell",
+        "bronchien"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "inhale",
+      "ids": [
+        "luftroehre",
+        "lunge-r",
+        "lunge-l",
+        "zwerchfell",
+        "bronchien"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "return",
+      "ids": [
+        "luftroehre",
+        "lunge-r",
+        "lunge-l",
+        "zwerchfell",
+        "bronchien"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "willis",
+      "ids": [
+        "basilaris",
+        "vertebralis-r",
+        "carotis-r",
+        "carotis-l",
+        "vertebralis-l",
+        "communicans",
+        "FMA50639",
+        "FMA50029",
+        "FMA50366",
+        "FMA50085",
+        "FMA50086",
+        "FMA50367",
+        "FMA50640",
+        "FMA50030"
+      ],
+      "hovers": 14,
+      "failures": []
+    },
+    {
+      "view": "valves-base",
+      "ids": [
+        "FMA7234",
+        "FMA7262",
+        "FMA7261",
+        "FMA7246",
+        "FMA7266",
+        "FMA7260",
+        "FMA9352nsn",
+        "FMA7235"
+      ],
+      "hovers": 8,
+      "failures": []
+    },
+    {
+      "view": "valves-hd",
+      "ids": [
+        "FMA7234",
+        "FMA7262",
+        "FMA7261",
+        "FMA7246",
+        "FMA7266",
+        "FMA7260",
+        "FMA9352nsn",
+        "FMA7235"
+      ],
+      "hovers": 8,
+      "failures": []
+    },
+    {
+      "view": "insula",
+      "ids": [
+        "FMA86464",
+        "FMA72978",
+        "FMA72833",
+        "FMA72925",
+        "FMA72829",
+        "FMA72827",
+        "FMA72714",
+        "FMA78450"
+      ],
+      "hovers": 8,
+      "failures": []
+    },
+    {
+      "view": "thorax",
+      "ids": [
+        "vagus-r",
+        "vagus-l",
+        "bronchien",
+        "phrenicus-r",
+        "lungenvene",
+        "lungenarterie",
+        "phrenicus-l"
+      ],
+      "hovers": 7,
+      "failures": []
+    },
+    {
+      "view": "deep",
+      "ids": [
+        "gesicht",
+        "quadrizeps-r",
+        "bizeps-r",
+        "fussheber-r",
+        "handbeuger-r",
+        "schienbein-r",
+        "kopfwender-r",
+        "brustbein",
+        "brust-l",
+        "schneider-l",
+        "fibularis-l",
+        "handmuskel-l",
+        "schlaefe-r",
+        "seitlich-r",
+        "strecker-r",
+        "delta-l",
+        "adduktoren-l",
+        "speichenmuskel-l",
+        "hueftbeuger-l",
+        "wade-l"
+      ],
+      "hovers": 20,
+      "failures": []
+    },
+    {
+      "view": "portal-oblique",
+      "ids": [
+        "pfortader",
+        "lebervene-r",
+        "FMA10951",
+        "milzvene",
+        "gekroesevene",
+        "gekroeseunten",
+        "lebervene-l",
+        "lebervenemitte"
+      ],
+      "hovers": 8,
+      "failures": []
+    },
+    {
+      "view": "cutaway",
+      "ids": [
+        "delta-r",
+        "quadrizeps-r",
+        "bizeps-r",
+        "fussheber-r",
+        "handbeuger-r",
+        "speichenmuskel-r",
+        "schaedel",
+        "medianus-l",
+        "femoralarterie-l",
+        "leber",
+        "duenndarm",
+        "dickdarm",
+        "herz",
+        "magen",
+        "wade-l",
+        "schneider-r",
+        "hueftbeuger-r",
+        "femur-l",
+        "schienbein-l",
+        "becken-l"
+      ],
+      "hovers": 20,
+      "failures": []
+    },
+    {
+      "view": "body",
+      "ids": [
+        "gesicht",
+        "delta-r",
+        "quadrizeps-r",
+        "bizeps-r",
+        "fussheber-r",
+        "handbeuger-r",
+        "schienbein-r",
+        "band-r",
+        "speichenmuskel-r",
+        "kopfwender-r",
+        "brustbein",
+        "brust-l",
+        "schneider-l",
+        "fibularis-l",
+        "seitlich-l",
+        "handmuskel-l",
+        "knie-l",
+        "schaedel",
+        "lineaalba",
+        "medianus-l",
+        "ruecken-l",
+        "cephalica-l"
+      ],
+      "hovers": 22,
+      "failures": []
+    },
+    {
+      "view": "arteries",
+      "ids": [
+        "carotisexterna-r",
+        "carotis-l",
+        "halsschlagader-l",
+        "handarterien-r",
+        "radialarterie-l",
+        "tibialisvorn-r",
+        "FMA21422",
+        "fussarterien-l",
+        "femoralarterie-l",
+        "perforantes",
+        "lungenarterie",
+        "FMA3784",
+        "rippenarterien",
+        "knienetz-r",
+        "FMA3768",
+        "FMA14750",
+        "FMA4694",
+        "FMA4077"
+      ],
+      "hovers": 18,
+      "failures": []
+    },
+    {
+      "view": "veins",
+      "ids": [
+        "jugularis-r",
+        "lebervene-r",
+        "FMA10951",
+        "gekroesevene",
+        "armvenen-l",
+        "achselvene-l",
+        "rosenvene-r",
+        "lungenvene",
+        "FMA21188",
+        "knievene-l",
+        "unterschenkelvenen-r",
+        "handvenen-r",
+        "FMA18885",
+        "FMA4720",
+        "rippenvenen",
+        "FMA51043",
+        "FMA21388",
+        "bauchvene-l"
+      ],
+      "hovers": 18,
+      "failures": []
+    },
+    {
+      "view": "cranial-no-context",
+      "ids": [
+        "FMA50875",
+        "trigeminus-r",
+        "vagus-r",
+        "hypoglossus-r",
+        "glossopharyngeus-r",
+        "accessorius-r",
+        "facialis-r",
+        "olfactorius-r",
+        "abducens-r",
+        "FMA50878",
+        "olfactorius-l",
+        "facialis-l",
+        "accessorius-l",
+        "vagus-l",
+        "hypoglossus-l",
+        "trigeminus-l",
+        "glossopharyngeus-l"
+      ],
+      "hovers": 17,
+      "failures": []
+    },
+    {
+      "view": "dissection",
+      "ids": [
+        "FMA10951",
+        "luftroehre",
+        "duenndarm",
+        "dickdarm",
+        "lunge-r",
+        "sehbahn",
+        "FMA4755",
+        "FMA18806",
+        "grosshirn",
+        "FMA4761",
+        "lunge-l",
+        "herz",
+        "magen",
+        "blase",
+        "FMA3736",
+        "FMA4762",
+        "galle",
+        "FMA18886"
+      ],
+      "hovers": 18,
+      "failures": []
+    },
+    {
+      "view": "restored",
+      "ids": [
+        "luftroehre",
+        "leber",
+        "duenndarm",
+        "dickdarm",
+        "lunge-r",
+        "sehbahn",
+        "kleinhirn",
+        "pankreas",
+        "FMA4755",
+        "FMA18806",
+        "grosshirn",
+        "FMA4761",
+        "lunge-l",
+        "herz",
+        "magen",
+        "blase",
+        "FMA3736",
+        "FMA18807",
+        "FMA4762",
+        "FMA4763"
+      ],
+      "hovers": 20,
+      "failures": []
+    },
+    {
+      "view": "cycle-25",
+      "ids": [
+        "luftroehre",
+        "lunge-r",
+        "lunge-l",
+        "zwerchfell",
+        "bronchien"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "cycle-75",
+      "ids": [
+        "luftroehre",
+        "lunge-r",
+        "lunge-l",
+        "zwerchfell",
+        "bronchien"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "desktop-1",
+      "ids": [
+        "luftroehre",
+        "leber",
+        "duenndarm",
+        "dickdarm",
+        "lunge-r",
+        "sehbahn",
+        "kleinhirn",
+        "pankreas",
+        "FMA4755",
+        "FMA18806",
+        "grosshirn",
+        "FMA4761",
+        "lunge-l",
+        "herz",
+        "magen",
+        "blase",
+        "FMA3736",
+        "FMA18807",
+        "FMA4762",
+        "FMA4763"
+      ],
+      "hovers": 20,
+      "failures": [],
+      "mode": "auto",
+      "latin": true,
+      "zoom": 0,
+      "percent": 0,
+      "route": "organe",
+      "camera": 1
+    },
+    {
+      "view": "desktop-2",
+      "ids": [
+        "FMA50875",
+        "trigeminus-r",
+        "vagus-r",
+        "hypoglossus-r",
+        "accessorius-r",
+        "facialis-r",
+        "olfactorius-l",
+        "facialis-l",
+        "accessorius-l",
+        "vagus-l",
+        "glossopharyngeus-l",
+        "oculomotorius-r",
+        "trochlearis-l",
+        "vestibularis-l"
+      ],
+      "hovers": 14,
+      "failures": [],
+      "mode": "parts",
+      "latin": false,
+      "zoom": 1,
+      "percent": 0,
+      "route": "hirnnerven",
+      "camera": 2
+    },
+    {
+      "view": "desktop-3",
+      "ids": [
+        "rueckenmark",
+        "N-C8-r",
+        "N-Th5-r",
+        "FMA12525",
+        "FMA13072",
+        "N-L2-l",
+        "FMA13073",
+        "N-Th12-l",
+        "N-Th7-l",
+        "N-Th5-l"
+      ],
+      "hovers": 10,
+      "failures": [],
+      "mode": "compact",
+      "latin": true,
+      "zoom": 2,
+      "percent": 0,
+      "route": "spinal",
+      "camera": 3
+    },
+    {
+      "view": "desktop-4",
+      "ids": [
+        "basilaris",
+        "hirnmitte-r",
+        "jugularis-r",
+        "carotisexterna-r",
+        "halsschlagader-r",
+        "augearterie-r",
+        "vertebralis-r",
+        "wirbelarterie-r",
+        "carotis-r",
+        "hirnvorn-l",
+        "hirnhinten-l",
+        "jugularis-l",
+        "hirnhinten-r",
+        "kleinhirnarterien-r",
+        "hirnvorn-r",
+        "kleinhirnarterien-l"
+      ],
+      "hovers": 16,
+      "failures": [],
+      "mode": "auto",
+      "latin": false,
+      "zoom": 0,
+      "percent": 32,
+      "route": "kopfgefaesse",
+      "camera": 4
+    },
+    {
+      "view": "desktop-5",
+      "ids": [
+        "FMA61822",
+        "FMA72654",
+        "BP51",
+        "FMA72702",
+        "FMA72686",
+        "FMA72976",
+        "FMA61970",
+        "FMA72656",
+        "FMA72801",
+        "FMA72670",
+        "FMA72805",
+        "BP49",
+        "FMA72978",
+        "FMA72833",
+        "FMA72925",
+        "FMA78450",
+        "FMA72706",
+        "FMA72718"
+      ],
+      "hovers": 18,
+      "failures": [],
+      "mode": "parts",
+      "latin": true,
+      "zoom": 1,
+      "percent": 100,
+      "route": "gehirn/grosshirn",
+      "camera": 5
+    },
+    {
+      "view": "desktop-6",
+      "ids": [
+        "FMA7234",
+        "FMA7262",
+        "FMA7261",
+        "FMA7246",
+        "FMA7266",
+        "FMA7260",
+        "FMA9352nsn",
+        "FMA7235"
+      ],
+      "hovers": 8,
+      "failures": [],
+      "mode": "compact",
+      "latin": false,
+      "zoom": 2,
+      "percent": 0,
+      "route": "kreislauf/herz",
+      "camera": 6
+    },
+    {
+      "view": "desktop-7",
+      "ids": [
+        "basilaris",
+        "vertebralis-r",
+        "carotis-r",
+        "carotis-l",
+        "vertebralis-l",
+        "communicans",
+        "FMA50639",
+        "FMA50029",
+        "FMA50366",
+        "FMA50085",
+        "FMA50086",
+        "FMA50367",
+        "FMA50640",
+        "FMA50030"
+      ],
+      "hovers": 14,
+      "failures": [],
+      "mode": "auto",
+      "latin": true,
+      "zoom": 0,
+      "percent": 0,
+      "route": "willis",
+      "camera": 7
+    },
+    {
+      "view": "desktop-herzaufbau-gesamt",
+      "ids": [
+        "HRA-kammer-r",
+        "HRA-vorhof-r",
+        "HRA-kammer-l",
+        "HRA-vorhof-l"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "desktop-herzaufbau-schnitt",
+      "ids": [
+        "HRA-trikuspidal",
+        "HRA-pulmonal",
+        "HRA-aortenklappe",
+        "HRA-mitral",
+        "HRA-kammer-r",
+        "HRA-vorhof-r",
+        "HRA-kammer-l",
+        "HRA-vorhof-l",
+        "HRA-septum",
+        "HRA-papillar"
+      ],
+      "hovers": 10,
+      "failures": []
+    },
+    {
+      "view": "desktop-herzaufbau-klappen",
+      "ids": [
+        "HRA-trikuspidal",
+        "HRA-pulmonal",
+        "HRA-aortenklappe",
+        "HRA-mitral"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "desktop-herzaufbau-septum",
+      "ids": [
+        "HRA-trikuspidal",
+        "HRA-pulmonal",
+        "HRA-aortenklappe",
+        "HRA-mitral",
+        "HRA-septum",
+        "HRA-papillar"
+      ],
+      "hovers": 6,
+      "failures": []
+    },
+    {
+      "view": "desktop-herzaufbau-rechts",
+      "ids": [
+        "HRA-kammer-r",
+        "HRA-vorhof-r"
+      ],
+      "hovers": 2,
+      "failures": []
+    },
+    {
+      "view": "desktop-herzaufbau-links",
+      "ids": [
+        "HRA-aortenklappe",
+        "HRA-kammer-l",
+        "HRA-vorhof-l"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "desktop-nierenbau-r-schnitt",
+      "ids": [
+        "HRA-mark-r",
+        "HRA-kapsel-r",
+        "HRA-rinde-r",
+        "HRA-grosse-kelche-r",
+        "HRA-saeulen-r",
+        "HRA-kleine-kelche-r",
+        "HRA-papillen-r",
+        "HRA-becken-r"
+      ],
+      "hovers": 8,
+      "failures": []
+    },
+    {
+      "view": "desktop-nierenbau-r-mark",
+      "ids": [
+        "HRA-mark-r",
+        "HRA-grosse-kelche-r",
+        "HRA-kleine-kelche-r",
+        "HRA-papillen-r",
+        "HRA-becken-r"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "desktop-nierenbau-r-harnweg",
+      "ids": [
+        "HRA-grosse-kelche-r",
+        "HRA-kleine-kelche-r",
+        "HRA-papillen-r",
+        "HRA-becken-r"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "desktop-nierenbau-r-rinde",
+      "ids": [
+        "HRA-mark-r",
+        "HRA-rinde-r",
+        "HRA-saeulen-r",
+        "HRA-hilum-r"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "desktop-nierenbau-r-alle",
+      "ids": [
+        "HRA-mark-r",
+        "HRA-kapsel-r",
+        "HRA-rinde-r",
+        "HRA-grosse-kelche-r",
+        "HRA-saeulen-r",
+        "HRA-kleine-kelche-r",
+        "HRA-becken-r",
+        "HRA-hilum-r"
+      ],
+      "hovers": 8,
+      "failures": []
+    },
+    {
+      "view": "desktop-auge-r-vorne",
+      "ids": [
+        "HRA-sklera-r",
+        "HRA-iris-r",
+        "HRA-pupille-r",
+        "HRA-ziliar-r"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "desktop-auge-r-schnitt",
+      "ids": [
+        "HRA-sklera-r",
+        "HRA-iris-r",
+        "HRA-ziliar-r",
+        "HRA-linse-r",
+        "HRA-aderhaut-r",
+        "HRA-hornhaut-r",
+        "HRA-glaskoerper-r",
+        "HRA-netzhaut-r"
+      ],
+      "hovers": 8,
+      "failures": []
+    },
+    {
+      "view": "desktop-auge-r-fokus",
+      "ids": [
+        "HRA-linse-r",
+        "HRA-fortsaetze-r",
+        "HRA-muskel-r",
+        "HRA-zonula-r"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "desktop-auge-r-netzhaut",
+      "ids": [
+        "HRA-netzhaut-r",
+        "HRA-makula-r",
+        "HRA-fovea-r",
+        "HRA-papille-r"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "desktop-auge-r-abfluss",
+      "ids": [
+        "HRA-fortsaetze-r",
+        "HRA-wasser-r",
+        "HRA-trabekel-r"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "desktop-auge-r-alle",
+      "ids": [
+        "HRA-sklera-r",
+        "HRA-unterlid-r",
+        "HRA-oberlid-r"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "desktop-nierenbau-l-schnitt",
+      "ids": [
+        "HRA-rinde-l",
+        "HRA-kapsel-l",
+        "HRA-becken-l",
+        "HRA-grosse-kelche-l",
+        "HRA-kleine-kelche-l",
+        "HRA-mark-l",
+        "HRA-saeulen-l"
+      ],
+      "hovers": 7,
+      "failures": []
+    },
+    {
+      "view": "desktop-nierenbau-l-mark",
+      "ids": [
+        "HRA-becken-l",
+        "HRA-grosse-kelche-l",
+        "HRA-kleine-kelche-l",
+        "HRA-mark-l"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "desktop-nierenbau-l-harnweg",
+      "ids": [
+        "HRA-becken-l",
+        "HRA-grosse-kelche-l",
+        "HRA-kleine-kelche-l",
+        "HRA-papillen-l"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "desktop-nierenbau-l-rinde",
+      "ids": [
+        "HRA-rinde-l",
+        "HRA-hilum-l"
+      ],
+      "hovers": 2,
+      "failures": []
+    },
+    {
+      "view": "desktop-nierenbau-l-alle",
+      "ids": [
+        "HRA-rinde-l",
+        "HRA-kapsel-l",
+        "HRA-becken-l",
+        "HRA-grosse-kelche-l",
+        "HRA-saeulen-l",
+        "HRA-hilum-l"
+      ],
+      "hovers": 6,
+      "failures": []
+    },
+    {
+      "view": "desktop-auge-l-vorne",
+      "ids": [
+        "HRA-iris-l",
+        "HRA-pupille-l",
+        "HRA-ziliar-l",
+        "HRA-sklera-l"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "desktop-auge-l-schnitt",
+      "ids": [
+        "HRA-iris-l",
+        "HRA-ziliar-l",
+        "HRA-sklera-l",
+        "HRA-linse-l",
+        "HRA-aderhaut-l",
+        "HRA-hornhaut-l",
+        "HRA-glaskoerper-l",
+        "HRA-netzhaut-l"
+      ],
+      "hovers": 8,
+      "failures": []
+    },
+    {
+      "view": "desktop-auge-l-fokus",
+      "ids": [
+        "HRA-linse-l",
+        "HRA-fortsaetze-l",
+        "HRA-muskel-l",
+        "HRA-zonula-l"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "desktop-auge-l-netzhaut",
+      "ids": [
+        "HRA-netzhaut-l",
+        "HRA-ora-l",
+        "HRA-papille-l",
+        "HRA-makula-l",
+        "HRA-fovea-l"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "desktop-auge-l-abfluss",
+      "ids": [
+        "HRA-fortsaetze-l",
+        "HRA-wasser-l",
+        "HRA-trabekel-l"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "desktop-auge-l-alle",
+      "ids": [
+        "HRA-sklera-l",
+        "HRA-unterlid-l",
+        "HRA-oberlid-l"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "desktop-lungensegmente-r-segmente",
+      "ids": [
+        "HRA-s4-r",
+        "HRA-s8-r",
+        "HRA-s2-r",
+        "HRA-s10-r",
+        "HRA-s9-r",
+        "HRA-s6-r",
+        "HRA-s3-r",
+        "HRA-s5-r",
+        "HRA-s1-r"
+      ],
+      "hovers": 9,
+      "failures": []
+    },
+    {
+      "view": "desktop-lungensegmente-r-bronchien",
+      "ids": [
+        "HRA-b8-r",
+        "HRA-b9-r",
+        "HRA-b10-r",
+        "HRA-b1-r",
+        "HRA-b3-r",
+        "HRA-intermedius-r",
+        "HRA-b2-r",
+        "HRA-b7-r",
+        "HRA-b5-r",
+        "HRA-b4-r",
+        "HRA-lobus-u-r"
+      ],
+      "hovers": 11,
+      "failures": []
+    },
+    {
+      "view": "desktop-lungensegmente-r-knorpel",
+      "ids": [
+        "HRA-segmentknorpel-r",
+        "HRA-lappenknorpel-r"
+      ],
+      "hovers": 2,
+      "failures": []
+    },
+    {
+      "view": "desktop-lungensegmente-r-alle",
+      "ids": [
+        "HRA-s4-r",
+        "HRA-s8-r",
+        "HRA-s2-r",
+        "HRA-s10-r",
+        "HRA-s9-r",
+        "HRA-s3-r",
+        "HRA-s5-r",
+        "HRA-s1-r",
+        "HRA-s7-r"
+      ],
+      "hovers": 9,
+      "failures": []
+    },
+    {
+      "view": "desktop-lungensegmente-l-segmente",
+      "ids": [
+        "HRA-s3-l",
+        "HRA-s4-l",
+        "HRA-s5-l",
+        "HRA-s1-l",
+        "HRA-s8-l",
+        "HRA-s10-l",
+        "HRA-s9-l",
+        "HRA-s2-l",
+        "HRA-s6-l",
+        "HRA-s7-l"
+      ],
+      "hovers": 10,
+      "failures": []
+    },
+    {
+      "view": "desktop-lungensegmente-l-bronchien",
+      "ids": [
+        "HRA-b3-l",
+        "HRA-b1-l",
+        "HRA-b7-l",
+        "HRA-lobus-o-l",
+        "HRA-lobus-u-l",
+        "HRA-lingula-l",
+        "HRA-b10-l",
+        "HRA-b9-l",
+        "HRA-b8-l",
+        "HRA-b6-l",
+        "HRA-b4-l",
+        "HRA-b5-l"
+      ],
+      "hovers": 12,
+      "failures": []
+    },
+    {
+      "view": "desktop-lungensegmente-l-knorpel",
+      "ids": [
+        "HRA-segmentknorpel-l",
+        "HRA-lappenknorpel-l"
+      ],
+      "hovers": 2,
+      "failures": []
+    },
+    {
+      "view": "desktop-lungensegmente-l-alle",
+      "ids": [
+        "HRA-s3-l",
+        "HRA-s4-l",
+        "HRA-s5-l",
+        "HRA-s1-l",
+        "HRA-s8-l",
+        "HRA-s10-l",
+        "HRA-s9-l",
+        "HRA-s2-l",
+        "HRA-s6-l",
+        "HRA-s7-l"
+      ],
+      "hovers": 10,
+      "failures": []
+    },
+    {
+      "view": "desktop-atemweg-verlauf",
+      "ids": [
+        "HRA-schild",
+        "HRA-trachea",
+        "HRA-carina",
+        "HRA-knorpel-R",
+        "HRA-haupt-R",
+        "HRA-spangen",
+        "HRA-deckel",
+        "HRA-haupt-L",
+        "HRA-ring",
+        "HRA-knorpel-L"
+      ],
+      "hovers": 10,
+      "failures": []
+    },
+    {
+      "view": "desktop-atemweg-kehlkopf",
+      "ids": [
+        "HRA-schild",
+        "HRA-deckel",
+        "HRA-ring",
+        "HRA-horn-L",
+        "HRA-stell-L",
+        "HRA-stell-R",
+        "HRA-horn-R"
+      ],
+      "hovers": 7,
+      "failures": []
+    },
+    {
+      "view": "desktop-atemweg-gabelung",
+      "ids": [
+        "HRA-carina",
+        "HRA-knorpel-R",
+        "HRA-haupt-R",
+        "HRA-haupt-L",
+        "HRA-knorpel-L"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "desktop-leberaufbau-regionen",
+      "ids": [
+        "HRA-leber-r",
+        "HRA-quadratus",
+        "HRA-medial",
+        "HRA-lateral",
+        "HRA-caudatus",
+        "HRA-pforte"
+      ],
+      "hovers": 6,
+      "failures": []
+    },
+    {
+      "view": "desktop-leberaufbau-baender",
+      "ids": [
+        "HRA-pforte",
+        "HRA-falciforme",
+        "HRA-teres",
+        "HRA-kranz",
+        "HRA-hepatoduodenale",
+        "HRA-venosum",
+        "HRA-dreieck"
+      ],
+      "hovers": 7,
+      "failures": []
+    },
+    {
+      "view": "desktop-leberaufbau-nachbarn",
+      "ids": [
+        "HRA-pforte",
+        "HRA-abdruck-gastric",
+        "HRA-abdruck-esophageal",
+        "HRA-frei",
+        "HRA-abdruck-colic",
+        "HRA-abdruck-renal",
+        "HRA-abdruck-suprarenal",
+        "HRA-abdruck-duodenal"
+      ],
+      "hovers": 8,
+      "failures": []
+    },
+    {
+      "view": "desktop-leberaufbau-alle",
+      "ids": [
+        "HRA-falciforme",
+        "HRA-teres",
+        "HRA-kranz",
+        "HRA-hepatoduodenale",
+        "HRA-kapselleber"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "desktop-pankreasaufbau-gesamt",
+      "ids": [
+        "HRA-koerper",
+        "HRA-kopf",
+        "HRA-hals",
+        "HRA-haken",
+        "HRA-schwanz"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "desktop-pankreasaufbau-kopf-und-hals",
+      "ids": [
+        "HRA-kopf",
+        "HRA-hals",
+        "HRA-haken"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "desktop-milzaufbau-innenseite",
+      "ids": [
+        "HRA-magen",
+        "HRA-milzpforte",
+        "HRA-zwerchfell",
+        "HRA-niere",
+        "HRA-darm"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "desktop-milzaufbau-aussenseite",
+      "ids": [
+        "HRA-zwerchfell"
+      ],
+      "hovers": 1,
+      "failures": []
+    },
+    {
+      "view": "desktop-blasenaufbau-blasendreieck",
+      "ids": [
+        "HRA-trigonum",
+        "HRA-blasenhals",
+        "HRA-muendung-r",
+        "HRA-muendung-l"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "desktop-blasenaufbau-offen",
+      "ids": [
+        "HRA-trigonum",
+        "HRA-blasenhals",
+        "HRA-muendung-r",
+        "HRA-muendung-l",
+        "HRA-grund"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "desktop-blasenaufbau-alle",
+      "ids": [
+        "HRA-blasenhals",
+        "HRA-grund",
+        "HRA-dach"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "desktop-duodenum-abschnitte",
+      "ids": [
+        "HRA-querteil",
+        "HRA-abstieg",
+        "HRA-oberteil",
+        "HRA-bulbus",
+        "HRA-aufstieg"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "desktop-duodenum-muendungen",
+      "ids": [
+        "HRA-oddi",
+        "HRA-santorini"
+      ],
+      "hovers": 2,
+      "failures": []
+    },
+    {
+      "view": "desktop-kolon-verlauf",
+      "ids": [
+        "HRA-transversum",
+        "HRA-caecum",
+        "HRA-flexur-r",
+        "HRA-ascendens",
+        "HRA-rectum",
+        "HRA-descendens",
+        "HRA-sigma",
+        "HRA-flexur-l"
+      ],
+      "hovers": 8,
+      "failures": []
+    },
+    {
+      "view": "desktop-kolon-blinddarm",
+      "ids": [
+        "HRA-caecum",
+        "HRA-klappe",
+        "HRA-appendix"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "desktop-kolon-becken",
+      "ids": [
+        "HRA-rectum",
+        "HRA-sigma"
+      ],
+      "hovers": 2,
+      "failures": []
+    },
+    {
+      "view": "desktop-mund-zunge",
+      "ids": [
+        "HRA-ruecken",
+        "HRA-wurzel",
+        "HRA-pilz"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "desktop-mund-druesen",
+      "ids": [
+        "HRA-unterkiefer-R",
+        "HRA-ohr-R",
+        "HRA-ohr-L",
+        "HRA-unterzunge-R",
+        "HRA-unterkiefer-L",
+        "HRA-unterzunge-L"
+      ],
+      "hovers": 6,
+      "failures": []
+    },
+    {
+      "view": "desktop-mund-gaumen",
+      "ids": [
+        "HRA-weich",
+        "HRA-hart"
+      ],
+      "hovers": 2,
+      "failures": []
+    },
+    {
+      "view": "desktop-mund-alle",
+      "ids": [
+        "HRA-ruecken",
+        "HRA-wurzel",
+        "HRA-unterseite",
+        "HRA-unterkiefer-R",
+        "HRA-ohr-R",
+        "HRA-ohr-L",
+        "HRA-unterzunge-R",
+        "HRA-unterkiefer-L",
+        "HRA-unterzunge-L",
+        "HRA-weich",
+        "HRA-hart",
+        "HRA-boden"
+      ],
+      "hovers": 12,
+      "failures": []
+    },
+    {
+      "view": "desktop-retina-separated",
+      "ids": [
+        "HRA-netzhaut-l",
+        "HRA-papille-l",
+        "HRA-makula-l",
+        "HRA-fovea-l"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "mobile-uebersicht",
+      "ids": [
+        "delta-r",
+        "quadrizeps-r",
+        "fussheber-r",
+        "leber",
+        "duenndarm",
+        "dickdarm",
+        "schneider-r",
+        "schaedel",
+        "herz",
+        "femur-l",
+        "schienbein-l",
+        "becken-l"
+      ],
+      "hovers": 12,
+      "failures": []
+    },
+    {
+      "view": "mobile-blut",
+      "ids": [
+        "herz",
+        "FMA3784",
+        "FMA10951",
+        "rosenvene-r",
+        "tibialisvorn-r",
+        "handarterien-r",
+        "FMA21188",
+        "halsschlagader-l",
+        "femoralarterie-l",
+        "radialarterie-l",
+        "knievene-l",
+        "achselvene-l"
+      ],
+      "hovers": 12,
+      "failures": []
+    },
+    {
+      "view": "mobile-1",
+      "ids": [
+        "rueckenmark",
+        "N-C8-r",
+        "N-Th5-r",
+        "FMA12525",
+        "FMA9165",
+        "FMA13072"
+      ],
+      "hovers": 6,
+      "failures": [],
+      "mode": "compact",
+      "latin": false,
+      "zoom": 0,
+      "percent": 0,
+      "route": "spinal",
+      "camera": 1
+    },
+    {
+      "view": "mobile-2",
+      "ids": [
+        "basilaris",
+        "hirnmitte-r",
+        "jugularis-r",
+        "halsschlagader-r",
+        "carotis-l",
+        "wirbelarterie-l",
+        "hirnhinten-l",
+        "carotisexterna-r",
+        "carotisexterna-l",
+        "hirnvorn-l"
+      ],
+      "hovers": 10,
+      "failures": [],
+      "mode": "auto",
+      "latin": true,
+      "zoom": 1,
+      "percent": 32,
+      "route": "kopfgefaesse",
+      "camera": 2
+    },
+    {
+      "view": "mobile-3",
+      "ids": [
+        "BP51",
+        "FMA61822",
+        "FMA72662",
+        "BP50",
+        "FMA72801",
+        "FMA72685"
+      ],
+      "hovers": 6,
+      "failures": [],
+      "mode": "parts",
+      "latin": false,
+      "zoom": 2,
+      "percent": 100,
+      "route": "gehirn/grosshirn",
+      "camera": 3
+    },
+    {
+      "view": "mobile-4",
+      "ids": [
+        "FMA7246",
+        "FMA7266",
+        "FMA7234",
+        "FMA9352nsn",
+        "FMA7235"
+      ],
+      "hovers": 5,
+      "failures": [],
+      "mode": "compact",
+      "latin": true,
+      "zoom": 0,
+      "percent": 0,
+      "route": "kreislauf/herz",
+      "camera": 4
+    },
+    {
+      "view": "mobile-5",
+      "ids": [
+        "carotis-l",
+        "vertebralis-l",
+        "carotis-r",
+        "vertebralis-r",
+        "FMA50086",
+        "FMA50640"
+      ],
+      "hovers": 6,
+      "failures": [],
+      "mode": "auto",
+      "latin": false,
+      "zoom": 1,
+      "percent": 0,
+      "route": "willis",
+      "camera": 5
+    },
+    {
+      "view": "mobile-6",
+      "ids": [
+        "FMA7274",
+        "FMA72665",
+        "FMA72662",
+        "FMA72653",
+        "FMA7333",
+        "FMA7383",
+        "FMA72669",
+        "FMA72975",
+        "FMA4763",
+        "FMA7370",
+        "FMA7371",
+        "BP49"
+      ],
+      "hovers": 12,
+      "failures": [],
+      "mode": "auto",
+      "latin": true,
+      "zoom": 2,
+      "percent": 0,
+      "route": "organe",
+      "camera": 6
+    },
+    {
+      "view": "mobile-7",
+      "ids": [
+        "FMA50875",
+        "trigeminus-r",
+        "vagus-r",
+        "hypoglossus-r",
+        "olfactorius-l",
+        "facialis-l",
+        "accessorius-l",
+        "vagus-l",
+        "accessorius-r",
+        "hypoglossus-l"
+      ],
+      "hovers": 10,
+      "failures": [],
+      "mode": "parts",
+      "latin": false,
+      "zoom": 0,
+      "percent": 0,
+      "route": "hirnnerven",
+      "camera": 7
+    },
+    {
+      "view": "mobile-herzaufbau-gesamt",
+      "ids": [
+        "HRA-vorhof-r",
+        "HRA-vorhof-l",
+        "HRA-kammer-r",
+        "HRA-kammer-l"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "mobile-herzaufbau-schnitt",
+      "ids": [
+        "HRA-mitral",
+        "HRA-pulmonal",
+        "HRA-trikuspidal",
+        "HRA-vorhof-r",
+        "HRA-kammer-l",
+        "HRA-papillar"
+      ],
+      "hovers": 6,
+      "failures": []
+    },
+    {
+      "view": "mobile-herzaufbau-klappen",
+      "ids": [
+        "HRA-mitral",
+        "HRA-pulmonal",
+        "HRA-aortenklappe",
+        "HRA-trikuspidal"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "mobile-herzaufbau-septum",
+      "ids": [
+        "HRA-mitral",
+        "HRA-pulmonal",
+        "HRA-aortenklappe",
+        "HRA-trikuspidal",
+        "HRA-papillar",
+        "HRA-septum"
+      ],
+      "hovers": 6,
+      "failures": []
+    },
+    {
+      "view": "mobile-herzaufbau-rechts",
+      "ids": [
+        "HRA-vorhof-r",
+        "HRA-kammer-r"
+      ],
+      "hovers": 2,
+      "failures": []
+    },
+    {
+      "view": "mobile-herzaufbau-links",
+      "ids": [
+        "HRA-aortenklappe",
+        "HRA-vorhof-l",
+        "HRA-kammer-l"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "mobile-nierenbau-r-schnitt",
+      "ids": [
+        "HRA-mark-r",
+        "HRA-kapsel-r",
+        "HRA-rinde-r",
+        "HRA-grosse-kelche-r",
+        "HRA-saeulen-r",
+        "HRA-kleine-kelche-r"
+      ],
+      "hovers": 6,
+      "failures": []
+    },
+    {
+      "view": "mobile-nierenbau-r-mark",
+      "ids": [
+        "HRA-mark-r",
+        "HRA-grosse-kelche-r",
+        "HRA-kleine-kelche-r",
+        "HRA-papillen-r",
+        "HRA-becken-r"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "mobile-nierenbau-r-harnweg",
+      "ids": [
+        "HRA-grosse-kelche-r",
+        "HRA-kleine-kelche-r",
+        "HRA-papillen-r",
+        "HRA-becken-r"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "mobile-nierenbau-r-rinde",
+      "ids": [
+        "HRA-mark-r",
+        "HRA-rinde-r",
+        "HRA-hilum-r"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "mobile-nierenbau-r-alle",
+      "ids": [
+        "HRA-kapsel-r",
+        "HRA-rinde-r",
+        "HRA-grosse-kelche-r",
+        "HRA-saeulen-r",
+        "HRA-kleine-kelche-r",
+        "HRA-hilum-r",
+        "HRA-becken-r"
+      ],
+      "hovers": 7,
+      "failures": []
+    },
+    {
+      "view": "mobile-auge-r-vorne",
+      "ids": [
+        "HRA-sklera-r",
+        "HRA-iris-r",
+        "HRA-ziliar-r",
+        "HRA-pupille-r"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "mobile-auge-r-schnitt",
+      "ids": [
+        "HRA-sklera-r",
+        "HRA-iris-r",
+        "HRA-aderhaut-r",
+        "HRA-glaskoerper-r",
+        "HRA-linse-r",
+        "HRA-hornhaut-r"
+      ],
+      "hovers": 6,
+      "failures": []
+    },
+    {
+      "view": "mobile-auge-r-fokus",
+      "ids": [
+        "HRA-linse-r",
+        "HRA-muskel-r",
+        "HRA-zonula-r",
+        "HRA-fortsaetze-r"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "mobile-auge-r-netzhaut",
+      "ids": [
+        "HRA-netzhaut-r",
+        "HRA-makula-r",
+        "HRA-papille-r"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "mobile-auge-r-abfluss",
+      "ids": [
+        "HRA-fortsaetze-r",
+        "HRA-trabekel-r",
+        "HRA-wasser-r"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "mobile-auge-r-alle",
+      "ids": [
+        "HRA-sklera-r",
+        "HRA-oberlid-r",
+        "HRA-unterlid-r"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "mobile-nierenbau-l-schnitt",
+      "ids": [
+        "HRA-rinde-l",
+        "HRA-saeulen-l",
+        "HRA-mark-l",
+        "HRA-becken-l",
+        "HRA-grosse-kelche-l"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "mobile-nierenbau-l-mark",
+      "ids": [
+        "HRA-mark-l",
+        "HRA-becken-l",
+        "HRA-grosse-kelche-l",
+        "HRA-kleine-kelche-l"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "mobile-nierenbau-l-harnweg",
+      "ids": [
+        "HRA-becken-l",
+        "HRA-grosse-kelche-l",
+        "HRA-kleine-kelche-l",
+        "HRA-papillen-l"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "mobile-nierenbau-l-rinde",
+      "ids": [
+        "HRA-rinde-l",
+        "HRA-hilum-l"
+      ],
+      "hovers": 2,
+      "failures": []
+    },
+    {
+      "view": "mobile-nierenbau-l-alle",
+      "ids": [
+        "HRA-rinde-l",
+        "HRA-becken-l",
+        "HRA-grosse-kelche-l",
+        "HRA-hilum-l",
+        "HRA-kapsel-l"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "mobile-auge-l-vorne",
+      "ids": [
+        "HRA-sklera-l",
+        "HRA-iris-l",
+        "HRA-ziliar-l",
+        "HRA-pupille-l"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "mobile-auge-l-schnitt",
+      "ids": [
+        "HRA-sklera-l",
+        "HRA-iris-l",
+        "HRA-aderhaut-l",
+        "HRA-glaskoerper-l",
+        "HRA-linse-l",
+        "HRA-netzhaut-l"
+      ],
+      "hovers": 6,
+      "failures": []
+    },
+    {
+      "view": "mobile-auge-l-fokus",
+      "ids": [
+        "HRA-linse-l",
+        "HRA-muskel-l",
+        "HRA-zonula-l"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "mobile-auge-l-netzhaut",
+      "ids": [
+        "HRA-netzhaut-l",
+        "HRA-papille-l",
+        "HRA-makula-l"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "mobile-auge-l-abfluss",
+      "ids": [
+        "HRA-fortsaetze-l",
+        "HRA-wasser-l"
+      ],
+      "hovers": 2,
+      "failures": []
+    },
+    {
+      "view": "mobile-auge-l-alle",
+      "ids": [
+        "HRA-sklera-l",
+        "HRA-oberlid-l",
+        "HRA-unterlid-l"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "mobile-lungensegmente-r-segmente",
+      "ids": [
+        "HRA-s3-r",
+        "HRA-s2-r",
+        "HRA-s6-r",
+        "HRA-s5-r",
+        "HRA-s4-r",
+        "HRA-s8-r"
+      ],
+      "hovers": 6,
+      "failures": []
+    },
+    {
+      "view": "mobile-lungensegmente-r-bronchien",
+      "ids": [
+        "HRA-b1-r",
+        "HRA-intermedius-r",
+        "HRA-b2-r",
+        "HRA-b8-r",
+        "HRA-b9-r",
+        "HRA-b7-r"
+      ],
+      "hovers": 6,
+      "failures": []
+    },
+    {
+      "view": "mobile-lungensegmente-r-knorpel",
+      "ids": [
+        "HRA-lappenknorpel-r",
+        "HRA-segmentknorpel-r"
+      ],
+      "hovers": 2,
+      "failures": []
+    },
+    {
+      "view": "mobile-lungensegmente-r-alle",
+      "ids": [
+        "HRA-s3-r",
+        "HRA-s2-r",
+        "HRA-s5-r",
+        "HRA-s4-r",
+        "HRA-s8-r",
+        "HRA-s1-r",
+        "HRA-s10-r",
+        "HRA-s9-r"
+      ],
+      "hovers": 8,
+      "failures": []
+    },
+    {
+      "view": "mobile-lungensegmente-l-segmente",
+      "ids": [
+        "HRA-s3-l",
+        "HRA-s2-l",
+        "HRA-s6-l",
+        "HRA-s4-l",
+        "HRA-s5-l",
+        "HRA-s8-l"
+      ],
+      "hovers": 6,
+      "failures": []
+    },
+    {
+      "view": "mobile-lungensegmente-l-bronchien",
+      "ids": [
+        "HRA-b3-l",
+        "HRA-b6-l",
+        "HRA-b10-l",
+        "HRA-b9-l",
+        "HRA-lobus-u-l"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "mobile-lungensegmente-l-knorpel",
+      "ids": [
+        "HRA-lappenknorpel-l",
+        "HRA-segmentknorpel-l"
+      ],
+      "hovers": 2,
+      "failures": []
+    },
+    {
+      "view": "mobile-lungensegmente-l-alle",
+      "ids": [
+        "HRA-s3-l",
+        "HRA-s4-l",
+        "HRA-s5-l",
+        "HRA-s8-l",
+        "HRA-s10-l",
+        "HRA-s1-l",
+        "HRA-s7-l",
+        "HRA-s9-l"
+      ],
+      "hovers": 8,
+      "failures": []
+    },
+    {
+      "view": "mobile-atemweg-verlauf",
+      "ids": [
+        "HRA-schild",
+        "HRA-trachea",
+        "HRA-ring",
+        "HRA-carina",
+        "HRA-knorpel-R",
+        "HRA-spangen",
+        "HRA-deckel",
+        "HRA-haupt-L",
+        "HRA-knorpel-L"
+      ],
+      "hovers": 9,
+      "failures": []
+    },
+    {
+      "view": "mobile-atemweg-kehlkopf",
+      "ids": [
+        "HRA-schild",
+        "HRA-deckel",
+        "HRA-horn-L",
+        "HRA-horn-R",
+        "HRA-stell-R",
+        "HRA-stell-L"
+      ],
+      "hovers": 6,
+      "failures": []
+    },
+    {
+      "view": "mobile-atemweg-gabelung",
+      "ids": [
+        "HRA-carina",
+        "HRA-knorpel-R",
+        "HRA-haupt-L",
+        "HRA-knorpel-L",
+        "HRA-haupt-R"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "mobile-leberaufbau-regionen",
+      "ids": [
+        "HRA-lateral",
+        "HRA-quadratus",
+        "HRA-medial",
+        "HRA-leber-r",
+        "HRA-caudatus",
+        "HRA-pforte"
+      ],
+      "hovers": 6,
+      "failures": []
+    },
+    {
+      "view": "mobile-leberaufbau-baender",
+      "ids": [
+        "HRA-pforte",
+        "HRA-falciforme",
+        "HRA-venosum",
+        "HRA-kranz"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "mobile-leberaufbau-nachbarn",
+      "ids": [
+        "HRA-pforte",
+        "HRA-frei",
+        "HRA-abdruck-esophageal",
+        "HRA-abdruck-gastric",
+        "HRA-abdruck-colic"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "mobile-leberaufbau-alle",
+      "ids": [
+        "HRA-falciforme",
+        "HRA-kapselleber",
+        "HRA-hepatoduodenale",
+        "HRA-teres"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "mobile-pankreasaufbau-gesamt",
+      "ids": [
+        "HRA-koerper",
+        "HRA-schwanz",
+        "HRA-kopf",
+        "HRA-hals",
+        "HRA-haken"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "mobile-pankreasaufbau-kopf-und-hals",
+      "ids": [
+        "HRA-kopf",
+        "HRA-hals",
+        "HRA-haken"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "mobile-milzaufbau-innenseite",
+      "ids": [
+        "HRA-magen",
+        "HRA-zwerchfell",
+        "HRA-niere",
+        "HRA-milzpforte",
+        "HRA-darm"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "mobile-milzaufbau-aussenseite",
+      "ids": [
+        "HRA-zwerchfell"
+      ],
+      "hovers": 1,
+      "failures": []
+    },
+    {
+      "view": "mobile-blasenaufbau-blasendreieck",
+      "ids": [
+        "HRA-trigonum",
+        "HRA-muendung-l",
+        "HRA-muendung-r",
+        "HRA-blasenhals"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "mobile-blasenaufbau-offen",
+      "ids": [
+        "HRA-muendung-l",
+        "HRA-muendung-r",
+        "HRA-grund"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "mobile-blasenaufbau-alle",
+      "ids": [
+        "HRA-blasenhals",
+        "HRA-grund",
+        "HRA-dach"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "mobile-duodenum-abschnitte",
+      "ids": [
+        "HRA-abstieg",
+        "HRA-oberteil",
+        "HRA-bulbus",
+        "HRA-aufstieg",
+        "HRA-querteil"
+      ],
+      "hovers": 5,
+      "failures": []
+    },
+    {
+      "view": "mobile-duodenum-muendungen",
+      "ids": [
+        "HRA-oddi",
+        "HRA-santorini"
+      ],
+      "hovers": 2,
+      "failures": []
+    },
+    {
+      "view": "mobile-kolon-verlauf",
+      "ids": [
+        "HRA-transversum",
+        "HRA-caecum",
+        "HRA-flexur-r",
+        "HRA-ascendens",
+        "HRA-rectum",
+        "HRA-descendens",
+        "HRA-sigma",
+        "HRA-flexur-l"
+      ],
+      "hovers": 8,
+      "failures": []
+    },
+    {
+      "view": "mobile-kolon-blinddarm",
+      "ids": [
+        "HRA-caecum",
+        "HRA-klappe",
+        "HRA-appendix"
+      ],
+      "hovers": 3,
+      "failures": []
+    },
+    {
+      "view": "mobile-kolon-becken",
+      "ids": [
+        "HRA-rectum",
+        "HRA-sigma"
+      ],
+      "hovers": 2,
+      "failures": []
+    },
+    {
+      "view": "mobile-mund-zunge",
+      "ids": [
+        "HRA-ruecken",
+        "HRA-wurzel"
+      ],
+      "hovers": 2,
+      "failures": []
+    },
+    {
+      "view": "mobile-mund-druesen",
+      "ids": [
+        "HRA-ohr-L",
+        "HRA-unterkiefer-R",
+        "HRA-unterzunge-R",
+        "HRA-ohr-R"
+      ],
+      "hovers": 4,
+      "failures": []
+    },
+    {
+      "view": "mobile-mund-gaumen",
+      "ids": [
+        "HRA-hart",
+        "HRA-weich"
+      ],
+      "hovers": 2,
+      "failures": []
+    },
+    {
+      "view": "mobile-mund-alle",
+      "ids": [
+        "HRA-ruecken",
+        "HRA-wurzel",
+        "HRA-ohr-L",
+        "HRA-unterzunge-R",
+        "HRA-weich",
+        "HRA-unterkiefer-L"
+      ],
+      "hovers": 6,
+      "failures": []
+    },
+    {
+      "view": "mobile-retina-separated",
+      "ids": [
+        "HRA-netzhaut-l",
+        "HRA-papille-l",
+        "HRA-makula-l",
+        "HRA-fovea-l"
+      ],
+      "hovers": 4,
+      "failures": []
+    }
+  ],
+  "errors": []
+}

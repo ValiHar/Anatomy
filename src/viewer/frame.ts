@@ -1,5 +1,8 @@
+import { setSection } from './section.ts';
+import { circle } from '../model/study.ts';
+import { teachingHeight } from './teaching.ts';
 import { Vector3 as V, type OrthographicCamera } from 'three';
-import { parts, groups, type Part, type Vector } from '../model/catalog.ts';
+import { type Part, type Vector } from '../model/catalog.ts';
 import { surfaceLabels } from './raster.ts';
 import { spread } from './explode.ts';
 import { move } from './motion.ts';
@@ -17,7 +20,7 @@ const palette: Vector[] = [
   [1, 0.95, 0.99],
   [0.85, 1.05, 0.84],
 ];
-const skeleton = parts.filter((p) => groups[p.group][1] === 'skelett');
+
 export interface Frame {
   W: number;
   H: number;
@@ -50,22 +53,32 @@ export function frameModel(
     maxX = -Infinity,
     maxY = -Infinity;
   const visible = nav.visible;
+  const cut = nav.organView?.cut;
+  if (nav.assembly)
+    for (const p of nav.assembly) {
+      const mesh = meshes[p.id];
+      if (cut || mesh.userData.uncut) setSection(mesh, cut?.shells.includes(p.id) ? cut : undefined);
+    }
+  if (nav.single) setSection(meshes[nav.alone]);
   const offsets =
     (nav.assembly || (!nav.alone && isNetwork(nav.route))) && progress ? spread(visible, meshes) : null;
-  const reference = nav.network && nav.pose.reference && !mode && progress < 0.15;
+  const landmarks = nav.pose.reference && !mode && progress < 0.15 ? nav.landmarks : [];
+  const levels = nav.spine && nav.pose.levels && progress === 0 && landmarks.length > 0;
+  const willis = nav.route === 'willis' && !nav.alone;
   for (const mesh of Object.values(meshes)) {
     mesh.visible = false;
     mesh.material.uniforms.reference.value = 0;
   }
   const corner = new V();
-  for (const p of reference ? [...visible, ...skeleton] : visible) {
+  for (const p of [...visible, ...landmarks]) {
     const mesh = meshes[p.id];
     mesh.visible = true;
-    const context = reference && groups[p.group][1] === 'skelett';
+    const context = landmarks.includes(p);
     if (context) {
       mesh.scale.setScalar(1);
       mesh.position.set(0, 0, 0);
-      mesh.material.uniforms.reference.value = 1 - progress / 0.15;
+      mesh.material.uniforms.reference.value =
+        (nav.organView ? 0.62 : nav.interior || nav.route === 'portal' ? 0.56 : 0.86) * (1 - progress / 0.15);
     } else if (nav.alone) {
       mesh.scale.setScalar(1);
       mesh.position.set(0, 0, 0);
@@ -73,7 +86,15 @@ export function frameModel(
     } else move(mesh, p, nav.route, progress, offsets?.[p.id]);
     const tint: V = mesh.material.uniforms.tint.value;
     if (nav.assembly && nav.pose.colors) tint.fromArray(palette[mesh.userData.order % palette.length]);
+    else if (nav.route === 'portal' && !nav.alone && p.id === 'FMA10951') tint.set(0.7, 0.78, 0.85);
     else tint.setScalar(1);
+    mesh.material.uniforms.ring.value = willis
+      ? p.id.startsWith('carotis-')
+        ? 2
+        : circle.includes(p.id)
+          ? 1
+          : -1
+      : 0;
     const b = mesh.geometry.boundingBox!;
     for (let i = 0; i < 8; i++) {
       corner.set(i & 1 ? b.min.x : b.max.x, i & 2 ? b.min.y : b.max.y, i & 4 ? b.min.z : b.max.z);
@@ -85,6 +106,10 @@ export function frameModel(
       minY = Math.min(minY, y);
       maxY = Math.max(maxY, y);
     }
+    // Coincident caps can otherwise flicker. A tiny depth bias along
+    // the orthographic view ray leaves projected positions unchanged.
+    if (cut && !progress && cut.shells.includes(p.id))
+      mesh.position.addScaledVector(dir, 0.008 * (1 + cut.shells.indexOf(p.id)));
     const focus = p.id === selected;
     // In orthographic projection a shift along the view ray leaves every
     // pixel in place. Bring an occluded search hit in front of its context.
@@ -99,17 +124,7 @@ export function frameModel(
   const drawer = !!mode && !mobile;
   const left = pad,
     rightEdge = drawer ? $('panel').offsetLeft - pad : W - pad;
-  const top =
-    $('header').offsetHeight +
-    ($('network').hidden ? 0 : $('network').offsetHeight + (mobile ? 5 : 10)) +
-    (mobile && !$('previews').hidden ? $('previews').offsetHeight : 0) +
-    (!$('focusBar').hidden
-      ? $('focusBar').offsetHeight + (landscape ? 9 : mobile ? 14 : 23)
-      : mobile
-        ? 16
-        : landscape
-          ? 8
-          : 18);
+  const top = $('header').offsetHeight + teachingHeight(nav, mode) + (landscape ? 6 : mobile ? 13 : 15);
   let bottom = H - pad;
   if (mode === 'detail' && mobile) bottom = $('panel').offsetTop - 14;
   else if (!mode || (W >= 1000 && !landscape))
@@ -144,12 +159,20 @@ export function frameModel(
   camera.updateMatrixWorld(true);
   const { coords, nearby } =
     showLabels && (!moving || nav.breathing)
-      ? surfaceLabels(visible, meshes, camera, W, H, {
-          individual: nav.individualLabels,
-          fine: isNetwork(nav.route),
-          top: top + (stacked ? 54 : 4),
-          bottom: bottom - (stacked ? 54 : 4),
-        })
+      ? surfaceLabels(
+          levels ? [...visible, ...landmarks.filter((p) => p.parentId && p.group === 'rumpf')] : visible,
+          meshes,
+          camera,
+          W,
+          H,
+          {
+            individual: nav.individualLabels || levels,
+            levels,
+            fine: isNetwork(nav.route) || !!nav.organView,
+            top: top + (stacked ? 54 : 4),
+            bottom: bottom - (stacked ? 54 : 4),
+          },
+        )
       : { coords: new Map<Part, [number, number]>(), nearby: undefined };
   const width = (maxX - minX) * scale;
   Object.assign($('shade').style, {

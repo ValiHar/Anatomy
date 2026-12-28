@@ -85,15 +85,19 @@
         </div>
       </header>
       <div hidden id="network" role="group" aria-label="System und Orientierung">
-        <div class="glass">
+        <div class="glass" id="organViews" hidden aria-label="Organaufbau"></div>
+        <div class="glass" id="layerButtons">
           <button id="layerAll">Alle</button>
           <button id="layerA"></button>
           <button id="layerB"></button>
         </div>
         <button id="reference" class="glass" data-i="layers" title="Skelett zur Orientierung einblenden">
-          <span>Skelett</span>
+          <span id="referenceName">Skelett</span>
         </button>
+        <button id="levels" class="glass" hidden>Wirbelhöhen</button>
+        <button id="deep" class="glass" hidden>Tiefe · Skelett</button>
       </div>
+      <div id="studyNote" hidden></div>
       <div hidden id="previews" role="group" aria-label="Direkt ins Detail">
         <span>Im Detail</span>
       </div>
@@ -102,6 +106,8 @@
         <span hidden id="resolution" role="status"></span>
         <div hidden id="detailTools">
           <button id="pieces" data-i="list" aria-controls="panel"><span id="pieceCount"></span></button>
+          <button id="chooseOrgan" data-i="layers" aria-controls="panel" hidden>Organ wechseln</button>
+          <button id="openOrgan" data-i="layers" hidden>Aufbau</button>
           <button id="inside" aria-pressed="false">Innenansicht</button>
           <button
             id="colors"
@@ -112,6 +118,9 @@
           ></button>
         </div>
       </div>
+      <button id="organSolo" class="glass" hidden data-i="layers">
+        <span id="organSoloTitle">Aufbau</span>
+      </button>
       <div id="tools" role="group" aria-label="Kamera, Schichten und Beschriftungen">
         <div class="glass zoom">
           <button data-i="plus" title="Vergrößern" aria-label="Vergrößern" id="zoomin"></button>

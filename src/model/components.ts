@@ -1,4 +1,6 @@
+import { organPieces } from './organs.ts';
 import { parts, catalog, sourceId, type Part } from './catalog.ts';
+import { description } from './notes.ts';
 import { tissue } from './materials.ts';
 import { nerveTerms } from './nerves.ts';
 import { vesselTerms } from './vessels.ts';
@@ -437,7 +439,7 @@ pair(72669, 72670, 'Winkelwindung', 'Gyrus angularis');
 pair(72685, 72686, 'Mittlere Schläfenwindung', 'Gyrus temporalis medius');
 pair(72687, 72688, 'Untere Schläfenwindung', 'Gyrus temporalis inferior');
 pair(72689, 72690, 'Spindelwindung', 'Gyrus fusiformis');
-pair(72701, 72702, 'Zusätzliche kurze Inselwindung', 'Gyrus brevis accessorius insulae');
+pair(72701, 72702, 'Seitliche Hirnoberfläche · Zuordnung offen', '');
 pair(72705, 72706, 'Hippocampuswindung', 'Gyrus parahippocampalis');
 pair(72717, 72718, 'Gürtelwindung', 'Gyrus cinguli');
 pair(72800, 72801, 'Obere Schläfenwindung · vorn', 'Gyrus temporalis superior, pars anterior');
@@ -490,7 +492,7 @@ term(62033, 'Zirbeldrüse', 'Glandula pinealis');
 term(13889, 'Hirnanhangsdrüse', 'Hypophysis');
 term(78454, 'Dritter Ventrikel', 'Ventriculus tertius');
 term(12513, 'Augäpfel', 'Bulbi oculi');
-pair(50875, 50878, 'Sehnerv', 'Nervus opticus');
+pair(50875, 50878, 'II · Sehnerv', 'Nervus opticus');
 term(62045, 'Sehnervenkreuzung', 'Chiasma opticum');
 pair(62382, 67936, 'Sehstrang', 'Tractus opticus');
 
@@ -552,7 +554,7 @@ term(3736, 'Aufsteigende Aorta', 'Aorta ascendens');
 term(3768, 'Aortenbogen', 'Arcus aortae');
 term(3784, 'Absteigende Aorta', 'Aorta descendens');
 term('3932nsn', 'Arm-Kopf-Stamm', 'Truncus brachiocephalicus');
-pair(3941, 4058, 'Gemeinsame Halsschlagader', 'A. carotis communis');
+pair(3941, 4058, 'Gemeinsame Halsschlagader · unterer Abschnitt', 'A. carotis communis');
 pair(3953, 4694, 'Schlüsselbeinarterie', 'A. subclavia');
 pair(14752, 14753, 'Nierenarterie', 'A. renalis');
 pair(14765, 14766, 'Gemeinsame Beckenarterie', 'A. iliaca communis');
@@ -566,8 +568,9 @@ term(14749, 'Obere Gekrösearterie', 'A. mesenterica superior');
 term(14750, 'Untere Gekrösearterie', 'A. mesenterica inferior');
 term(4720, 'Obere Hohlvene', 'V. cava superior');
 term(10951, 'Untere Hohlvene', 'V. cava inferior');
-pair(4751, 4761, 'Arm-Kopf-Vene', 'V. brachiocephalica');
-pair(4754, 4762, 'Innere Halsvene', 'V. jugularis interna');
+term(4751, 'Arm-Kopf-Vene', 'V. brachiocephalica dextra', -1);
+term(4761, 'Arm-Kopf-Vene', 'V. brachiocephalica sinistra', 1);
+pair(4754, 4762, 'Innere Halsvene · unterer Abschnitt', 'V. jugularis interna');
 pair(4755, 4763, 'Schlüsselbeinvene', 'V. subclavia');
 pair(14335, 14336, 'Nierenvene', 'V. renalis');
 pair(18885, 18886, 'Äußere Beckenvene', 'V. iliaca externa');
@@ -613,18 +616,23 @@ export const lookup: Record<string, Part> = { ...catalog };
 for (const parent of parts) {
   if (parent.sources.length < 2) continue;
   components[parent.id] = parent.sources.map((src) => {
-    const term = terms.get(src);
+    const organ = organPieces[src];
+    const term = organ ?? terms.get(src);
     if (!term) throw Error('Missing anatomical term for ' + src);
     const id = sourceId(src);
     const p: Part = {
       ...parent,
-      ...term,
+      title: term.title,
+      latin: term.latin,
+      side: term.side,
+      text: term.text,
       id,
       parentId: parent.id,
       sources: [src],
-      finish: tissue(src, parent.finish),
+      finish: organ?.finish ?? tissue(src, parent.finish),
       travel: [0, 0, 0],
     };
+    if (!organ) p.text = description(p);
     lookup[id] = p;
     return p;
   });
@@ -636,8 +644,8 @@ export const leaves = parts.flatMap((p) => components[p.id] ?? [p]);
 export const interiors: Record<string, string[]> = {
   herz: [7234, 7235, 7246, 7260, 7261, 7262, 7266, '9352nsn'].map(sourceId),
   grosshirn: [
-    86464, 72713, 72714, 72826, 72827, 72828, 72829, 72830, 72831, 72832, 72833, 72924, 72925, 61970, 61961,
-    61844, 78449, 78450,
+    86464, 72977, 72978, 72713, 72714, 72826, 72827, 72828, 72829, 72830, 72831, 72832, 72833, 72924, 72925,
+    61970, 61961, 61844, 78449, 78450,
   ].map(sourceId),
   schaedel: [52736, 52740, 9710, 53645, 53646, 53655, 53656, 54737, 54738].map(sourceId),
 };

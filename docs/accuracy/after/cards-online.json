@@ -1,0 +1,192 @@
+[
+  {
+    "query": "Hirnnerv II",
+    "id": "FMA50875",
+    "name": "II · Sehnerv · rechts"
+  },
+  {
+    "query": "Hirnnerv II",
+    "id": "FMA50878",
+    "name": "II · Sehnerv · links"
+  },
+  {
+    "query": "Hirnnerv I",
+    "id": "olfactorius-r",
+    "name": "Riechnerv · I · rechts"
+  },
+  {
+    "query": "Hirnnerv I",
+    "id": "olfactorius-l",
+    "name": "Riechnerv · I · links"
+  },
+  {
+    "query": "Hirnnerv X",
+    "id": "vagus-r",
+    "name": "Vagusnerv · X · rechts"
+  },
+  {
+    "query": "Hirnnerv X",
+    "id": "vagus-l",
+    "name": "Vagusnerv · X · links"
+  },
+  {
+    "query": "Sehnerv",
+    "id": "FMA50875",
+    "name": "II · Sehnerv · rechts"
+  },
+  {
+    "query": "Sehnerv",
+    "id": "FMA50878",
+    "name": "II · Sehnerv · links"
+  },
+  {
+    "query": "C8",
+    "id": "N-C8-r",
+    "name": "Halsnerv C8 · rechts"
+  },
+  {
+    "query": "C8",
+    "id": "N-C8-l",
+    "name": "Halsnerv C8 · links"
+  },
+  {
+    "query": "Th1",
+    "id": "FMA9165",
+    "name": "Brustwirbel Th1"
+  },
+  {
+    "query": "Th1",
+    "id": "N-Th1-r",
+    "name": "Brustnerv Th1 · rechts"
+  },
+  {
+    "query": "Th1",
+    "id": "N-Th1-l",
+    "name": "Brustnerv Th1 · links"
+  },
+  {
+    "query": "A. femoralis",
+    "id": "femoralarterie-r",
+    "name": "Oberschenkelarterie · rechts"
+  },
+  {
+    "query": "A. femoralis",
+    "id": "femoralarterie-l",
+    "name": "Oberschenkelarterie · links"
+  },
+  {
+    "query": "V. femoralis",
+    "id": "FMA21188",
+    "name": "Oberschenkelvene · rechts"
+  },
+  {
+    "query": "V. femoralis",
+    "id": "FMA21189",
+    "name": "Oberschenkelvene · links"
+  },
+  {
+    "query": "N. femoralis",
+    "id": "femoralis-r",
+    "name": "Oberschenkelnerv · rechts"
+  },
+  {
+    "query": "N. femoralis",
+    "id": "femoralis-l",
+    "name": "Oberschenkelnerv · links"
+  },
+  {
+    "query": "A. renalis",
+    "id": "FMA14752",
+    "name": "Nierenarterie · rechts"
+  },
+  {
+    "query": "A. renalis",
+    "id": "FMA14753",
+    "name": "Nierenarterie · links"
+  },
+  {
+    "query": "V. renalis",
+    "id": "FMA14335",
+    "name": "Nierenvene · rechts"
+  },
+  {
+    "query": "V. renalis",
+    "id": "FMA14336",
+    "name": "Nierenvene · links"
+  },
+  {
+    "query": "N. ulnaris",
+    "id": "ulnaris-r",
+    "name": "Ellennerv · rechts"
+  },
+  {
+    "query": "N. ulnaris",
+    "id": "ulnaris-l",
+    "name": "Ellennerv · links"
+  },
+  {
+    "query": "N. medianus",
+    "id": "medianus-r",
+    "name": "Mittelarmnerv · rechts"
+  },
+  {
+    "query": "N. medianus",
+    "id": "medianus-l",
+    "name": "Mittelarmnerv · links"
+  },
+  {
+    "query": "V. mesenterica superior",
+    "id": "gekroesevene",
+    "name": "Obere Gekrösevene"
+  },
+  {
+    "query": "V. mesenterica inferior",
+    "id": "gekroeseunten",
+    "name": "Untere Gekrösevene"
+  },
+  {
+    "query": "Vena mesenterica inferior",
+    "id": "gekroeseunten",
+    "name": "Untere Gekrösevene"
+  },
+  {
+    "query": "V. hepatica",
+    "id": "lebervene-r",
+    "name": "Lebervene · rechts"
+  },
+  {
+    "query": "V. hepatica",
+    "id": "lebervene-l",
+    "name": "Lebervene · links"
+  },
+  {
+    "query": "V. hepatica",
+    "id": "lebervenemitte",
+    "name": "Mittlere Lebervene"
+  },
+  {
+    "query": "Vena hepatica",
+    "id": "lebervene-r",
+    "name": "Lebervene · rechts"
+  },
+  {
+    "query": "Vena hepatica",
+    "id": "lebervene-l",
+    "name": "Lebervene · links"
+  },
+  {
+    "query": "Vena hepatica",
+    "id": "lebervenemitte",
+    "name": "Mittlere Lebervene"
+  },
+  {
+    "query": "V. portae",
+    "id": "pfortader",
+    "name": "Pfortader"
+  },
+  {
+    "query": "Aortenklappe",
+    "id": "HRA-aortenklappe",
+    "name": "Aortenklappe"
+  }
+]

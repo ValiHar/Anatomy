@@ -1,0 +1,276 @@
+{
+  "Hirnnerv II": {
+    "parts": [
+      "oculomotorius-r",
+      "oculomotorius-l",
+      "facialis-r",
+      "facialis-l",
+      "vestibularis-r",
+      "vestibularis-l",
+      "hypoglossus-r",
+      "hypoglossus-l"
+    ]
+  },
+  "Hirnnerv I": {
+    "parts": [
+      "olfactorius-r",
+      "olfactorius-l",
+      "oculomotorius-r",
+      "oculomotorius-l",
+      "trochlearis-r",
+      "trochlearis-l",
+      "trigeminus-r",
+      "trigeminus-l",
+      "abducens-r",
+      "abducens-l",
+      "facialis-r",
+      "facialis-l",
+      "vestibularis-r",
+      "vestibularis-l",
+      "glossopharyngeus-r",
+      "glossopharyngeus-l",
+      "vagus-r",
+      "vagus-l",
+      "accessorius-r",
+      "accessorius-l",
+      "hypoglossus-r",
+      "hypoglossus-l"
+    ]
+  },
+  "Hirnnerv X": {
+    "parts": [
+      "glossopharyngeus-r",
+      "glossopharyngeus-l",
+      "vagus-r",
+      "vagus-l",
+      "accessorius-r",
+      "accessorius-l",
+      "hypoglossus-r",
+      "hypoglossus-l"
+    ]
+  },
+  "Sehnerv": {
+    "parts": [
+      "FMA50875",
+      "FMA50878",
+      "FMA62045"
+    ]
+  },
+  "C8": {
+    "parts": [
+      "N-C1-r",
+      "N-C2-r",
+      "N-C3-r",
+      "N-C4-r",
+      "N-C5-r",
+      "N-C6-r",
+      "N-C7-r",
+      "N-C8-r",
+      "N-C1-l",
+      "N-C2-l",
+      "N-C3-l",
+      "N-C4-l",
+      "N-C5-l",
+      "N-C6-l",
+      "N-C7-l",
+      "N-C8-l",
+      "spinal-c-r",
+      "spinal-c-l"
+    ]
+  },
+  "Th1": {
+    "parts": [
+      "FMA9165",
+      "FMA13900",
+      "FMA10458",
+      "N-Th1-r",
+      "N-Th2-r",
+      "N-Th3-r",
+      "N-Th4-r",
+      "N-Th5-r",
+      "N-Th6-r",
+      "N-Th7-r",
+      "N-Th8-r",
+      "N-Th9-r",
+      "N-Th10-r",
+      "N-Th11-r",
+      "N-Th12-r",
+      "N-Th1-l",
+      "N-Th2-l",
+      "N-Th3-l",
+      "N-Th4-l",
+      "N-Th5-l",
+      "N-Th6-l",
+      "N-Th7-l",
+      "N-Th8-l",
+      "N-Th9-l",
+      "N-Th10-l",
+      "N-Th11-l",
+      "N-Th12-l",
+      "spinal-th-r",
+      "spinal-th-l",
+      "FMA10037",
+      "FMA10059",
+      "FMA10081",
+      "FMA13506",
+      "FMA13507",
+      "FMA13508",
+      "FMA13509"
+    ]
+  },
+  "Cauda equina": {
+    "parts": []
+  },
+  "Pferdeschweif": {
+    "parts": []
+  },
+  "Conus": {
+    "parts": []
+  },
+  "A. femoralis": {
+    "parts": [
+      "femoralis-r",
+      "femoralis-l",
+      "femoralarterie-r",
+      "femoralarterie-l",
+      "femoralvene-r",
+      "femoralvene-l",
+      "FMA21188",
+      "FMA51042",
+      "FMA44918",
+      "FMA44920",
+      "FMA21189",
+      "FMA51043",
+      "FMA44919",
+      "FMA44922"
+    ]
+  },
+  "V. femoralis": {
+    "parts": [
+      "femoralis-r",
+      "femoralis-l",
+      "femoralvene-r",
+      "femoralvene-l",
+      "FMA21188",
+      "FMA51042",
+      "FMA44918",
+      "FMA44920",
+      "FMA21189",
+      "FMA51043",
+      "FMA44919",
+      "FMA44922",
+      "femoralarterie-r",
+      "femoralarterie-l"
+    ]
+  },
+  "N. femoralis": {
+    "parts": [
+      "femoralis-r",
+      "femoralis-l",
+      "femoralarterie-r",
+      "femoralarterie-l",
+      "femoralvene-r",
+      "femoralvene-l",
+      "FMA21188",
+      "FMA51042",
+      "FMA44918",
+      "FMA44920",
+      "FMA21189",
+      "FMA51043",
+      "FMA44919",
+      "FMA44922"
+    ]
+  },
+  "A. renalis": {
+    "parts": [
+      "FMA14752",
+      "FMA14753",
+      "FMA14335",
+      "FMA14336"
+    ]
+  },
+  "V. renalis": {
+    "parts": [
+      "FMA14335",
+      "FMA14336",
+      "FMA14752",
+      "FMA14753"
+    ]
+  },
+  "N. ulnaris": {
+    "parts": [
+      "ulnaris-r",
+      "ulnaris-l",
+      "ulnararterie-r",
+      "ulnararterie-l",
+      "FMA38617",
+      "FMA38619",
+      "FMA38618",
+      "FMA38620",
+      "FMA22951",
+      "FMA22952"
+    ]
+  },
+  "N. medianus": {
+    "parts": [
+      "medianus-r",
+      "medianus-l"
+    ]
+  },
+  "V. mesenterica superior": {
+    "parts": [
+      "gekroesevene",
+      "FMA14749"
+    ]
+  },
+  "V. mesenterica inferior": {
+    "parts": [
+      "FMA14750"
+    ]
+  },
+  "Vena mesenterica inferior": {
+    "parts": []
+  },
+  "V. hepatica": {
+    "parts": [
+      "FMA14771"
+    ]
+  },
+  "Vena hepatica": {
+    "parts": []
+  },
+  "A. profunda femoris": {
+    "parts": [
+      "FMA51042",
+      "FMA51043"
+    ]
+  },
+  "Arteria profunda femoris": {
+    "parts": []
+  },
+  "A. fibularis": {
+    "parts": [
+      "fibularisnerv-r",
+      "fibularisnerv-l",
+      "fibularistief-r",
+      "fibularistief-l",
+      "fibularishaut-r",
+      "fibularishaut-l",
+      "FMA22552",
+      "FMA22554",
+      "FMA22553",
+      "FMA22555"
+    ]
+  },
+  "V. portae": {
+    "parts": [
+      "pfortader"
+    ]
+  },
+  "Willis": {
+    "parts": []
+  },
+  "Aortenklappe": {
+    "parts": []
+  }
+}

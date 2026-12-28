@@ -127,7 +127,7 @@ nerve(
   'trigeminus',
   'Drillingsnerv · V',
   'N. trigeminus',
-  'Seine drei Hauptäste erreichen Stirn, Oberkiefer und Unterkiefer. Der Unterkieferast steuert außerdem die Kaumuskeln.',
+  'V vermittelt vor allem die Sensibilität des Gesichts. V1 zieht durch die obere Augenhöhlenspalte, V2 durch das Foramen rotundum und V3 durch das Foramen ovale. V3 steuert auch Kaumuskeln. Die drei Verläufe sind gemeinsam skizziert. Die Austrittsstellen sind hier nicht als Messpunkte bestimmt.',
 );
 nerve(
   'hirnnerven',
@@ -141,7 +141,7 @@ nerve(
   'facialis',
   'Gesichtsnerv · VII',
   'N. facialis',
-  'Seine motorischen Äste verteilen sich fächerförmig über die mimischen Muskeln.',
+  'VII steuert die mimischen Muskeln und leitet unter anderem Geschmack aus den vorderen zwei Zungendritteln. Die Berührungsempfindung des Gesichts vermittelt vorwiegend V.',
 );
 nerve(
   'hirnnerven',
@@ -162,7 +162,7 @@ nerve(
   'vagus',
   'Vagusnerv · X',
   'N. vagus',
-  'Der Vagus zieht vom Hirnstamm durch Hals und Brust in den Bauch. Seine parasympathischen Fasern beeinflussen Herz, Lunge und Verdauung.',
+  'Der Vagus zieht vom Hirnstamm durch Hals und Brust in den Bauch. Er passiert die Lungenwurzel von hinten. Seine parasympathischen Fasern beeinflussen Herz, Lunge und Verdauung.',
   'autonomic',
 );
 nerve(
@@ -192,7 +192,7 @@ nerve(
   'phrenicus',
   'Zwerchfellnerv',
   'N. phrenicus',
-  'Fasern aus C3 bis C5 ziehen durch den Brustraum zum Zwerchfell. Sie steuern dessen Kontraktion beim Einatmen.',
+  'Fasern aus C3 bis C5 ziehen vor der Lungenwurzel zum Zwerchfell. Sie steuern dessen Kontraktion beim Einatmen.',
 );
 nerve(
   'rumpfnerven',
@@ -216,7 +216,7 @@ nerve(
   'armplexus',
   'Armgeflecht',
   'Plexus brachialis',
-  'Fasern aus C5 bis Th1 verbinden sich oberhalb und unterhalb des Schlüsselbeins zu den Nerven des Arms.',
+  'Vordere Äste von C5 bis Th1 bilden Stämme, Teilungen und Stränge, aus denen die Armnerven hervorgehen. Die Zeichnung vereinfacht diesen Übergang zu einem gemeinsamen Knoten.',
 );
 nerve(
   'armnerven',
@@ -280,7 +280,7 @@ nerve(
   'ischias',
   'Ischiasnerv',
   'N. ischiadicus',
-  'Der Ischiasnerv verläuft vom Becken über die Rückseite des Oberschenkels. Seine beiden Hauptäste sind Schienbein- und gemeinsamer Wadenbeinnerv.',
+  'Der Ischiasnerv verläuft vom Becken über die Rückseite des Oberschenkels. Seine beiden Hauptäste sind Schienbein- und gemeinsamer Wadenbeinnerv. Die Höhe der Teilung variiert.',
 );
 nerve(
   'beinnerven',

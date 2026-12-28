@@ -1,5 +1,15 @@
 import assert from 'node:assert/strict';
-import { catalog, parts, views, groups, nameOf, sourceId, type Route } from '../src/model/catalog.ts';
+import { organOf, organs } from '../src/model/organs.ts';
+import {
+  catalog,
+  bodyParts,
+  parts,
+  views,
+  groups,
+  nameOf,
+  sourceId,
+  type Route,
+} from '../src/model/catalog.ts';
 import { angles, fragment, includesPart, Navigation, parse, parent, tab } from '../src/viewer/navigation.ts';
 import { components, lookup, leaves, interiors } from '../src/model/components.ts';
 import { search } from '../src/model/search.ts';
@@ -49,18 +59,18 @@ nav.visit('uebersicht');
 assert(nav.individualLabels, 'Label detail is remembered per view');
 nav.visit('uebersicht', '', true);
 assert.equal(nav.pose.labelMode, 'auto');
-assert.deepEqual(nav.visible, parts, 'Start with all assemblies in place');
+assert.deepEqual(nav.visible, bodyParts, 'Start with all assemblies in place');
 assert.deepEqual(
   nav.visible.flatMap((p) => components[p.id] ?? [p]),
-  leaves,
+  leaves.filter((p) => !organOf(p)),
 );
-assert(leaves.every((p) => includesPart(start.route, p)));
+assert(leaves.every((p) => includesPart(start.route, p) === !organOf(p)));
 nav.pose.cutaway = true;
 assert(nav.visible.includes(catalog.herz));
 assert(!nav.visible.includes(catalog.brustbein));
 nav.removed.add('herz');
 nav.pose.cutaway = false;
-assert.deepEqual(nav.visible, parts, 'Cutaway hides only affect that view');
+assert.deepEqual(nav.visible, bodyParts, 'Cutaway hides only affect that view');
 nav.pose.cutaway = true;
 nav.visit('skelett');
 assert(nav.visible.includes(catalog.brustbein));
@@ -68,7 +78,7 @@ nav.visit('uebersicht');
 assert(nav.pose.cutaway && nav.removed.has('herz'));
 nav.visit('uebersicht', '', true);
 assert(!nav.pose.cutaway);
-assert.deepEqual(nav.visible, parts, 'Reset restores every assembly');
+assert.deepEqual(nav.visible, bodyParts, 'Reset restores every assembly');
 const routes = [...Object.keys(views), ...Object.keys(groups)] as Route[];
 for (const route of routes) {
   assert.deepEqual(parse(fragment(route)), { route, alone: '' });
@@ -83,7 +93,7 @@ assert.equal(new Set(angles.map((a) => a.yaw + '-' + a.pitch)).size, 7);
 for (const p of parts) {
   assert.deepEqual(parse('#' + p.id), { route: p.group, alone: p.id });
   assert(search(nameOf(p)).includes(p), p.id);
-  assert(search(p.latin).includes(p), p.latin);
+  if (p.latin) assert(search(p.latin).includes(p), p.latin);
   for (const src of p.sources) assert(search(sourceId(src)).includes(p), sourceId(src));
 }
 assert.deepEqual(parse('#toString'), parse(''));
@@ -167,23 +177,39 @@ assert(!nav.pose.reference);
 assert.equal(nav.pose.layer, 'peripheral');
 assert(!nav.visible.includes(catalog['ischias-r']));
 nav.visit('uebersicht', '', true);
-assert.deepEqual(nav.visible, parts);
+assert.deepEqual(nav.visible, bodyParts);
 
 for (const p of leaves) {
   assert.deepEqual(parse('#' + p.id), { route: p.group, alone: p.id });
   assert.deepEqual(parse(fragment(p.group, p.id)), { route: p.group, alone: p.id });
-  assert(p.title && p.latin, p.id);
+  assert(p.title && (p.latin || /^FMA7270[12]$|^(manschette|beinbeuger)-/.test(p.id)), p.id);
   assert(search(nameOf(p)).includes(p), p.id);
-  assert(search(p.latin).includes(p), p.id);
+  if (p.latin) assert(search(p.latin).includes(p), p.id);
   assert.equal(search(sourceId(p.sources[0]))[0].id, p.id);
 }
 for (const [id, list] of Object.entries(components)) {
   nav.visit(lookup[id].group, id, true);
+  if (organs[id]) {
+    assert(!bodyParts.includes(catalog[id]));
+    for (const [index, view] of organs[id].views.entries()) {
+      const link = fragment('organe', id, index);
+      assert.equal(encodeURI(link), link);
+      assert.deepEqual(parse(link), { route: 'organe', alone: id, layer: index });
+      nav.showOrganView(index);
+      assert.deepEqual(new Set(nav.visible.map((p) => p.id)), new Set(view.members));
+      assert(!nav.landmarks.some((p) => nav.visible.includes(p)));
+      assert(nav.visible.length > 0);
+      for (const key of view.cut?.shells ?? []) assert(view.members.includes(key));
+    }
+    const all = organs[id].views.findIndex((v) => v.members.length === list.length && !v.cut);
+    assert(all >= 0);
+    nav.showOrganView(all);
+  }
   assert.deepEqual(nav.visible, list);
   nav.removed.add(list[0].id);
   assert(!nav.visible.includes(list[0]));
   nav.visit(nav.route);
-  assert(nav.visible.includes(catalog[id]));
+  assert.equal(nav.visible.includes(catalog[id]), !organs[id]);
   nav.visit(nav.route, id);
   assert.equal(nav.visible.length, list.length - 1);
 }

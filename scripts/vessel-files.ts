@@ -1,5 +1,9 @@
 // BodyParts3D 4.0, isa_element_parts.txt. A single named vessel may span several OBJ files.
 export const vesselFiles: Record<string, string[]> = {
+  14338: ['FJ2416'], // right hepatic vein
+  14339: ['FJ2415'], // left hepatic vein
+  14340: ['FJ2414'], // middle hepatic vein
+  15391: ['FJ3443'], // inferior mesenteric vein
   3949: ['FJ1682'], // right internal carotid artery
   4062: ['FJ1682M'], // left internal carotid artery
   3958: ['FJ1725'], // right vertebral artery
@@ -232,7 +236,8 @@ export const vesselFiles: Record<string, string[]> = {
   44329: ['FJ2117'], // left popliteal vein
   44336: ['FJ2132', 'FJ2193'], // right anterior tibial vein
   44338: ['FJ2173'], // right posterior tibial vein
-  44885: ['FJ2190', 'FJ2194', 'FJ2200'], // right fibular vein
+  // Omit FJ2190 despite its IS-A row. It lies entirely in the left thigh.
+  44885: ['FJ2194', 'FJ2200'], // right fibular vein
   44337: ['FJ2097', 'FJ2183'], // left anterior tibial vein
   44339: ['FJ2118'], // left posterior tibial vein
   44886: ['FJ2184', 'FJ2187'], // left fibular vein

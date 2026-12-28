@@ -1,0 +1,326 @@
+{
+  "title": "Anatomy atlas • desktop search regression cases",
+  "site": "https://valihar.github.io/Anatomy/",
+  "observed_on": "2026-12-27",
+  "reviewed_build": {
+    "viewer_reported_parts": 1047,
+    "viewer_reported_separable_groups": 127
+  },
+  "instructions": [
+    "Clear search before each query. Counts refer to entries in the desktop results panel and are baseline evidence, never pass criteria.",
+    "Map names and types to local IDs through a reviewed manifest. Only the exact results section counts as primary. A separate suggestions section is permitted.",
+    "With explicit type, side or numeral, reject any incompatible primary result. Confirm the selected card, label and geometry resolve to the intended concept.",
+    "For both, require left and right access, including via one grouped result that exposes each side. Check on-screen laterality after camera changes.",
+    "Run abbreviation and full-name pairs as equivalent semantic queries. Repeat online and offline. Record failures and screenshots."
+  ],
+  "modes": {
+    "direct": "Require a selectable existing concept of the specified type and side.",
+    "level": "Require direct level matches in relevant categories. A disc touching the level is valid context. Exclude unrelated siblings.",
+    "teach": "Return a verified target or a labeled informational entry that explains the term and links to the relevant view.",
+    "coverage": "If verified separate geometry exists, return the correct result. Otherwise allow a clear unavailable state, never a different structure class."
+  },
+  "cases": [
+    {
+      "query": "Hirnnerv II",
+      "observed_count": 8,
+      "observed": "III, VII, VIII and XII on both sides, no II",
+      "expected": {
+        "primary_type": "cranial_nerve",
+        "concept": "II",
+        "laterality": "both",
+        "mode": "direct",
+        "exclude_from_primary": ["III", "VII", "VIII", "XII"]
+      }
+    },
+    {
+      "query": "Hirnnerv I",
+      "observed_count": 22,
+      "observed": "22 cranial nerve results",
+      "expected": {
+        "primary_type": "cranial_nerve",
+        "concept": "I",
+        "laterality": "both",
+        "mode": "direct"
+      }
+    },
+    {
+      "query": "Hirnnerv X",
+      "observed_count": 8,
+      "observed": "IX before X",
+      "expected": {
+        "primary_type": "cranial_nerve",
+        "concept": "X",
+        "laterality": "both",
+        "mode": "direct",
+        "exclude_from_primary": ["IX", "XI", "XII"]
+      }
+    },
+    {
+      "query": "Sehnerv",
+      "observed_count": 3,
+      "observed": "Both optic nerves plus the chiasm",
+      "expected": {
+        "primary_type": "cranial_nerve",
+        "concept": "II",
+        "laterality": "both",
+        "mode": "direct",
+        "exclude_from_primary": ["Chiasma opticum"]
+      }
+    },
+    {
+      "query": "C8",
+      "observed_count": 18,
+      "observed": "C1 first, multiple siblings included",
+      "expected": {
+        "primary_type": "spinal_nerve",
+        "concept": "C8",
+        "laterality": "both",
+        "mode": "direct",
+        "exclude_from_primary": ["C1", "C2", "C3", "C4", "C5", "C6", "C7"]
+      }
+    },
+    {
+      "query": "Th1",
+      "observed_count": 36,
+      "observed": "Includes Th2 and siblings of the Th1–Th12 group",
+      "expected": {
+        "primary_type": "spinal_level",
+        "concept": "Th1",
+        "laterality": "any",
+        "mode": "level",
+        "exclude_from_primary": ["Th2 alone", "Th10", "Th11", "Th12"]
+      }
+    },
+    {
+      "query": "Cauda equina",
+      "observed_count": 0,
+      "observed": "No matches despite the spinal cord explanation",
+      "expected": {
+        "primary_type": "nerve_roots",
+        "concept": "Cauda equina",
+        "laterality": "midline",
+        "mode": "teach"
+      }
+    },
+    {
+      "query": "Pferdeschweif",
+      "observed_count": 0,
+      "observed": "No matches",
+      "expected": {
+        "primary_type": "nerve_roots",
+        "concept": "Cauda equina",
+        "laterality": "midline",
+        "mode": "teach"
+      }
+    },
+    {
+      "query": "Conus",
+      "observed_count": 0,
+      "observed": "No matches",
+      "expected": {
+        "primary_type": "cord_landmark",
+        "concept": "Conus medullaris",
+        "laterality": "midline",
+        "mode": "teach"
+      }
+    },
+    {
+      "query": "A. femoralis",
+      "observed_count": 14,
+      "observed": "Femoral nerves first",
+      "expected": {
+        "primary_type": "artery",
+        "concept": "Arteria femoralis",
+        "laterality": "both",
+        "mode": "direct"
+      }
+    },
+    {
+      "query": "V. femoralis",
+      "observed_count": 14,
+      "observed": "Femoral nerves first",
+      "expected": {
+        "primary_type": "vein",
+        "concept": "Vena femoralis",
+        "laterality": "both",
+        "mode": "direct"
+      }
+    },
+    {
+      "query": "N. femoralis",
+      "observed_count": 14,
+      "observed": "Femoral nerves first, then vessels",
+      "expected": {
+        "primary_type": "nerve",
+        "concept": "Nervus femoralis",
+        "laterality": "both",
+        "mode": "direct"
+      }
+    },
+    {
+      "query": "A. renalis",
+      "observed_count": 4,
+      "observed": "Arteries and veins",
+      "expected": {
+        "primary_type": "artery",
+        "concept": "Arteria renalis",
+        "laterality": "both",
+        "mode": "direct"
+      }
+    },
+    {
+      "query": "V. renalis",
+      "observed_count": 4,
+      "observed": "Veins and arteries",
+      "expected": {
+        "primary_type": "vein",
+        "concept": "Vena renalis",
+        "laterality": "both",
+        "mode": "direct"
+      }
+    },
+    {
+      "query": "N. ulnaris",
+      "observed_count": 10,
+      "observed": "Includes nerves, arteries, muscles and veins",
+      "expected": {
+        "primary_type": "nerve",
+        "concept": "Nervus ulnaris",
+        "laterality": "both",
+        "mode": "direct"
+      }
+    },
+    {
+      "query": "N. medianus",
+      "observed_count": 2,
+      "observed": "Correct bilateral pair",
+      "expected": {
+        "primary_type": "nerve",
+        "concept": "Nervus medianus",
+        "laterality": "both",
+        "mode": "direct"
+      }
+    },
+    {
+      "query": "V. mesenterica superior",
+      "observed_count": 2,
+      "observed": "Vein and artery",
+      "expected": {
+        "primary_type": "vein",
+        "concept": "Vena mesenterica superior",
+        "laterality": "unpaired",
+        "mode": "direct"
+      }
+    },
+    {
+      "query": "V. mesenterica inferior",
+      "observed_count": 1,
+      "observed": "Only an artery",
+      "expected": {
+        "primary_type": "vein",
+        "concept": "Vena mesenterica inferior",
+        "laterality": "unpaired",
+        "mode": "coverage"
+      }
+    },
+    {
+      "query": "Vena mesenterica inferior",
+      "observed_count": 0,
+      "observed": "No matches",
+      "expected": {
+        "primary_type": "vein",
+        "concept": "Vena mesenterica inferior",
+        "laterality": "unpaired",
+        "mode": "coverage"
+      }
+    },
+    {
+      "query": "V. hepatica",
+      "observed_count": 1,
+      "observed": "Only common hepatic artery",
+      "expected": {
+        "primary_type": "vein",
+        "concept": "Venae hepaticae",
+        "laterality": "any",
+        "mode": "coverage"
+      }
+    },
+    {
+      "query": "Vena hepatica",
+      "observed_count": 0,
+      "observed": "No matches",
+      "expected": {
+        "primary_type": "vein",
+        "concept": "Venae hepaticae",
+        "laterality": "any",
+        "mode": "coverage"
+      }
+    },
+    {
+      "query": "A. profunda femoris",
+      "observed_count": 2,
+      "observed": "Only two deep femoral veins",
+      "expected": {
+        "primary_type": "artery",
+        "concept": "Arteria profunda femoris",
+        "laterality": "both",
+        "mode": "coverage"
+      }
+    },
+    {
+      "query": "Arteria profunda femoris",
+      "observed_count": 0,
+      "observed": "No matches",
+      "expected": {
+        "primary_type": "artery",
+        "concept": "Arteria profunda femoris",
+        "laterality": "both",
+        "mode": "coverage"
+      }
+    },
+    {
+      "query": "A. fibularis",
+      "observed_count": 10,
+      "observed": "Six nerves and four muscles",
+      "expected": {
+        "primary_type": "artery",
+        "concept": "Arteria fibularis",
+        "laterality": "both",
+        "mode": "coverage"
+      }
+    },
+    {
+      "query": "V. portae",
+      "observed_count": 1,
+      "observed": "Portal vein",
+      "expected": {
+        "primary_type": "vein",
+        "concept": "Vena portae hepatis",
+        "laterality": "unpaired",
+        "mode": "direct"
+      }
+    },
+    {
+      "query": "Willis",
+      "observed_count": 0,
+      "observed": "No matches",
+      "expected": {
+        "primary_type": "arterial_circle",
+        "concept": "Circulus arteriosus cerebri",
+        "laterality": "any",
+        "mode": "teach"
+      }
+    },
+    {
+      "query": "Aortenklappe",
+      "observed_count": 0,
+      "observed": "No matches",
+      "expected": {
+        "primary_type": "valve",
+        "concept": "Valva aortae",
+        "laterality": "unpaired",
+        "mode": "teach"
+      }
+    }
+  ]
+}

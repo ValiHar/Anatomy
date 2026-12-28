@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Anatomie · Bildvergleich</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --text: #eef6f5;
+        --mint: #a9dfd0;
+        --dim: #b3c5c6;
+        --line: #34484d;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #0b1417;
+        color: var(--text);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        width: min(1540px, 94%);
+        padding: clamp(12px, 2vw, 28px) 0;
+      }
+      header,
+      nav,
+      footer,
+      .pair,
+      section {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header {
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 20px;
+      }
+      header span {
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-size: 12px;
+        color: var(--mint);
+        font-weight: 680;
+      }
+      header span,
+      nav strong,
+      footer p {
+        margin-right: auto;
+      }
+      a {
+        color: var(--mint);
+        text-underline-offset: 4px;
+      }
+      a:hover {
+        color: white;
+      }
+      h1 {
+        font-size: clamp(23px, 3vw, 34px);
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        margin: 0;
+      }
+      p {
+        margin: 0;
+        color: var(--dim);
+      }
+      nav {
+        margin: 16px 0;
+      }
+      select,
+      button,
+      header a {
+        color: var(--text);
+        background: #152328;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font: inherit;
+        font-weight: 580;
+        font-size: 14px;
+        cursor: pointer;
+        padding: 9px 13px;
+      }
+      select {
+        max-width: 100%;
+        padding-right: 24px;
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--mint);
+      }
+      header a {
+        color: var(--mint);
+        text-decoration: none;
+      }
+      button[aria-pressed='true'] {
+        background: var(--mint);
+        color: #091d18;
+        border-color: transparent;
+      }
+      strong {
+        font-variant-numeric: tabular-nums;
+        font-weight: 480;
+        color: var(--dim);
+        font-size: 14px;
+      }
+      section {
+        gap: 4px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      figure {
+        margin: 0;
+        flex: 1;
+        min-width: 0;
+        background: #091114;
+        position: relative;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      img {
+        display: block;
+        width: 100%;
+        max-height: calc(100vh - 295px);
+        min-height: 180px;
+        object-fit: contain;
+      }
+      figcaption {
+        padding: 7px 14px;
+        background: #142126;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+        font-weight: 640;
+        color: var(--mint);
+      }
+      #old figcaption {
+        color: #f7d1ba;
+      }
+      details {
+        margin-top: 22px;
+        color: var(--dim);
+        font-size: 14px;
+      }
+      summary {
+        cursor: pointer;
+      }
+      footer {
+        margin-top: 16px;
+      }
+      footer p {
+        flex: 1;
+        max-width: 88ch;
+        min-width: 240px;
+      }
+      :focus-visible {
+        outline: 2px solid #ffc5a4;
+        outline-offset: 3px;
+      }
+      @media (max-width: 850px) {
+        .pair {
+          flex-direction: column;
+        }
+        figure {
+          width: 100%;
+        }
+        img {
+          max-height: none;
+          min-height: 0;
+        }
+        header span {
+          width: 100%;
+        }
+        header {
+          gap: 7px;
+        }
+        nav {
+          gap: 10px;
+        }
+        select {
+          flex: 1;
+          width: 70%;
+        }
+        section {
+          width: 100%;
+        }
+        section button {
+          flex: 1;
+        }
+        footer p {
+          flex-basis: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span>Anatomie · Bildvergleich</span><a href="README.md">Prüfbericht</a
+      ><a href="connections.md">Messungen</a><a id="open" target="_blank" rel="noopener">Im Atlas öffnen ↗</a>
+    </header>
+    <h1 id="heading" aria-live="polite"></h1>
+    <nav aria-label="Ansicht wählen">
+      <button id="prev" aria-label="Vorheriges Beispiel">←</button>
+      <select id="choose" aria-label="Beispiel"></select>
+      <button id="next" aria-label="Nächstes Beispiel">→</button>
+      <strong id="count"></strong>
+      <section role="group" aria-label="Vergleichsmodus">
+        <button data-show="old">Vorher</button>
+        <button data-show="both">Beide</button>
+        <button data-show="new" aria-pressed="true">Nachher</button>
+      </section>
+    </nav>
+    <div class="pair">
+      <figure id="old" hidden>
+        <figcaption>Vorher · 8ff3e29</figcaption>
+        <a target="_blank" rel="noopener"><img alt="" /></a>
+      </figure>
+      <figure id="new">
+        <figcaption>Nachher · 28. Dezember 2026</figcaption>
+        <a target="_blank" rel="noopener"><img alt="" /></a>
+      </figure>
+    </div>
+    <footer>
+      <p id="caption"></p>
+      <strong id="step"></strong>
+    </footer>
+    <details>
+      <summary>Bedienung und Grenzen</summary>
+      <p>
+        Mit den Pfeiltasten wechselst du das Beispiel. V, B und N wählen die Darstellung. Ein Klick auf das
+        Bild öffnet die Originalgröße. Der Atlas-Link öffnet den jeweiligen Bereich. Kamera, Zoom und
+        Innenansicht wählst du dort wie angegeben. Über eine lokale Datei ist die Grundauflösung verfügbar. HD
+        benötigt den lokalen Webserver. Der Vergleich dokumentiert den Softwarestand. Eine fachliche Freigabe
+        steht aus.
+      </p>
+    </details>
+    <script>
+      const views = [
+        [
+          'cn2',
+          'Hirnnerv II',
+          'hirnnerven',
+          '1',
+          'Beide Sehnerven sind jetzt auch im Verzeichnis der zwölf Hirnnervenpaare auswählbar. Augen und Schädelbasis lassen sich als Orientierung einblenden.',
+        ],
+        [
+          'c8',
+          'C8 zwischen C7 und Th1',
+          'spinal',
+          '1 · Wirbelhöhen · Einzelteile',
+          'Die blaue Beschriftung markiert Wirbel. Der rechte Halsnerv C8 erhält einen eigenen Punkt in der Nähe seines Austritts.',
+        ],
+        [
+          'conus',
+          'Rückenmark und Wurzeln',
+          'spinal',
+          '3 · Wirbelhöhen · Einzelteile',
+          'Der solide Strang verjüngt sich bei L1/L2. Darunter verlaufen die absteigenden Wurzeln der Cauda equina.',
+        ],
+        [
+          'jugular',
+          'Innere Halsvene',
+          'kopfgefaesse',
+          '4',
+          'Der ungeklärte Gesichtsast wurde aus der Zeichnung entfernt. Die Halsvene ist als oberer Stamm gekennzeichnet.',
+        ],
+        [
+          'vertebral',
+          'Wirbelarterie',
+          'kopfgefaesse',
+          '5',
+          'Die gezeichneten Anschlüsse an die importierten Wirbelarterien wurden im gemeinsamen Raum ausgerichtet.',
+        ],
+        [
+          'intercostal',
+          'Zwischenrippenvenen',
+          'rumpfgefaesse/rippenvenen',
+          '4',
+          'Die Karte erklärt vordere und hintere Abflusswege. Die Quellflächen bleiben als Gruppe wählbar.',
+        ],
+        [
+          'portal',
+          'Pfortader und Lebervenen',
+          'portal',
+          '1',
+          'Die neue Region zeigt die untere Gekrösevene und drei Lebervenen. Die Sinusoide fehlen. Drehen trennt in der Projektion überlagerte Gefäße.',
+        ],
+        [
+          'arm',
+          'Arm- und Handnerven',
+          'armnerven',
+          '1',
+          'Das Skelett lässt sich als räumlicher Bezug einblenden. Die Verzweigungen des Armgeflechts sind vereinfacht.',
+        ],
+        [
+          'leg',
+          'Bein- und Fußnerven',
+          'beinnerven',
+          '3',
+          'In der Rückansicht lassen sich der Ischias und seine Äste zum Wadenbein und zur Kniekehle verfolgen.',
+        ],
+        [
+          'arm-vessels',
+          'Arm- und Handgefäße',
+          'armgefaesse',
+          '1',
+          'Die Ansicht bietet getrennte Arterien- und Venenfilter sowie die Knochen der oberen Extremität.',
+        ],
+        [
+          'leg-vessels',
+          'Bein- und Fußgefäße',
+          'beingefaesse',
+          '1',
+          'Die rechte Wadenbeinvene enthält keine Fläche mehr im gegenüberliegenden Oberschenkel.',
+        ],
+        [
+          'left-cortex',
+          'Großhirn · linke Seite',
+          'gehirn/grosshirn',
+          '5',
+          'Die genaue Zuordnung von FMA72702 ist offen. Die tiefer liegende Inselrinde bleibt in der Innenansicht auswählbar.',
+        ],
+        [
+          'right-cortex',
+          'Großhirn · rechte Seite',
+          'gehirn/grosshirn',
+          '4',
+          'Auch FMA72701 trägt eine allgemeinere Beschriftung. Die Originalkennung bleibt erhalten.',
+        ],
+        [
+          'abdomen',
+          'Bauchwand von vorn',
+          'muskeln',
+          '1 · dreimal +',
+          'Die Linea alba liegt zwischen den beiden geraden Bauchmuskeln. Die Wirbelsäule kann über die tiefe Ansicht eingeblendet werden.',
+        ],
+        [
+          'right-wall',
+          'Bauchwand von rechts',
+          'muskeln',
+          '4 · dreimal +',
+          'Die seitlichen Kontaktstellen sind auflösungsabhängig. Rippen und Muskelbäuche wurden nicht verformt.',
+        ],
+        [
+          'vena-cava',
+          'Arm-Kopf-Vene',
+          'organe',
+          '1',
+          'Die linke Arm-Kopf-Vene ist ein Zufluss. Ihr Punkt und die angezeigte Karte verwenden dieselbe Kennung FMA4761.',
+        ],
+        [
+          'valves',
+          'Herzklappen von oben',
+          'kreislauf/herz',
+          '6 · Innenansicht',
+          'Die Herzwand kann als Umriss sichtbar bleiben. Die Punkte liegen auf breiten Klappenflächen. Im eigenständigen Herzaufbau sind auch die Aortenklappe und die Kammern wählbar.',
+        ],
+        [
+          'ventricle',
+          'Dritter Ventrikel',
+          'zwischenhirn',
+          '1 · Suche nach Dritter Ventrikel',
+          'Die Karte beschreibt den Liquorraum und seine Verbindungen. Der Abschnitt zur Gruppe folgt getrennt.',
+        ],
+        [
+          'skull',
+          'Schädel und Unterkiefer',
+          'kopf/schaedel',
+          '1',
+          'Die 21 Schädelknochen und der separat erreichbare Unterkiefer sind klar unterschieden.',
+        ],
+        [
+          'exhale',
+          'Ruheatmung · Beginn',
+          'atmung',
+          '1 · 0 %',
+          'Der Prozentwert gibt den Fortschritt im schematischen Zyklus an. Die Brustwand ist ausgeblendet.',
+        ],
+        [
+          'inhale',
+          'Ruheatmung · Einatmung',
+          'atmung',
+          '1 · 50 %',
+          'Die Zwerchfellkuppeln sind abgesenkt, die Lunge ist ausgedehnt. Die Darstellung simuliert keine gemessenen Volumina.',
+        ],
+        [
+          'return',
+          'Ruheatmung · Ausatmung',
+          'atmung',
+          '1 · 100 %',
+          'Die Transformationen kehren exakt zur Ausgangslage zurück.',
+        ],
+        [
+          'willis',
+          'Willis-Kreis von unten',
+          'willis',
+          '7',
+          'Die neue Lernansicht unterscheidet die beteiligten Abschnitte in Gold von Zu- und Abflüssen. Ob ein geschlossener Ring vorliegt, bleibt offen.',
+        ],
+      ];
+      const el = (id) => document.getElementById(id);
+      let current = 0;
+      for (const [id, title] of views) el('choose').add(new Option(title, id));
+      function load() {
+        current = Math.max(
+          0,
+          views.findIndex((v) => v[0] === location.hash.slice(1)),
+        );
+        const [id, title, route, camera, copy] = views[current];
+        el('choose').value = id;
+        el('heading').textContent = title;
+        el('open').href = '../../dist/index.html#' + route;
+        el('count').textContent = current + 1 + ' / ' + views.length;
+        el('caption').textContent = copy;
+        el('step').textContent = 'Kamera ' + camera;
+        for (const [container, dir, label] of [
+          ['old', 'before', 'Vorher'],
+          ['new', 'after', 'Nachher'],
+        ]) {
+          const a = el(container).querySelector('a');
+          const img = a.querySelector('img');
+          img.alt = title + ' · ' + label;
+          a.href = img.src = dir + '/' + id + '.jpg';
+        }
+      }
+      function mode(which) {
+        for (const b of document.querySelectorAll('[data-show]'))
+          b.setAttribute('aria-pressed', String(b.dataset.show === which));
+        el('old').hidden = which === 'new';
+        el('new').hidden = which === 'old';
+      }
+      function step(delta) {
+        const i = views.findIndex((v) => v[0] === location.hash.slice(1));
+        location.hash = views[(Math.max(0, i) + delta + views.length) % views.length][0];
+      }
+      el('choose').onchange = (e) => (location.hash = e.target.value);
+      el('prev').onclick = () => step(-1);
+      el('next').onclick = () => step(1);
+      for (const button of document.querySelectorAll('[data-show]'))
+        button.onclick = () => mode(button.dataset.show);
+      document.onkeydown = (e) => {
+        if (e.target.tagName === 'SELECT' || e.metaKey || e.altKey || e.ctrlKey) return;
+        if (e.key === 'ArrowRight') step(1);
+        if (e.key === 'ArrowLeft') step(-1);
+        const which = { v: 'old', b: 'both', n: 'new' }[e.key.toLowerCase()];
+        if (which) mode(which);
+      };
+      window.onhashchange = load;
+      load();
+      mode('new');
+    </script>
+  </body>
+</html>

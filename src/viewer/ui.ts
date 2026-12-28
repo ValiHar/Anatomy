@@ -14,6 +14,9 @@ interface Elements {
 type Control =
   | View
   | 'family'
+  | 'chooseOrgan'
+  | 'openOrgan'
+  | 'organSolo'
   | 'pieces'
   | 'inside'
   | 'openInside'
@@ -23,6 +26,8 @@ type Control =
   | 'layerA'
   | 'layerB'
   | 'reference'
+  | 'levels'
+  | 'deep'
   | 'tag'
   | 'labelSettings'
   | 'play'
@@ -50,6 +55,11 @@ type Control =
 type Block =
   | 'app'
   | 'network'
+  | 'organSoloTitle'
+  | 'organViews'
+  | 'studyNote'
+  | 'layerButtons'
+  | 'referenceName'
   | 'labels'
   | 'labelTools'
   | 'labelOptions'

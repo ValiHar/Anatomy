@@ -1,0 +1,293 @@
+[
+  {
+    "query": "Hirnnerv II",
+    "concept": "II",
+    "baselineCount": 8,
+    "matches": [
+      "FMA50875",
+      "FMA50878"
+    ],
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "Hirnnerv I",
+    "concept": "I",
+    "baselineCount": 22,
+    "matches": [
+      "olfactorius-r",
+      "olfactorius-l"
+    ],
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "Hirnnerv X",
+    "concept": "X",
+    "baselineCount": 8,
+    "matches": [
+      "vagus-r",
+      "vagus-l"
+    ],
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "Sehnerv",
+    "concept": "II",
+    "baselineCount": 3,
+    "matches": [
+      "FMA50875",
+      "FMA50878"
+    ],
+    "related": [
+      "FMA62045",
+      "HRA-papille-r",
+      "HRA-papille-l"
+    ],
+    "passed": true
+  },
+  {
+    "query": "C8",
+    "concept": "C8",
+    "baselineCount": 18,
+    "matches": [
+      "N-C8-r",
+      "N-C8-l"
+    ],
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "Th1",
+    "concept": "Th1",
+    "baselineCount": 36,
+    "matches": [
+      "FMA9165",
+      "N-Th1-r",
+      "N-Th1-l"
+    ],
+    "related": [
+      "FMA13900",
+      "FMA10458"
+    ],
+    "passed": true
+  },
+  {
+    "query": "Cauda equina",
+    "concept": "Cauda equina",
+    "baselineCount": 0,
+    "matches": [],
+    "info": "cauda",
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "Pferdeschweif",
+    "concept": "Cauda equina",
+    "baselineCount": 0,
+    "matches": [],
+    "info": "cauda",
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "Conus",
+    "concept": "Conus medullaris",
+    "baselineCount": 0,
+    "matches": [],
+    "info": "conus",
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "A. femoralis",
+    "concept": "Arteria femoralis",
+    "baselineCount": 14,
+    "matches": [
+      "femoralarterie-r",
+      "femoralarterie-l"
+    ],
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "V. femoralis",
+    "concept": "Vena femoralis",
+    "baselineCount": 14,
+    "matches": [
+      "FMA21188",
+      "FMA21189"
+    ],
+    "related": [
+      "femoralvene-r",
+      "femoralvene-l"
+    ],
+    "passed": true
+  },
+  {
+    "query": "N. femoralis",
+    "concept": "Nervus femoralis",
+    "baselineCount": 14,
+    "matches": [
+      "femoralis-r",
+      "femoralis-l"
+    ],
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "A. renalis",
+    "concept": "Arteria renalis",
+    "baselineCount": 4,
+    "matches": [
+      "FMA14752",
+      "FMA14753"
+    ],
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "V. renalis",
+    "concept": "Vena renalis",
+    "baselineCount": 4,
+    "matches": [
+      "FMA14335",
+      "FMA14336"
+    ],
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "N. ulnaris",
+    "concept": "Nervus ulnaris",
+    "baselineCount": 10,
+    "matches": [
+      "ulnaris-r",
+      "ulnaris-l"
+    ],
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "N. medianus",
+    "concept": "Nervus medianus",
+    "baselineCount": 2,
+    "matches": [
+      "medianus-r",
+      "medianus-l"
+    ],
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "V. mesenterica superior",
+    "concept": "Vena mesenterica superior",
+    "baselineCount": 2,
+    "matches": [
+      "gekroesevene"
+    ],
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "V. mesenterica inferior",
+    "concept": "Vena mesenterica inferior",
+    "baselineCount": 1,
+    "matches": [
+      "gekroeseunten"
+    ],
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "Vena mesenterica inferior",
+    "concept": "Vena mesenterica inferior",
+    "baselineCount": 0,
+    "matches": [
+      "gekroeseunten"
+    ],
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "V. hepatica",
+    "concept": "Venae hepaticae",
+    "baselineCount": 1,
+    "matches": [
+      "lebervene-r",
+      "lebervene-l",
+      "lebervenemitte"
+    ],
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "Vena hepatica",
+    "concept": "Venae hepaticae",
+    "baselineCount": 0,
+    "matches": [
+      "lebervene-r",
+      "lebervene-l",
+      "lebervenemitte"
+    ],
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "A. profunda femoris",
+    "concept": "Arteria profunda femoris",
+    "baselineCount": 2,
+    "matches": [],
+    "info": "profunda",
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "Arteria profunda femoris",
+    "concept": "Arteria profunda femoris",
+    "baselineCount": 0,
+    "matches": [],
+    "info": "profunda",
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "A. fibularis",
+    "concept": "Arteria fibularis",
+    "baselineCount": 10,
+    "matches": [],
+    "info": "fibular",
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "V. portae",
+    "concept": "Vena portae hepatis",
+    "baselineCount": 1,
+    "matches": [
+      "pfortader"
+    ],
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "Willis",
+    "concept": "Circulus arteriosus cerebri",
+    "baselineCount": 0,
+    "matches": [],
+    "info": "willis",
+    "related": [],
+    "passed": true
+  },
+  {
+    "query": "Aortenklappe",
+    "concept": "Valva aortae",
+    "baselineCount": 0,
+    "matches": [
+      "HRA-aortenklappe"
+    ],
+    "related": [],
+    "passed": true
+  }
+]

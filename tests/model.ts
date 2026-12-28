@@ -2,9 +2,21 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { Box3, Mesh, Vector3 } from 'three';
-import { catalog, groups, parts, meshIds, sourceId, views, type Route } from '../src/model/catalog.ts';
+import {
+  catalog,
+  groups,
+  parts,
+  bodyParts,
+  meshIds,
+  sourceId,
+  views,
+  type Route,
+} from '../src/model/catalog.ts';
 import { decodeGeometry } from '../src/viewer/decode.ts';
 import { includesPart, isNetwork } from '../src/viewer/navigation.ts';
+import { study } from '../src/model/study.ts';
+import { components } from '../src/model/components.ts';
+import { splitGeometry } from '../src/viewer/decode.ts';
 import { spread } from '../src/viewer/explode.ts';
 import { vesselFiles } from '../scripts/vessel-files.ts';
 import { move, inhale } from '../src/viewer/motion.ts';
@@ -27,10 +39,10 @@ assert.deepEqual(new Set(Object.keys(vesselFiles)), new Set(vesselSources));
 const whole = new Box3();
 let triangles = 0;
 for (const p of parts) {
-  assert(p.text && p.latin && p.title && p.sources.length, p.id);
+  assert(p.text && (p.latin || /^(manschette|beinbeuger)-/.test(p.id)) && p.title && p.sources.length, p.id);
   const g = geometry[p.id],
     b = g.boundingBox!;
-  whole.union(b);
+  if (bodyParts.includes(p)) whole.union(b);
   assert(!b.isEmpty(), p.id);
   triangles += g.index!.count / 3;
   const { position, normal, ao, finish } = g.attributes;
@@ -52,9 +64,15 @@ assert(geometry.leber.boundingBox!.getCenter(new Vector3()).x < 0);
 
 const mesh = new Mesh();
 const meshes = Object.fromEntries(parts.map((p) => [p.id, new Mesh(geometry[p.id])]));
+for (const p of parts)
+  if (components[p.id])
+    for (const [id, g] of Object.entries(splitGeometry(p, geometry[p.id]))) {
+      geometry[id] = g;
+      meshes[id] = new Mesh(g);
+    }
 let poses = 0;
 for (const route of [...Object.keys(views), ...Object.keys(groups)] as Route[]) {
-  const active = parts.filter((p) => includesPart(route, p));
+  const active = study(route) ?? bodyParts.filter((p) => includesPart(route, p));
   assert(active.length > 1, route);
   const offsets = isNetwork(route) ? spread(active, meshes) : null;
   const boxes = new Map<string, Box3>();

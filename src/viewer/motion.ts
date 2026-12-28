@@ -50,6 +50,7 @@ export function travel(route: Route, p: Part): Vector {
     return [0, 0, 0];
   }
   if (route === 'muskeln') {
+    if (p.id === 'lineaalba') return [300, 410, 25];
     // Each group fans out from an intact skeleton. Related structures
     // use the same relative spacing in their regional views.
     if (groups[p.group][1] === 'skelett') return [0, 0, 0];

@@ -1,0 +1,148 @@
+{
+  "Hirnnerv II": {
+    "parts": [
+      "FMA50875",
+      "FMA50878"
+    ]
+  },
+  "Hirnnerv I": {
+    "parts": [
+      "olfactorius-r",
+      "olfactorius-l"
+    ]
+  },
+  "Hirnnerv X": {
+    "parts": [
+      "vagus-r",
+      "vagus-l"
+    ]
+  },
+  "Sehnerv": {
+    "parts": [
+      "FMA50875",
+      "FMA50878"
+    ]
+  },
+  "C8": {
+    "parts": [
+      "N-C8-r",
+      "N-C8-l"
+    ]
+  },
+  "Th1": {
+    "parts": [
+      "FMA9165",
+      "N-Th1-r",
+      "N-Th1-l"
+    ]
+  },
+  "Cauda equina": {
+    "parts": [],
+    "info": "cauda"
+  },
+  "Pferdeschweif": {
+    "parts": [],
+    "info": "cauda"
+  },
+  "Conus": {
+    "parts": [],
+    "info": "conus"
+  },
+  "A. femoralis": {
+    "parts": [
+      "femoralarterie-r",
+      "femoralarterie-l"
+    ]
+  },
+  "V. femoralis": {
+    "parts": [
+      "FMA21188",
+      "FMA21189"
+    ]
+  },
+  "N. femoralis": {
+    "parts": [
+      "femoralis-r",
+      "femoralis-l"
+    ]
+  },
+  "A. renalis": {
+    "parts": [
+      "FMA14752",
+      "FMA14753"
+    ]
+  },
+  "V. renalis": {
+    "parts": [
+      "FMA14335",
+      "FMA14336"
+    ]
+  },
+  "N. ulnaris": {
+    "parts": [
+      "ulnaris-r",
+      "ulnaris-l"
+    ]
+  },
+  "N. medianus": {
+    "parts": [
+      "medianus-r",
+      "medianus-l"
+    ]
+  },
+  "V. mesenterica superior": {
+    "parts": [
+      "gekroesevene"
+    ]
+  },
+  "V. mesenterica inferior": {
+    "parts": [
+      "gekroeseunten"
+    ]
+  },
+  "Vena mesenterica inferior": {
+    "parts": [
+      "gekroeseunten"
+    ]
+  },
+  "V. hepatica": {
+    "parts": [
+      "lebervene-r",
+      "lebervene-l",
+      "lebervenemitte"
+    ]
+  },
+  "Vena hepatica": {
+    "parts": [
+      "lebervene-r",
+      "lebervene-l",
+      "lebervenemitte"
+    ]
+  },
+  "A. profunda femoris": {
+    "parts": [],
+    "info": "profunda"
+  },
+  "Arteria profunda femoris": {
+    "parts": [],
+    "info": "profunda"
+  },
+  "A. fibularis": {
+    "parts": [],
+    "info": "fibular"
+  },
+  "V. portae": {
+    "parts": [
+      "pfortader"
+    ]
+  },
+  "Willis": {
+    "parts": [],
+    "info": "willis"
+  },
+  "Aortenklappe": {
+    "parts": [
+      "HRA-aortenklappe"
+    ]
+  }
+}

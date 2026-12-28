@@ -31,6 +31,9 @@ export const materials = {
   nerve: 0xffd05b,
   spinal: 0xffe6a3,
   autonomic: 0xf39a42,
+  irisBlue: 0x658add,
+  lagoon: 0x53bfb5,
+  pupil: 0x172b37,
 };
 export type Finish = keyof typeof materials;
 

@@ -1,3 +1,7 @@
+import { sectionGeometry, setSection } from './section.ts';
+import { organs } from '../model/organs.ts';
+import { separateVessels } from '../model/identity.ts';
+import { contextAssemblies } from '../model/study.ts';
 import * as T from 'three';
 import { side, nmat, studio } from './lighting.ts';
 import { components, lookup } from '../model/components.ts';
@@ -27,6 +31,7 @@ export async function makeView(canvas: HTMLCanvasElement) {
     let mat = new T.ShaderMaterial({
       uniforms: {
         reference: { value: 0 },
+        ring: { value: 0 },
         atlas: { value: tex },
         emph: { value: 0 },
         highlight: { value: new T.Vector2() },
@@ -36,22 +41,23 @@ export async function makeView(canvas: HTMLCanvasElement) {
     attribute float finish,ao;
     uniform vec2 highlight;
     uniform float emph;
-    varying vec3 vN;varying float vF,vA,vEmph;
+    varying vec3 vN;varying float vF,vA,vEmph,vHeight;
     void main(){
       float i=float(gl_VertexID);
       vEmph = emph > 0. && (i < highlight.x || i >= highlight.y) ? 0. : emph;
-      vF=finish;vA=ao;vN=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      vHeight=position.y;vF=finish;vA=ao;vN=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
     }
    `,
       fragmentShader: `
-    varying vec3 vN;varying float vF,vA,vEmph; uniform sampler2D atlas;uniform vec3 tint;uniform float reference;
+    varying vec3 vN;varying float vF,vA,vEmph,vHeight; uniform sampler2D atlas;uniform vec3 tint;uniform float reference,ring;
     void main(){
       vec2 uv=normalize(vN).xy*.496+.5;uv.y=(uv.y+vF)/${nmat}.;
       vec3 c=texture2D(atlas,uv).rgb*tint*(vA*.91+.09);
+      if(ring!=0.)c=ring==1.||(ring==2.&&vHeight>1535.)?vec3(1.,.75,.28)*(.32+.82*c.r):vec3(.39,.55,.64)*(.25+.74*c.r);
       if(vEmph>0.)c=mix(c,vec3(.52,1.,.87)*(.53+c.r*.69),vEmph);
       if(vEmph<0.)c=mix(c,vec3(.07,.135,.137),-vEmph);
       if(reference>0.)c=vec3(.105,.18,.19)+vec3(.21,.26,.27)*c.r;
-      gl_FragColor=vec4(c,reference>0.?reference:1.);
+      gl_FragColor=reference>0.?vec4(c*reference,reference):vec4(c,1.);
     }`,
     });
     let mesh = new T.Mesh(g, mat);
@@ -70,6 +76,7 @@ export async function makeView(canvas: HTMLCanvasElement) {
     for (const child of components[active] ?? []) {
       const mesh = parts[child.id];
       scene.remove(mesh);
+      setSection(mesh);
       mesh.geometry.dispose();
       mesh.material.dispose();
       delete parts[child.id];
@@ -94,12 +101,21 @@ export async function makeView(canvas: HTMLCanvasElement) {
         active === 'schaedel' ? [0, 1, 2, 3, 3, 4, 0, 1, 1, 2, 2, 0, 0, 3, 3, 4, 4, 1, 1, 2, 2][i] : i;
     });
   }
+  // Linked regions use attribute views of the original packed geometry.
+  // Never draw the whole parent and its linked children together.
+  function restoreLinked(id: string) {
+    if (!contextAssemblies.has(id)) return;
+    for (const [key, g] of Object.entries(splitGeometry(lookup[id], base[id]))) attach(key, g);
+  }
+  for (const id of contextAssemblies) restoreLinked(id);
   function activate(id: string, changed: (state: 'base' | 'loading' | 'ready') => void) {
     const next = lookup[id]?.parentId ?? id;
     if (next === active) return;
     pending?.abort();
     detach();
+    restoreLinked(active);
     active = next;
+    if (contextAssemblies.has(active)) detach();
     if (!active) return;
     mount(base[active]);
     const version = DETAIL_FILES[next];
@@ -175,15 +191,22 @@ export async function makeView(canvas: HTMLCanvasElement) {
     else throw Error('Rendering unavailable');
   }
   const pointer = new T.Vector2();
-  function pick(x: number, y: number, individual: boolean) {
+  function pick(x: number, y: number, individual: boolean, levels = false) {
     ray.setFromCamera(pointer.set(x * 2 - 1, 1 - y * 2), camera);
     const hit = ray.intersectObjects(
-      scene.children.filter((o) => o.visible && !parts[o.name].material.uniforms.reference.value),
+      scene.children.filter(
+        (o) =>
+          o.visible &&
+          (!parts[o.name].material.uniforms.reference.value ||
+            (levels && lookup[o.name].group === 'rumpf' && !!lookup[o.name].parentId)),
+      ),
       false,
     )[0];
     if (!hit) return '';
     const id = hit.object.name;
-    return individual && hit.faceIndex != null ? hitPart(id, parts[id].geometry, hit.faceIndex) : id;
+    return (individual || separateVessels(id)) && hit.faceIndex != null
+      ? hitPart(id, parts[id].geometry, hit.faceIndex)
+      : id;
   }
   // Render the shortcut thumbnails from the same embedded model, even
   // offline. No additional downloads or extra WebGL contexts are needed.
@@ -199,7 +222,16 @@ export async function makeView(canvas: HTMLCanvasElement) {
     cam.lookAt(center);
     cam.updateMatrixWorld(true);
     const preview = new T.Scene();
-    preview.add(new T.Mesh(g, parts[id].material));
+    const layer = organs[id]?.views[0];
+    if (layer) {
+      const pieces = splitGeometry(lookup[id], g);
+      for (const key of layer.members) {
+        const surface = layer.cut?.shells.includes(key)
+          ? sectionGeometry(pieces[key], layer.cut)
+          : pieces[key];
+        preview.add(new T.Mesh(surface, parts[id].material));
+      }
+    } else preview.add(new T.Mesh(g, parts[id].material));
     raster(ctx, preview, cam, atlas, canvas.width, canvas.height);
   }
   return { parts, camera, pick, render, activate, thumbnail };

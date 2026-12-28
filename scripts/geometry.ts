@@ -4,6 +4,8 @@ import { gzipSync } from 'node:zlib';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { parts, sourceId, groups, type Part } from '../src/model/catalog.ts';
 import { materials, tissue } from '../src/model/materials.ts';
+import { organPieces, organs } from '../src/model/organs.ts';
+import { readOrgan } from './hra.ts';
 import { bake } from './bake.ts';
 import { pathGeometry } from './paths.ts';
 import { vesselFiles } from './vessel-files.ts';
@@ -28,7 +30,7 @@ function fetchData(directory: string) {
 // Register the two releases from matching vertebrae, limb bones and toes.
 // The v4 feet are lower and turned farther out. Interpolate through the
 // ankle, knee and hip to keep adjacent segments in the same frame.
-function register(group: Part['group'], x: number, y: number, z: number) {
+export function register(group: Part['group'], x: number, y: number, z: number) {
   const unit = (t: number) => Math.max(0, Math.min(1, t));
   if (group === 'beingefaesse') {
     const ankle = unit((370 - y) / 380),
@@ -81,6 +83,14 @@ function parse(files: string[], part: Part, detail: boolean, v4: boolean) {
     index.some((i) => !(i >= 0 && 3 * i < pos.length))
   )
     throw Error('Invalid OBJ for ' + part.id);
+  return simplify(part, detail, v4, { pos, norm, index });
+}
+function simplify(
+  part: Part,
+  detail: boolean,
+  v4: boolean,
+  { pos, norm, index }: ReturnType<typeof readOrgan>,
+) {
   const p = new Float32Array(pos);
   // OBJ vertices are often repeated along facet boundaries. Weld these
   // before simplification, then normalize the summed source normals.
@@ -107,19 +117,49 @@ function parse(files: string[], part: Part, detail: boolean, v4: boolean) {
           : part.sources.length > 8
             ? 39000
             : 130000;
-  const target = v4
-    ? detail
-      ? triangles
-      : Math.max(4, Math.min(15000, Math.floor(triangles * 0.28)))
-    : detail
-      ? Math.min(triangles, cap)
-      : Math.min(triangles, Math.round(240 + triangles * ratio), part.id === 'herz' ? 28000 : 13000);
+  const study = !!organs[part.id];
+  const target = study
+    ? Math.min(triangles, detail ? 78000 : Math.min(7800, Math.round(170 + triangles * 0.25)))
+    : v4
+      ? detail
+        ? triangles
+        : Math.max(4, Math.min(15000, Math.floor(triangles * 0.28)))
+      : detail
+        ? Math.min(triangles, cap)
+        : Math.min(triangles, Math.round(240 + triangles * ratio), part.id === 'herz' ? 28000 : 13000);
   // Error is relative to each mesh's longest axis. Short cerebral
   // branches tolerate a larger fraction while keeping sub-mm detail.
-  const error = v4 ? (triangles < 100 ? 0.015 : 0.004) : 0.026;
-  const [k] = MeshoptSimplifier.simplify(new Uint32Array(index), p, 3, target * 3, error, [
-    'RegularizeLight',
-  ]);
+  const error = study ? (detail ? 0.001 : 0.008) : v4 ? (triangles < 100 ? 0.015 : 0.004) : 0.026;
+  // Many HRA exports retain unreferenced copies of the welded vertices.
+  // Remove these from the simplifier input to avoid treating every edge
+  // as a seam. Restore original indices before looking up the normals.
+  const source = new Uint32Array(index);
+  let coordinates = p;
+  const compact: number[] = [];
+  if (study && !detail) {
+    const map = new Int32Array(weld.length).fill(-1);
+    for (let i = 0; i < source.length; i++) {
+      const v = source[i];
+      if (map[v] === -1) {
+        map[v] = compact.length;
+        compact.push(v);
+      }
+      source[i] = map[v];
+    }
+    coordinates = new Float32Array(compact.length * 3);
+    for (const [i, v] of compact.entries()) for (let j = 0; j < 3; j++) coordinates[3 * i + j] = p[3 * v + j];
+  }
+  // Keep the segment edges shared by the two colonic bends intact while
+  // reducing the offline mesh. HD already retains all colon triangles.
+  const [k] = MeshoptSimplifier.simplify(
+    source,
+    coordinates,
+    3,
+    target * 3,
+    error,
+    part.id === 'kolon' && !detail ? ['LockBorder', 'RegularizeLight'] : ['RegularizeLight'],
+  );
+  if (compact.length) for (let i = 0; i < k.length; i++) k[i] = compact[k[i]];
   const [map, count] = MeshoptEncoder.reorderMesh(k, true, true);
   const positions = new Float32Array(3 * count),
     normals = new Float32Array(3 * count);
@@ -139,6 +179,12 @@ function parse(files: string[], part: Part, detail: boolean, v4: boolean) {
 function assemble(part: Part, detail: boolean) {
   const directory = archive(detail);
   const meshes = part.sources.map((id) => {
+    const organ = organPieces[id];
+    if (organ)
+      return {
+        ...simplify(part, detail, false, readOrgan(String(id))),
+        finish: Object.keys(materials).indexOf(organ.finish),
+      };
     const v4 = vesselFiles[id];
     const files = v4
       ? v4.map((name) => '.cache/isa4/' + vascular + '/' + name + '.obj')
@@ -175,7 +221,11 @@ function occlusion(data: ReturnType<typeof assemble>[], models: Part[]) {
   let at = 0;
   while (at < data.length) {
     const key = (i: number) =>
-      groups[models[i].group][1] === 'organe' ? models[i].group : groups[models[i].group][1];
+      organs[models[i].id]
+        ? models[i].id
+        : groups[models[i].group][1] === 'organe'
+          ? models[i].group
+          : groups[models[i].group][1];
     let end = at + 1;
     while (end < data.length && key(end) === key(at)) end++;
     const batch = data.slice(at, end);
@@ -198,10 +248,19 @@ function occlusion(data: ReturnType<typeof assemble>[], models: Part[]) {
     );
     at = end;
   }
-  return bake(
+  const ao = bake(
     Buffer.concat(batches),
     data.reduce((t, g) => t + g.m.length, 0),
   );
+  // Enclosing shells are often removed in studies. Preserve some fill
+  // light on those interior surfaces even when the baked model is closed.
+  let start = 0;
+  for (const [i, g] of data.entries()) {
+    if (organs[models[i].id])
+      for (let j = start; j < start + g.m.length; j++) ao[j] = Math.round(133 + 0.48 * ao[j]);
+    start += g.m.length;
+  }
+  return ao;
 }
 
 export async function prepare(detail: boolean) {

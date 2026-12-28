@@ -56,7 +56,7 @@ pair(
   'kopfgefaesse',
   'artery',
   'vertebralis',
-  'Wirbelarterie',
+  'Wirbelarterie · oberer Verlauf',
   'A. vertebralis',
   'Die Wirbelarterien steigen durch die Halswirbelsäule auf und vereinigen sich vor dem Hirnstamm zur Basilararterie.',
   [3958, 4066],
@@ -200,8 +200,8 @@ one(
   'vein',
   'rippenvenen',
   'Zwischenrippenvenen',
-  'Vv. intercostales anteriores',
-  'Die vorderen Zwischenrippenvenen führen Blut aus der Brustwand zu den inneren Brustwandvenen.',
+  'Vv. intercostales',
+  'Vorn fließt Blut zum inneren Brustwandvenensystem, hinten überwiegend über das Azygos- und Hemiazygos-System. Die beiden ausgedehnten Quellflächen sind gemeinsam wählbar. Ihre Abflussgebiete sind nicht getrennt belegt.',
   70839,
 );
 one(
@@ -228,7 +228,7 @@ one(
   'pfortader',
   'Pfortader',
   'V. portae hepatis',
-  'Über die Pfortader gelangt nährstoffreiches Blut aus dem Verdauungstrakt zur Leber.',
+  'Hinter dem Pankreashals vereinigen sich typischerweise die Milzvene und die obere Gekrösevene zur Pfortader. Sie zieht zur Leberpforte.',
   50735,
 );
 one(
@@ -678,9 +678,9 @@ for (const [key, finish, title, latin, text] of [
   [
     'jugularis',
     'vein',
-    'Innere Halsvene · oberer Abschnitt',
+    'Innere Halsvene · oberer Stamm',
     'V. jugularis interna',
-    'Sie sammelt Blut aus dem Schädel und dem Gesicht und zieht neben der Halsschlagader abwärts.',
+    'Der Stamm zieht vom Bereich der Schädelbasis zur unteren Halsvene. Der genaue Übergang am Foramen jugulare und der intrakranielle Abfluss sind nicht dargestellt. Der ungesicherte Gesichtsast wurde ausgeblendet.',
   ],
 ] as const) {
   for (const side of [-1, 1] as const) {
@@ -698,3 +698,31 @@ for (const [key, finish, title, latin, text] of [
     });
   }
 }
+
+pair(
+  'rumpfgefaesse',
+  'vein',
+  'lebervene',
+  'Lebervene',
+  'V. hepatica',
+  'Die Lebervene leitet Blut aus der Leber in die untere Hohlvene. Das Modell zeigt größere Äste. Die feinen Sinusoide im Lebergewebe fehlen.',
+  [14338, 14339],
+);
+one(
+  'rumpfgefaesse',
+  'vein',
+  'lebervenemitte',
+  'Mittlere Lebervene',
+  'V. hepatica media',
+  'Sie verläuft zwischen dem rechten und linken funktionellen Leberanteil zur unteren Hohlvene. Ihr Zusammenfluss mit anderen Lebervenen variiert.',
+  14340,
+);
+one(
+  'rumpfgefaesse',
+  'vein',
+  'gekroeseunten',
+  'Untere Gekrösevene',
+  'V. mesenterica inferior',
+  'Sie sammelt Blut unter anderem aus dem absteigenden Dickdarm und dem Sigma. Typischerweise mündet sie in die Milzvene. Die Mündung kann variieren.',
+  15391,
+);

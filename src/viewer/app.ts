@@ -1,13 +1,15 @@
+import { organs, linkedOrgans, organOf } from '../model/organs.ts';
 import { lookup as catalog, interiors } from '../model/components.ts';
 import { views, nameOf, type Layer, type Route, type View, type Group } from '../model/catalog.ts';
-import { search } from '../model/search.ts';
+import { findParts } from '../model/search.ts';
+import { syncTeaching } from './teaching.ts';
 import { bindCamera } from './camera.ts';
 import { initDocument } from './document.ts';
 import { frameModel, type Frame } from './frame.ts';
 import { labels, labelControls, hint } from './labels.ts';
 import { Navigation, fragment, parse, parent, tab, title, isGroup, type Panel } from './navigation.ts';
 import { makeView } from './renderer.ts';
-import { about, details, menu, rows } from './panels.ts';
+import { about, details, menu, searchResults, organGallery } from './panels.ts';
 import { $, clamp, setButton } from './ui.ts';
 
 initDocument();
@@ -46,10 +48,34 @@ async function begin() {
   }
   const { arrange, highlight } = labels(selectPart, setHot);
   const labelMenu = labelControls(pose, update);
+  function pointed(x: number, y: number) {
+    const levels = nav.spine && pose.levels;
+    const id = pick(x, y, precise() || levels, levels);
+    // Exact group markers and their individual components refer to the same surface.
+    const parent = catalog[id]?.parentId;
+    if (parent && pose.labels && !mode) {
+      const dot = document.querySelector<SVGCircleElement>('#leaders circle[data-id="' + parent + '"]');
+      if (
+        dot &&
+        dot.style.display === 'block' &&
+        Math.hypot(
+          dot.cx.baseVal.value - x * view.clientWidth,
+          dot.cy.baseVal.value - y * view.clientHeight,
+        ) < 4
+      )
+        return parent;
+    }
+    return id;
+  }
   const precise = () => pose.labels && pose.labelMode !== 'compact' && !mode && !nav.single;
   function selectPart(id: string) {
     const parentId = catalog[id].parentId;
-    if (parentId && nav.alone !== parentId && nav.alone !== id) {
+    if (nav.spine && catalog[id].group === 'rumpf') {
+      go('rumpf', parentId);
+      detail(id);
+      return;
+    }
+    if (parentId && nav.alone !== parentId && nav.alone !== id && !nav.visible.some((p) => p.id === id)) {
       go(nav.route, parentId);
       nav.removed.delete(id);
       controls.fit();
@@ -59,8 +85,8 @@ async function begin() {
   const controls = bindCamera(pose, {
     schedule,
     pick(x, y) {
-      if (mode === 'list' || mode === 'about') return close();
-      const id = pick(x, y, precise()) || nearby?.(x, y, matchMedia('(pointer:coarse)').matches ? 7 : 3);
+      if (mode && mode !== 'detail') return close();
+      const id = pointed(x, y) || nearby?.(x, y, matchMedia('(pointer:coarse)').matches ? 7 : 3);
       if (!id || selected === id) close();
       else selectPart(id);
     },
@@ -106,7 +132,7 @@ async function begin() {
     if (hoverPoint) {
       const [x, y] = hoverPoint;
       hoverPoint = null;
-      const id = pick(x / view.clientWidth, y / view.clientHeight, precise());
+      const id = pointed(x / view.clientWidth, y / view.clientHeight);
       setHot(id);
       if (id && pose.labels) hint(catalog[id], x, y);
     }
@@ -188,17 +214,15 @@ async function begin() {
       else $(key).removeAttribute('aria-current');
     }
     document.title = (alone ? nameOf(catalog[alone]) : title(route)) + ' · Anatomie 3D';
-    $('network').hidden = !nav.network || !!mode;
-    if (nav.network) {
-      const nerves = route === 'nerven';
-      $('layerA').textContent = nerves ? 'Zentral' : 'Arterien';
-      $('layerB').textContent = nerves ? 'Peripher' : 'Venen';
-      $('layerAll').setAttribute('aria-pressed', String(pose.layer === 'all'));
-      $('layerA').setAttribute('aria-pressed', String(pose.layer === (nerves ? 'central' : 'arteries')));
-      $('layerB').setAttribute('aria-pressed', String(pose.layer === (nerves ? 'peripheral' : 'veins')));
-      $('reference').setAttribute('aria-pressed', String(pose.reference));
-      $('reference').title = pose.reference ? 'Skelett ausblenden' : 'Skelett zur Orientierung einblenden';
-    }
+    const item = catalog[alone];
+    const linked = linkedOrgans[item?.parentId ?? alone];
+    $('chooseOrgan').hidden = !nav.organView;
+    $('openOrgan').hidden = !linked;
+    if (linked)
+      $('organSoloTitle').textContent =
+        linked.length === 1 ? nameOf(catalog[linked[0]]) + ' erkunden' : 'Organaufbau';
+    $('organSolo').hidden = !nav.single || !linked || !!mode;
+    syncTeaching(nav, mode);
     $('previews').hidden = route !== 'uebersicht' || !!alone || !!mode;
     $('focusBar').hidden = (!isGroup(route) && !alone) || !!mode;
     $('familyName').textContent = alone ? nameOf(catalog[alone]) : title(route);
@@ -209,13 +233,15 @@ async function begin() {
     $('dock').hidden = nav.single;
     $('detailTools').hidden = !nav.assembly;
     $('resolution').hidden = !alone || !$('resolution').textContent;
-    $('pieceCount').textContent = (nav.assembly?.length ?? 0) + ' Teile';
+    const n = nav.assembly?.length ?? 0;
+    $('pieceCount').textContent =
+      (nav.organView && nav.visible.length !== n ? nav.visible.length + ' / ' : '') + n + ' Teile';
     $('inside').hidden = !interiors[alone];
     $('inside').setAttribute('aria-pressed', String(nav.interior));
     $('inside').textContent = nav.interior ? 'Alle Teile' : 'Innenansicht';
     $('colors').setAttribute('aria-pressed', String(pose.colors));
     $('dock').setAttribute('aria-label', breathing ? 'Atmung' : 'Explosionsansicht');
-    $('quantity').textContent = breathing ? 'Atemzyklus' : 'Explosionsgrad';
+    $('quantity').textContent = breathing ? 'Zyklusfortschritt' : 'Explosionsgrad';
     $('travel').hidden = !breathing;
     $('start').hidden = $('end').hidden = breathing;
     $('cutaway').hidden = route !== 'uebersicht' || !!alone;
@@ -260,11 +286,22 @@ async function begin() {
     update();
     $('heading').focus({ preventScroll: true });
   }
-  function go(route: Route, alone = '', reset = false, external = false) {
+  function syncLink(replace = false) {
+    const hash = fragment(nav.route, nav.alone, nav.organView ? nav.pose.organView : undefined);
+    if (location.hash === hash) return;
+    if (location.protocol === 'file:') location.hash = hash;
+    else if (/^https?:$/.test(location.protocol)) {
+      const path = location.pathname + location.search + hash;
+      if (replace) history.replaceState(null, '', path);
+      else history.pushState(null, '', path);
+    }
+  }
+  function go(route: Route, alone = '', reset = false, external = false, layer?: number) {
     stop();
     controls.hide();
     controls.cancel();
     nav.visit(route, alone, reset);
+    if (external && nav.organView) nav.showOrganView(layer ?? 0);
     activate(alone, (state) => {
       const badge = $('resolution');
       badge.textContent = state === 'ready' ? 'HD' : state === 'loading' ? 'HD …' : '';
@@ -274,12 +311,7 @@ async function begin() {
     });
     direction = pose.progress >= 1 ? -1 : 1;
     fromList = false;
-    const hash = fragment(route, alone);
-    if (!external && location.hash !== hash) {
-      if (location.protocol === 'file:') location.hash = hash;
-      else if (/^https?:$/.test(location.protocol))
-        history.pushState(null, '', location.pathname + location.search + hash);
-    }
+    if (!external) syncLink();
     close();
   }
   function detail(id: string, fromSearch = false) {
@@ -288,7 +320,11 @@ async function begin() {
     fromList = fromSearch;
     selected = id;
     const canHide = !nav.single && nav.visible.length > 1;
-    open('detail', nameOf(p), details(p, nav.single, canHide));
+    open(
+      'detail',
+      nameOf(p),
+      details(p, nav.single, canHide, nav.backTo ? nameOf(catalog[nav.backTo]) : title(nav.route)),
+    );
     $('solo').onclick = () => go(nav.route, nav.single ? nav.backTo : id);
     if (interiors[id])
       $('openInside').onclick = () => {
@@ -297,11 +333,20 @@ async function begin() {
         update();
       };
     $('body').onclick = (e) => {
+      const link =
+        e.target instanceof Element
+          ? e.target.closest<HTMLButtonElement>('[data-visit]')?.dataset.visit
+          : undefined;
+      if (link) {
+        const target = parse(link);
+        go(target.route, target.alone);
+        return;
+      }
       const part =
         e.target instanceof Element ? e.target.closest<HTMLButtonElement>('[data-part]')?.dataset.part : null;
       if (!part || mode !== 'detail') return;
       go(nav.route, id);
-      nav.removed.delete(part);
+      nav.reveal(part);
       controls.fit();
       detail(part);
     };
@@ -331,7 +376,7 @@ async function begin() {
       const term = input.value.trim();
       $('groups').hidden = !!term;
       results.hidden = !term;
-      results.innerHTML = term ? rows(search(term), true) : '';
+      results.innerHTML = term ? searchResults(findParts(term)) : '';
       panel.scrollTop = 0;
     }
     input.oninput = filter;
@@ -354,16 +399,27 @@ async function begin() {
     $('body').onclick = (e) => {
       const b = e.target instanceof Element ? e.target.closest('button') : null;
       if (!b || mode !== 'list') return;
+      if (b.hasAttribute('data-gallery')) return gallery();
+      if (b.dataset.study) return go('organe', b.dataset.study);
+      if (b.dataset.topic) {
+        const target = parse(b.dataset.route ?? '');
+        go(target.route, target.alone);
+        return;
+      }
       if (b.dataset.zoom) return go(catalog[b.dataset.zoom].group, b.dataset.zoom);
       if (b.dataset.show) return go(b.dataset.show as Group);
       const id = b.dataset.part;
       if (!id) return;
+      if (organs[id]) return go('organe', id);
       query = input.value;
       scroll = panel.scrollTop;
       expanded = sections.filter((s) => s.open).map((s) => s.id);
       if (!nav.visible.some((p) => p.id === id)) {
-        go(catalog[id].group, catalog[id].parentId ?? '');
-        nav.removed.delete(id);
+        const part = catalog[id];
+        go(organOf(part) ? 'organe' : part.group, part.parentId ?? '');
+        if (nav.network && !nav.visible.some((p) => p.id === id)) setLayer('all');
+        nav.reveal(id, !!query);
+        if (nav.organView) syncLink(true);
       }
       controls.fit();
       detail(id, true);
@@ -377,6 +433,38 @@ async function begin() {
     if (focus || matchMedia('(pointer:fine)').matches) input.focus({ preventScroll: true });
   }
 
+  function gallery(priority: string[] = []) {
+    selected = '';
+    open('organs', 'Organaufbau', organGallery(priority));
+    for (const c of $('body').querySelectorAll<HTMLCanvasElement>('canvas[data-preview]')) {
+      const id = c.dataset.preview!;
+      thumbnail(id, c, organs[id].views[0].yaw);
+    }
+    $('body').onclick = (e) => {
+      const id =
+        e.target instanceof Element
+          ? e.target.closest<HTMLButtonElement>('[data-study]')?.dataset.study
+          : null;
+      if (id) go('organe', id);
+    };
+  }
+  $('organViews').onclick = (e) => {
+    const b = e.target instanceof Element ? e.target.closest('button') : null;
+    if (!b) return;
+    if (b.hasAttribute('data-gallery')) return gallery();
+    if (b.dataset.study) return go('organe', b.dataset.study);
+    stop();
+    controls.cancel();
+    setHot('');
+    nav.showOrganView(Number(b.dataset.sectionIndex));
+    syncLink();
+    update();
+  };
+  $('openOrgan').onclick = $('organSolo').onclick = () => {
+    const targets = linkedOrgans[catalog[nav.alone]?.parentId ?? nav.alone];
+    if (targets?.length === 1) go('organe', targets[0]);
+    else if (targets) gallery(targets);
+  };
   for (const [id, yaw] of [
     ['schaedel', -0.58],
     ['grosshirn', 1.04],
@@ -385,8 +473,9 @@ async function begin() {
     const b = document.createElement('button'),
       thumb = document.createElement('canvas');
     const p = catalog[id];
-    b.innerHTML = '<span>' + p.title + '</span><small>' + p.sources.length + ' Teile</small>';
-    b.setAttribute('aria-label', p.title + ' im Detail, ' + p.sources.length + ' Teile');
+    const count = id === 'schaedel' ? '21 Knochen ohne Unterkiefer' : p.sources.length + ' Teile';
+    b.innerHTML = '<span>' + p.title + '</span><small>' + count + '</small>';
+    b.setAttribute('aria-label', p.title + ' im Detail, ' + count);
     b.onclick = () => go(p.group, id);
     thumb.height = thumb.width = 164;
     thumb.setAttribute('aria-hidden', 'true');
@@ -394,6 +483,11 @@ async function begin() {
     $('previews').append(b);
     thumbnail(id, thumb, yaw);
   }
+  const browse = document.createElement('button');
+  browse.id = 'previewOrgans';
+  browse.textContent = 'Organaufbau ›';
+  browse.onclick = $('chooseOrgan').onclick = () => gallery();
+  $('previews').append(browse);
   for (const key of Object.keys(views) as View[]) $(key).onclick = () => go(key);
   $('layerAll').onclick = () => setLayer('all');
   $('layerA').onclick = () => setLayer(nav.route === 'nerven' ? 'central' : 'arteries');
@@ -402,6 +496,23 @@ async function begin() {
     stop();
     pose.progress = 0;
     pose.reference = !pose.reference;
+    if (!pose.reference) pose.levels = false;
+    update();
+  };
+  $('levels').onclick = () => {
+    stop();
+    pose.progress = 0;
+    pose.levels = !pose.levels;
+    if (pose.levels) {
+      pose.reference = true;
+      pose.labels = true;
+    }
+    update();
+  };
+  $('deep').onclick = () => {
+    stop();
+    pose.progress = 0;
+    pose.deep = !pose.deep;
     update();
   };
   $('family').onclick = () => (nav.alone ? go(nav.route, nav.backTo) : go(parent(nav.route)));
@@ -459,11 +570,11 @@ async function begin() {
     e.preventDefault();
   });
   function openHash(event?: Event) {
-    const { route, alone } = parse(location.hash);
+    const { route, alone, layer } = parse(location.hash);
     // A file: navigation already changed the UI synchronously. Do not close
     // a result panel again when the browser later dispatches hashchange.
-    if (event && route === nav.route && alone === nav.alone) return;
-    go(route, alone, false, true);
+    if (event && route === nav.route && alone === nav.alone && (layer ?? 0) === pose.organView) return;
+    go(route, alone, false, true, layer);
   }
   window.addEventListener('hashchange', openHash);
   new ResizeObserver(() => schedule()).observe(app);

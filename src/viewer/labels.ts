@@ -65,6 +65,9 @@ const featured: Record<Route, string[]> = {
   ],
   organe: [
     'grosshirn',
+    'FMA4761',
+    'vene',
+    'aorta',
     'luftroehre',
     'lunge-l',
     'herz',
@@ -114,7 +117,29 @@ const featured: Record<Route, string[]> = {
     'lungenarterie',
     'lungenvene',
   ],
-  hirnnerven: ['olfactorius-l', 'trigeminus-r', 'facialis-l', 'vagus-r', 'accessorius-l', 'hypoglossus-r'],
+  willis: ['communicans', 'hirnvorn-r', 'hirnhinten-l', 'carotis-r', 'basilaris', 'hirnmitte-l'],
+  portal: [
+    'pfortader',
+    'milzvene',
+    'gekroesevene',
+    'gekroeseunten',
+    'lebervene-r',
+    'lebervene-l',
+    'lebervenemitte',
+    'vene',
+  ],
+  thoraxnerven: ['phrenicus-r', 'vagus-l', 'bronchien', 'lungenarterie', 'lungenvene'],
+  hirnnerven: [
+    'FMA50875',
+    'FMA50878',
+    'sehbahn',
+    'olfactorius-l',
+    'trigeminus-r',
+    'facialis-l',
+    'vagus-r',
+    'accessorius-l',
+    'hypoglossus-r',
+  ],
   spinal: ['rueckenmark', 'spinal-c-r', 'spinal-th-l', 'spinal-l-r', 'spinal-s-l', 'spinal-co-r'],
   rumpfnerven: ['halsplexus-r', 'grenzstrang-l', 'phrenicus-r', 'splanchnicus-l'],
   armnerven: ['armplexus-r', 'axillaris-l', 'radialis-l', 'medianus-r', 'ulnaris-l'],
@@ -338,8 +363,8 @@ const concise: Record<string, string> = {
   fibularisnerv: 'N. fibularis',
   fibularishaut: 'N. fibularis superficialis',
   saphenus: 'N. saphenus',
-  halsschlagader: 'A. carotis',
-  jugularis: 'Halsvene',
+  halsschlagader: 'Halsschlagader · oben',
+  jugularis: 'Innere Halsvene · oben',
   brachialis: 'Armarterie',
   aorta: 'Aorta',
   radialarterie: 'A. radialis',
@@ -442,6 +467,7 @@ function tag(p: Part, select: (id: string) => void, hover: (id: string) => void)
     dot = document.createElementNS(ns, 'circle'),
     b = document.createElement('button');
   dot.setAttribute('r', '3.8');
+  dot.dataset.id = p.id;
   $('leaders').append(line, dot);
   $('labels').append(b);
   b.className = 'callout';
@@ -519,7 +545,8 @@ function candidates(frame: Frame, route: Route, pose: Pose) {
       interiors.herz.includes(p.id)
     )
       continue;
-    const id = p.parentId ?? p.id;
+    if (pose.progress === 0 && p.id === 'FMA52735' && Math.cos(pose.yaw) > 0.6 && !pose.levels) continue;
+    const id = featuredIds.includes(p.id) ? p.id : (p.parentId ?? p.id);
     const item = { p, x, y };
     if (featuredIds.includes(id) && !first.has(id)) first.set(id, item);
     else rest.push(item);
@@ -531,7 +558,28 @@ function candidates(frame: Frame, route: Route, pose: Pose) {
     (seen.has(item.p.title) ? duplicates : ranked).push(item);
     seen.add(item.p.title);
   }
-  return ranked.concat(duplicates);
+  const ordered = ranked.concat(duplicates);
+  if (route === 'spinal' && pose.levels) {
+    const keys = [
+      'N-C8-r',
+      'FMA12525',
+      'FMA9165',
+      'FMA13072',
+      'N-L2-l',
+      'FMA13073',
+      'rueckenmark',
+      'N-Th5-r',
+      'N-S1-r',
+      'N-C2-r',
+      'N-Th12-l',
+    ];
+    const rank = (p: Part) => {
+      const i = keys.indexOf(p.id);
+      return i < 0 ? 100 : i;
+    };
+    ordered.sort((a, b) => rank(a.p) - rank(b.p));
+  }
+  return ordered;
 }
 
 function choose(frame: Frame, nav: Navigation) {
@@ -554,17 +602,21 @@ function choose(frame: Frame, nav: Navigation) {
     const { p, x, y } = item;
     const center = W / 2;
     const central = !p.side && Math.abs(x - center) < Math.min(width * 0.075, W * 0.07);
-    const side = stacked
-      ? y < midY
-        ? -1
-        : 1
-      : !central
-        ? Math.sign(x - center)
-        : preferred[p.parentId ?? p.id] || (sides[0].length <= sides[1].length ? -1 : 1);
+    const side =
+      nav.spine && nav.pose.levels && p.group === 'rumpf'
+        ? 1
+        : stacked
+          ? y < midY
+            ? -1
+            : 1
+          : !central
+            ? Math.sign(x - center)
+            : preferred[p.parentId ?? p.id] || (sides[0].length <= sides[1].length ? -1 : 1);
     const group = sides[side < 0 ? 0 : 1];
     if (group.length >= limit) continue;
-    if (stacked && group.some((v) => Math.abs(v.x - x) < W * 0.14)) continue;
-    const separation = mobile ? 19 : landscape ? 16 : 13;
+    if (stacked && group.some((v) => Math.abs(v.x - x) < W * (nav.organView ? 0.035 : 0.14))) continue;
+    const separation =
+      nav.spine && nav.pose.levels ? 7 : mobile ? (nav.organView ? 11 : 19) : landscape ? 16 : 13;
     if (sides.some((a) => a.some((v) => Math.hypot(v.x - x, v.y - y) < separation))) continue;
     // Spread leaders along the whole silhouette before filling smaller gaps.
     if (!stacked && rank < count && group.some((v) => Math.abs(v.y - y) < separation)) {
@@ -614,6 +666,9 @@ export function labels(select: (id: string) => void, hover: (id: string) => void
           if (!tags.has(p.id)) tags.set(p.id, tag(p, select, hover));
           const { b, name } = tags.get(p.id)!;
           const label = caption(p, short && !$('latin').checked, !!nav.assembly);
+          const bone = nav.spine && p.group === 'rumpf';
+          b.classList.toggle('vertebra', bone);
+          tags.get(p.id)!.dot.classList.toggle('vertebra', bone);
           b.classList.toggle('component', !!p.parentId);
           if (name.textContent !== label) name.textContent = label;
           b.hidden = false;

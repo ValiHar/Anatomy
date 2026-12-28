@@ -1,5 +1,7 @@
+import { separateVessels } from '../model/identity.ts';
 import * as T from 'three';
 import type { Part } from '../model/catalog.ts';
+import { heightOf } from '../model/levels.ts';
 import { components } from '../model/components.ts';
 import type { Range } from './decode.ts';
 import type { Parts } from './renderer.ts';
@@ -35,7 +37,7 @@ function project(
   depth: Float32Array,
   target:
     | { out: Uint8ClampedArray; atlas: Uint8Array }
-    | { owner: Uint16Array; offsets: number[]; individual: boolean },
+    | { owner: Uint16Array; offsets: number[]; individual: boolean[]; targets: Part[] },
 ) {
   depth.fill(-1e8);
   let vp = new T.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
@@ -77,13 +79,21 @@ function project(
     // Components are contiguous in the packed index buffer. Advance at
     // range boundaries, without splitting meshes or making extra passes.
     const ranges: Range[] | undefined =
-      'owner' in target && target.individual ? g.userData.ranges : undefined;
+      'owner' in target && target.individual[objectIndex] ? g.userData.ranges : undefined;
     let owner = 'owner' in target ? target.offsets[objectIndex] : 0;
+    const ring = 'out' in target ? o.material.uniforms.ring.value : 0;
+    const identity = (part: Part) => (part.id.startsWith('spinal-co-') ? String(part.sources[0]) : part.id);
+    let id = 'owner' in target ? identity(target.targets[owner - 1]) : '';
+    let exit = heightOf(id);
     let next = 1,
       boundary = ranges?.[next]?.first ?? Infinity;
     for (let f = 0; f < ix.length; f += 3) {
       if (f === boundary) {
         owner++;
+        if ('owner' in target) {
+          id = identity(target.targets[owner - 1]);
+          exit = heightOf(id);
+        }
         boundary = ranges?.[++next]?.first ?? Infinity;
       }
       let ia = ix[f],
@@ -117,7 +127,16 @@ function project(
           if (z <= depth[l]) continue;
           depth[l] = z;
           if ('owner' in target) {
-            target.owner[l] = owner;
+            // Keep the depth of a rejected anchor. Deeper structures remain occluded.
+            if (exit !== undefined || id === 'FMA7234' || id === 'FMA7235') {
+              const height = aa * p[ia * 3 + 1] + b * p[ib * 3 + 1] + c * p[ic * 3 + 1];
+              const near =
+                exit === undefined
+                  ? height > 1231
+                  : Math.abs(height - exit) < 6 &&
+                    Math.abs(aa * p[ia * 3] + b * p[ib * 3] + c * p[ic * 3]) >= 10;
+              target.owner[l] = near ? owner : 0;
+            } else target.owner[l] = owner;
             continue;
           }
           const { atlas, out } = target;
@@ -130,6 +149,14 @@ function project(
           let cr = atlas[idx] * s * tint.x,
             cg = atlas[idx + 1] * s * tint.y,
             cb = atlas[idx + 2] * s * tint.z;
+          if (ring) {
+            const bright =
+              ring === 1 || (ring === 2 && aa * p[ia * 3 + 1] + b * p[ib * 3 + 1] + c * p[ic * 3 + 1] > 1535);
+            const l = bright ? 82 + cr * 0.82 : 64 + cr * 0.74;
+            cr = l * (bright ? 1 : 0.39);
+            cg = l * (bright ? 0.75 : 0.55);
+            cb = l * (bright ? 0.28 : 0.64);
+          }
           const emp = emphasis > 0 && (ia < highlight.x || ia >= highlight.y) ? 0 : emphasis;
           if (emp < 0) {
             cr += (cr - 18) * emp;
@@ -163,7 +190,7 @@ export function surfaceLabels(
   cam: T.OrthographicCamera,
   width: number,
   height: number,
-  { individual = false, fine = false, top = 0, bottom = height } = {},
+  { individual = false, fine = false, top = 0, bottom = height, levels = false } = {},
 ) {
   const scale = fine
     ? Math.min(1, 900 / Math.max(width, height))
@@ -172,14 +199,22 @@ export function surfaceLabels(
     h = Math.ceil(height * scale);
   const owner = new Uint16Array(w * h);
   const targets: Part[] = [];
-  const offsets = list.map((p) => {
+  // The caval collection also contains tributaries and the aortic one branches.
+  // Never identify those surfaces by their parent trunk, even in compact mode.
+  const separate = list.map((p) => individual || separateVessels(p.id));
+  const offsets = list.map((p, index) => {
     const offset = targets.length + 1;
-    targets.push(...(individual ? (components[p.id] ?? [p]) : [p]));
+    targets.push(...(separate[index] ? (components[p.id] ?? [p]) : [p]));
     return offset;
   });
   const objects = list.map((p) => meshes[p.id]);
   objects.forEach((o) => o.updateMatrixWorld(true));
-  project(objects, cam, w, h, new Float32Array(owner.length), { owner, offsets, individual });
+  project(objects, cam, w, h, new Float32Array(owner.length), {
+    owner,
+    offsets,
+    individual: separate,
+    targets,
+  });
   // Only rank the portion still visible between the controls when zoomed.
   owner.fill(0, 0, Math.ceil((top * h) / height) * w);
   owner.fill(0, Math.ceil((bottom * h) / height) * w);
@@ -205,9 +240,18 @@ export function surfaceLabels(
       (i + 1) % w && id === owner[i + 1] && id === owner[i + w]
         ? Math.min(margin[i], 1 + Math.min(margin[i + 1], margin[i + w]))
         : 0;
+    // A pinhole between overlapping organ layers is too small to label reliably.
+    if (s.p.id.startsWith('HRA-') && margin[i] < 2) continue;
     const x = i % w,
       y = Math.floor(i / w);
-    const score = Math.min(margin[i], 8) - 0.07 * Math.hypot(x - s.x / s.n, y - s.y / s.n);
+    const bone = levels && s.p.group === 'rumpf';
+    // Keep bone markers to the right of roots when both sides are visible.
+    const score =
+      (bone && x >= s.x / s.n ? 5 : 0) +
+      (bone && s.p.id === 'FMA9165' && y > s.y / s.n + 2 ? 5 : 0) +
+      (bone && s.p.id === 'FMA12525' && y < s.y / s.n - 1 ? 5 : 0) +
+      Math.min(margin[i], 8) -
+      0.07 * Math.hypot(x - s.x / s.n, y - s.y / s.n);
     if (score > s.score) {
       s.px = x;
       s.py = y;
@@ -216,7 +260,10 @@ export function surfaceLabels(
   }
   const coords = new Map<Part, [number, number]>();
   for (const s of stats.sort((a, b) => b.n - a.n)) {
-    if (s.n >= (fine ? 5 : 12)) coords.set(s.p, [(s.px * width) / w, (s.py * height) / h]);
+    if (['FMA7234', 'FMA7235', 'FMA7246', 'FMA52735'].includes(s.p.id) && margin[s.py * w + s.px] < 2)
+      continue;
+    if (s.score > -Infinity && s.n >= (fine ? 5 : 12))
+      coords.set(s.p, [(s.px * width) / w, (s.py * height) / h]);
   }
   // A vessel can be narrower than a CSS pixel. Reuse the visible surface
   // buffer for near misses, so a tap cannot select an obscured structure.
@@ -231,7 +278,7 @@ export function surfaceLabels(
       for (let i = Math.max(0, Math.floor(u) - dx); i <= Math.min(w - 1, Math.floor(u) + dx); i++) {
         const hit = owner[j * w + i];
         if (!hit) continue;
-        const d = (((i + 0.5 - u) * width) / w) ** 2 + (((j + 0.5 - v) * height) / h) ** 2;
+        const d = (((i - u) * width) / w) ** 2 + (((j - v) * height) / h) ** 2;
         if (d < best) {
           best = d;
           id = hit;

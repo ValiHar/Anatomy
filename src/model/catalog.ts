@@ -1,3 +1,4 @@
+import { organs, organOf } from './organs.ts';
 import type { Finish } from './materials.ts';
 import { nerveParts } from './nerves.ts';
 import { vesselParts } from './vessels.ts';
@@ -34,6 +35,9 @@ export const groups = {
   rumpfgefaesse: ['Rumpfgefäße', 'blut', 20],
   armgefaesse: ['Arm- und Handgefäße', 'blut', 20],
   beingefaesse: ['Bein- und Fußgefäße', 'blut', 20],
+  willis: ['Willis-Kreis', 'blut', 20],
+  portal: ['Pfortader und Lebervenen', 'blut', 20],
+  thoraxnerven: ['Vagus und Zwerchfellnerv', 'nerven', 13],
 } as const;
 export type Group = keyof typeof groups;
 export type Route = View | Group;
@@ -89,7 +93,7 @@ add(
   'schaedel',
   'Schädel',
   'Cranium',
-  'Die Schädelknochen umgeben das Gehirn und formen die Augenhöhlen. Der Unterkiefer lässt sich im Kiefergelenk bewegen.',
+  '21 Knochen ohne Unterkiefer. Mit dem beweglichen Unterkiefer zählt man beim Erwachsenen üblicherweise 22 Schädelknochen.',
   'bone',
   [
     52734,
@@ -573,7 +577,7 @@ pair(
   'armmuskeln',
   'manschette',
   'Rotatorenmanschette',
-  'Rotatorenmanschette der Schulter',
+  '',
   'Vier Muskeln führen den Oberarmkopf in der Gelenkpfanne und helfen beim Drehen und Anheben des Arms.',
   'muscleDeep',
   [13414, 32544, 32547, 32553],
@@ -716,8 +720,8 @@ pair(
   'beinmuskeln',
   'beinbeuger',
   'Hintere Oberschenkelmuskeln',
-  'Ischiocrurale Muskulatur',
-  'Die Gruppe beugt das Knie. Ihre vom Sitzbein ausgehenden Anteile strecken zudem die Hüfte.',
+  '',
+  'Die vier Modelle zeigen drei Muskeln. Der Beinbizeps ist in zwei Köpfe aufgeteilt. Die vom Sitzbein ausgehenden Anteile strecken die Hüfte.',
   'muscle',
   [22358, 22448, 45888, 45891],
   [436, 101, -93],
@@ -874,7 +878,7 @@ add(
   'hirnstamm',
   'Hirnstamm',
   'Truncus encephali',
-  'Der Hirnstamm verbindet das Gehirn mit dem Rückenmark. Hier liegen Zentren, die Atmung und Kreislauf mitsteuern.',
+  'Der Hirnstamm besteht aus Mittelhirn, Brücke und verlängertem Mark. Die Hirnschenkel sind Teil des Mittelhirns. Hier liegen Zentren, die Atmung und Kreislauf mitsteuern.',
   'stem',
   [62004, 67943, 62394, '61993nsn'],
   [156, 110, 34],
@@ -894,7 +898,7 @@ add(
   'sehbahn',
   'Augen und Sehbahn',
   'Bulbi oculi et via optica',
-  'Vom Auge ziehen die Sehnerven zur Sehnervenkreuzung. Dort wechseln Teile der Nervenfasern die Seite. Das Modell zeigt den Beginn der Sehbahn.',
+  'Vom Auge ziehen die Sehnerven zur Sehnervenkreuzung. Die Sehstränge führen die Signale beider Augen weiter.',
   'tendon',
   [12513, 50875, 50878, 62045, 62382, 67936],
   [-284, 130, 80],
@@ -904,7 +908,7 @@ add(
   'herz',
   'Herz',
   'Cor',
-  'Die rechte Herzhälfte pumpt sauerstoffarmes Blut zur Lunge. Die linke treibt sauerstoffreiches Blut durch die Aorta in den Körper. Öffne die Innenansicht für die Mitral-, Trikuspidal- und Pulmonalklappe. Die Aortenklappe fehlt im Datensatz.',
+  'Die rechte Herzhälfte pumpt sauerstoffarmes Blut zur Lunge. Die linke treibt sauerstoffreiches Blut durch die Aorta in den Körper. Öffne die Innenansicht für die Mitral-, Trikuspidal- und Pulmonalklappe. Alle vier Klappen und die Kammern findest du im Herzaufbau.',
   'heart',
   [
     7274,
@@ -936,7 +940,7 @@ add(
 add(
   'kreislauf',
   'aorta',
-  'Hauptschlagader',
+  'Aorta und Äste',
   'Aorta',
   'Die Aorta beginnt an der linken Herzkammer. Sie zieht in einem Bogen nach hinten und verläuft vor der Wirbelsäule in den Bauchraum.',
   'artery',
@@ -969,7 +973,7 @@ add(
 add(
   'kreislauf',
   'vene',
-  'Hohlvenen',
+  'Hohlvenen und Zuflüsse',
   'Venae cavae',
   'Die obere und untere Hohlvene führen Blut aus dem Körper zum rechten Vorhof zurück. Das Modell zeigt auch einige ihrer Zuflüsse.',
   'vein',
@@ -1161,11 +1165,35 @@ add(
   [1, -445, 15],
 );
 
+add(
+  'stamm',
+  'lineaalba',
+  'Weiße Linie',
+  'Linea alba',
+  'In der vorderen Mittellinie verflechten sich Sehnenplatten der seitlichen Bauchmuskeln. Die Linea alba verbindet die beiden Rektusscheiden vom Schwertfortsatz bis zum Schambein. Die Sehnenplatten sind nicht vollständig modelliert.',
+  'tendon',
+  [11336],
+  [1250, 350, 55],
+);
+add(
+  'kopf',
+  'zungenbein',
+  'Zungenbein',
+  'Os hyoideum',
+  'Das Zungenbein liegt unterhalb des Unterkiefers im vorderen Hals. Muskeln und Bänder halten es in Position. Es unterstützt die Bewegung von Zunge und Kehlkopf beim Schlucken.',
+  'bone',
+  [52749],
+  [398, 140, 0],
+);
 entries.push(...nerveParts, ...vesselParts);
-export const catalog: Record<string, Part> = Object.fromEntries(entries.map((p) => [p.id, p]));
-export const parts = entries;
+// Study meshes are packed for offline use, but belong to separate references.
+export const bodyParts = entries;
+export const parts = [...bodyParts, ...Object.values(organs).map((o) => o.model)];
+export const catalog: Record<string, Part> = Object.fromEntries(parts.map((p) => [p.id, p]));
+
 export type Layer = 'all' | 'central' | 'peripheral' | 'arteries' | 'veins';
 export function layerOf(p: Part): Layer {
+  if (organOf(p)) return 'all';
   if (p.parentId) return layerOf(catalog[p.parentId]);
   if (p.group === 'gehirn' || p.id === 'rueckenmark') return 'central';
   if (groups[p.group][1] === 'nerven') return 'peripheral';
@@ -1176,9 +1204,9 @@ export function layerOf(p: Part): Layer {
     return p.finish === 'artery' ? 'arteries' : p.finish === 'vein' ? 'veins' : 'all';
   return 'all';
 }
-export const meshIds = entries.map((p) => p.id);
+export const meshIds = parts.map((p) => p.id);
 export const sourceId = (id: number | string) =>
-  /^(BP|FJ|[NV]-)/.test(String(id)) ? String(id) : 'FMA' + id;
+  /^(BP|FJ|[NV]-|HRA-)/.test(String(id)) ? String(id) : 'FMA' + id;
 export function sideName(p: Part) {
   return p.side === -1 ? 'rechts' : p.side === 1 ? 'links' : '';
 }

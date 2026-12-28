@@ -40,7 +40,7 @@ function inspect(p: Part, g: Mesh['geometry']) {
     assert(!piece.boundingBox!.isEmpty() && piece.boundingSphere!.radius > 0, id);
     const x = piece.boundingBox!.getCenter(new Vector3()).x;
     // Cardiac laterality refers to the chambers, not the body's midline.
-    if (part.side && p.id !== 'herz') assert.equal(Math.sign(x), part.side, id);
+    if (part.side && p.id !== 'herz' && p.id !== 'herzaufbau') assert.equal(Math.sign(x), part.side, id);
     assert.equal(hitPart(p.id, g, indices / 3), id);
     indices += piece.index!.count;
     assert.equal(hitPart(p.id, g, indices / 3 - 1), id);

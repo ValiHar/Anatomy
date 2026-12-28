@@ -352,3 +352,144 @@ details[open] summary svg {
 #panel .shortcuts button:hover {
   background: #365653;
 }
+
+/* Organ studies share the viewer and keep their own surface groupings. */
+.organ-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.organ-grid button {
+  flex-direction: column;
+  border: 1px solid var(--line);
+  padding: 10px 6px 12px;
+  gap: 5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 15px;
+  background: linear-gradient(155deg, #36524f60, #14242880);
+}
+.organ-grid canvas {
+  width: 76px;
+  height: 76px;
+  filter: drop-shadow(0 6px 7px #030a0c99);
+}
+.organ-grid span {
+  margin-block: auto;
+}
+.organ-grid small,
+.studyLinks small {
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 480;
+}
+.studyLinks {
+  display: grid;
+  gap: 7px;
+  margin-block: 13px;
+}
+.studyLinks button {
+  justify-content: flex-start;
+  padding: 11px 15px;
+  text-align: left;
+  color: var(--accent);
+  border: 1px solid #589a896b;
+  background: #32544d69;
+  white-space: normal;
+}
+.studyLinks button span {
+  flex: auto;
+  margin-left: 6px;
+  color: var(--mist);
+}
+.studyLinks small {
+  display: block;
+  margin-top: 3px;
+}
+.studyLinks button:hover,
+.organ-grid button:hover {
+  border-color: var(--accent);
+  background: #33565299;
+}
+#organSolo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 15px;
+  color: var(--accent);
+}
+#previews #previewOrgans {
+  color: var(--accent);
+  font-size: 11px;
+  padding: 10px 3px;
+  border-radius: 12px;
+}
+#network:has(#organViews:not([hidden])) {
+  width: max-content;
+  max-width: calc(100% - 16px);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+#network #organViews {
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#organViews [data-gallery] {
+  color: var(--accent);
+  gap: 5px;
+  font-weight: 600;
+}
+#detailTools #openOrgan {
+  color: var(--accent);
+}
+@media (max-width: 720px), (max-height: 520px) {
+  #network #organViews button {
+    min-height: 28px;
+    padding: 0 clamp(5px, 1.8vw, 10px);
+    font-size: clamp(10px, 2.85vw, 12px);
+  }
+  #network:has(#organViews:not([hidden])) #reference {
+    padding: 0 6px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  #studyNote {
+    font-size: 11px;
+  }
+  #previews #previewOrgans {
+    display: none;
+  }
+}
+@media (min-width: 721px) and (max-height: 710px) {
+  #previews #previewOrgans {
+    display: none;
+  }
+}
+#organViews strong {
+  align-self: center;
+  color: var(--blush);
+  font-size: 12px;
+  font-weight: 550;
+  padding: 0 12px;
+}
+#detailTools #chooseOrgan {
+  color: var(--accent);
+}
+@media (max-width: 480px) {
+  #organViews strong {
+    font-size: 11px;
+    padding: 0 4px 0 8px;
+  }
+  #detailTools #chooseOrgan {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 350px) {
+  #organViews strong {
+    display: none;
+  }
+}

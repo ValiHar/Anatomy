@@ -1,0 +1,5021 @@
+{
+  "hd": false,
+  "joins": [
+    {
+      "id": "wirbelarterie-r",
+      "other": "vertebralis-r",
+      "relation": "segment",
+      "schematicEnd": [
+        -15,
+        1411,
+        -14
+      ],
+      "diameter": 3.65,
+      "tangent": [
+        0.08,
+        0.99,
+        0.15
+      ],
+      "sectionCenter": [
+        -14.94,
+        1411.25,
+        -16.47
+      ],
+      "approxDiameter": 2.63,
+      "sectionAxis": [
+        0.05,
+        0.99,
+        0.11
+      ],
+      "angleDegrees": 2.88,
+      "centerOffset": 2.48,
+      "nearestVertices": {
+        "distance": 0.42,
+        "a": [
+          -13.78,
+          1411.11,
+          -15.34
+        ],
+        "b": [
+          -13.69,
+          1411.38,
+          -15.66
+        ]
+      },
+      "relativeGap": 0.12
+    },
+    {
+      "id": "halsschlagader-r",
+      "other": "carotis-r",
+      "relation": "segment",
+      "schematicEnd": [
+        -33,
+        1447,
+        12
+      ],
+      "diameter": 6.38,
+      "tangent": [
+        -0.4,
+        0.88,
+        0.26
+      ],
+      "sectionCenter": [
+        -34.64,
+        1447.42,
+        10.21
+      ],
+      "approxDiameter": 3.08,
+      "sectionAxis": [
+        -0.07,
+        1,
+        0.05
+      ],
+      "angleDegrees": 23.32,
+      "centerOffset": 2.47,
+      "nearestVertices": {
+        "distance": 0.79,
+        "a": [
+          -32.61,
+          1448.08,
+          9.02
+        ],
+        "b": [
+          -33.05,
+          1447.53,
+          9.38
+        ]
+      },
+      "relativeGap": 0.12
+    },
+    {
+      "id": "halsschlagader-r",
+      "other": "FMA3941",
+      "relation": "segment",
+      "schematicEnd": [
+        -18,
+        1381,
+        9
+      ],
+      "diameter": 8.4,
+      "tangent": [
+        0.15,
+        -0.98,
+        0.15
+      ],
+      "sectionCenter": [
+        -16.4,
+        1383.81,
+        11.25
+      ],
+      "approxDiameter": 6.73,
+      "sectionAxis": [
+        -0.42,
+        -0.9,
+        -0.04
+      ],
+      "angleDegrees": 35.84,
+      "centerOffset": 3.94,
+      "nearestVertices": {
+        "distance": 0.52,
+        "a": [
+          -20.59,
+          1381.11,
+          12.31
+        ],
+        "b": [
+          -20.69,
+          1380.91,
+          11.84
+        ]
+      },
+      "relativeGap": 0.06
+    },
+    {
+      "id": "jugularis-r",
+      "other": "FMA4754",
+      "relation": "segment",
+      "schematicEnd": [
+        -26,
+        1388,
+        16
+      ],
+      "diameter": 10.4,
+      "tangent": [
+        0.15,
+        -0.96,
+        0.25
+      ],
+      "sectionCenter": [
+        -25.07,
+        1391.88,
+        16.78
+      ],
+      "approxDiameter": 6.95,
+      "sectionAxis": [
+        null,
+        null,
+        null
+      ],
+      "angleDegrees": null,
+      "centerOffset": 4.07,
+      "nearestVertices": {
+        "distance": 2.11,
+        "a": [
+          -24.86,
+          1389.44,
+          20.86
+        ],
+        "b": [
+          -23.86,
+          1391.27,
+          20.5
+        ]
+      },
+      "relativeGap": 0.2
+    },
+    {
+      "id": "wirbelarterie-r",
+      "other": "FMA3953",
+      "relation": "branch origin",
+      "schematicEnd": [
+        -35,
+        1360,
+        0
+      ],
+      "diameter": 4.8,
+      "tangent": [
+        -0.58,
+        -0.69,
+        0.43
+      ],
+      "nearestVertices": {
+        "distance": 0.43,
+        "a": [
+          -35.2,
+          1361.38,
+          1.95
+        ],
+        "b": [
+          -35.16,
+          1361.8,
+          2.05
+        ]
+      },
+      "relativeGap": 0.09
+    },
+    {
+      "id": "wirbelarterie-l",
+      "other": "vertebralis-l",
+      "relation": "segment",
+      "schematicEnd": [
+        15,
+        1411,
+        -14
+      ],
+      "diameter": 3.65,
+      "tangent": [
+        -0.08,
+        0.99,
+        0.15
+      ],
+      "sectionCenter": [
+        14.84,
+        1411.28,
+        -16.4
+      ],
+      "approxDiameter": 2.69,
+      "sectionAxis": [
+        0.05,
+        1,
+        -0.02
+      ],
+      "angleDegrees": 12.3,
+      "centerOffset": 2.42,
+      "nearestVertices": {
+        "distance": 0.42,
+        "a": [
+          13.78,
+          1411.11,
+          -15.34
+        ],
+        "b": [
+          13.69,
+          1411.38,
+          -15.66
+        ]
+      },
+      "relativeGap": 0.12
+    },
+    {
+      "id": "halsschlagader-l",
+      "other": "carotis-l",
+      "relation": "segment",
+      "schematicEnd": [
+        33,
+        1447,
+        12
+      ],
+      "diameter": 6.38,
+      "tangent": [
+        0.4,
+        0.88,
+        0.26
+      ],
+      "sectionCenter": [
+        34.64,
+        1447.42,
+        10.21
+      ],
+      "approxDiameter": 3.08,
+      "sectionAxis": [
+        0.07,
+        1,
+        0.05
+      ],
+      "angleDegrees": 23.32,
+      "centerOffset": 2.47,
+      "nearestVertices": {
+        "distance": 0.72,
+        "a": [
+          33.91,
+          1447.5,
+          8.98
+        ],
+        "b": [
+          34.17,
+          1447.81,
+          8.39
+        ]
+      },
+      "relativeGap": 0.11
+    },
+    {
+      "id": "halsschlagader-l",
+      "other": "FMA4058",
+      "relation": "segment",
+      "schematicEnd": [
+        18,
+        1381,
+        9
+      ],
+      "diameter": 8.4,
+      "tangent": [
+        -0.15,
+        -0.98,
+        0.15
+      ],
+      "sectionCenter": [
+        18.31,
+        1383.47,
+        7.56
+      ],
+      "approxDiameter": 6.83,
+      "sectionAxis": [
+        -0.41,
+        -0.91,
+        -0.06
+      ],
+      "angleDegrees": 19.65,
+      "centerOffset": 2.87,
+      "nearestVertices": {
+        "distance": 1,
+        "a": [
+          18.92,
+          1381.5,
+          13.06
+        ],
+        "b": [
+          18.67,
+          1382.22,
+          12.41
+        ]
+      },
+      "relativeGap": 0.12
+    },
+    {
+      "id": "jugularis-l",
+      "other": "FMA4762",
+      "relation": "segment",
+      "schematicEnd": [
+        26,
+        1388,
+        16
+      ],
+      "diameter": 10.4,
+      "tangent": [
+        -0.15,
+        -0.96,
+        0.25
+      ],
+      "sectionCenter": [
+        26.59,
+        1390.57,
+        17.01
+      ],
+      "approxDiameter": 7.92,
+      "sectionAxis": [
+        null,
+        null,
+        null
+      ],
+      "angleDegrees": null,
+      "centerOffset": 2.82,
+      "nearestVertices": {
+        "distance": 0.28,
+        "a": [
+          27.14,
+          1389.09,
+          20.95
+        ],
+        "b": [
+          27.39,
+          1389.02,
+          21.05
+        ]
+      },
+      "relativeGap": 0.03
+    },
+    {
+      "id": "wirbelarterie-l",
+      "other": "FMA4694",
+      "relation": "branch origin",
+      "schematicEnd": [
+        35,
+        1360,
+        0
+      ],
+      "diameter": 4.8,
+      "tangent": [
+        0.58,
+        -0.69,
+        0.43
+      ],
+      "nearestVertices": {
+        "distance": 0.84,
+        "a": [
+          29.06,
+          1364.89,
+          -1.36
+        ],
+        "b": [
+          29.45,
+          1364.22,
+          -1.69
+        ]
+      },
+      "relativeGap": 0.18
+    }
+  ],
+  "pairs": [
+    {
+      "relation": "continuesAs",
+      "from": "FMA3953",
+      "to": "achselarterie-r",
+      "distance": 0.47,
+      "a": [
+        -80.36,
+        1348.8,
+        6.3
+      ],
+      "b": [
+        -79.95,
+        1348.56,
+        6.34
+      ]
+    },
+    {
+      "relation": "continuesAs",
+      "from": "achselarterie-r",
+      "to": "brachialis-r",
+      "distance": 0.54,
+      "a": [
+        -150.58,
+        1273.19,
+        -14.73
+      ],
+      "b": [
+        -150.84,
+        1272.72,
+        -14.69
+      ]
+    },
+    {
+      "relation": "continuesAs",
+      "from": "brachialis-r",
+      "to": "radialarterie-r",
+      "distance": 0.09,
+      "a": [
+        -214.22,
+        1032.83,
+        -14.11
+      ],
+      "b": [
+        -214.23,
+        1032.88,
+        -14.19
+      ]
+    },
+    {
+      "relation": "continuesAs",
+      "from": "radialarterie-r",
+      "to": "handarterien-r",
+      "distance": 0.06,
+      "a": [
+        -279.47,
+        803.92,
+        15.84
+      ],
+      "b": [
+        -279.44,
+        803.94,
+        15.89
+      ]
+    },
+    {
+      "relation": "continuesAs",
+      "from": "handarterien-r",
+      "to": "fingerarterien-r",
+      "distance": 0.14,
+      "a": [
+        -256.39,
+        741.34,
+        40.81
+      ],
+      "b": [
+        -256.41,
+        741.45,
+        40.73
+      ]
+    },
+    {
+      "relation": "branchOf",
+      "from": "ulnararterie-r",
+      "to": "brachialis-r",
+      "distance": 0.3,
+      "a": [
+        -216.05,
+        1033.77,
+        -13.22
+      ],
+      "b": [
+        -216.31,
+        1033.63,
+        -13.22
+      ]
+    },
+    {
+      "relation": "continuesAs",
+      "from": "ulnararterie-r",
+      "to": "handarterien-r",
+      "distance": 0.17,
+      "a": [
+        -242.66,
+        807.69,
+        24.73
+      ],
+      "b": [
+        -242.7,
+        807.72,
+        24.89
+      ]
+    },
+    {
+      "relation": "venousRoute",
+      "from": "cephalica-r",
+      "to": "achselvene-r",
+      "distance": 0.34,
+      "a": [
+        -111.3,
+        1337.36,
+        9.33
+      ],
+      "b": [
+        -111.58,
+        1337.52,
+        9.42
+      ]
+    },
+    {
+      "relation": "venousRoute",
+      "from": "achselvene-r",
+      "to": "FMA4755",
+      "distance": 0.68,
+      "a": [
+        -75.92,
+        1344.19,
+        9.11
+      ],
+      "b": [
+        -76.2,
+        1343.63,
+        8.84
+      ]
+    },
+    {
+      "relation": "venousRoute",
+      "from": "basilica-r",
+      "to": "achselvene-r",
+      "distance": 0.33,
+      "a": [
+        -156.94,
+        1244.78,
+        -6.25
+      ],
+      "b": [
+        -157.12,
+        1245.02,
+        -6.11
+      ]
+    },
+    {
+      "relation": "venousRoute",
+      "from": "armvenen-r",
+      "to": "achselvene-r",
+      "distance": 0.59,
+      "a": [
+        -156.2,
+        1245.77,
+        -7.94
+      ],
+      "b": [
+        -155.97,
+        1245.27,
+        -8.16
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "FMA18806",
+      "to": "femoralarterie-r",
+      "distance": 1.2,
+      "a": [
+        -51.72,
+        827.03,
+        51.09
+      ],
+      "b": [
+        -51.52,
+        826.17,
+        50.28
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "femoralarterie-r",
+      "to": "kniearterie-r",
+      "distance": 0.29,
+      "a": [
+        -69.28,
+        506.45,
+        -17.52
+      ],
+      "b": [
+        -69.2,
+        506.25,
+        -17.33
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "kniearterie-r",
+      "to": "tibialisvorn-r",
+      "distance": 0.14,
+      "a": [
+        -95.87,
+        353.08,
+        -35.7
+      ],
+      "b": [
+        -95.8,
+        353.05,
+        -35.59
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "tibialisvorn-r",
+      "to": "fussarterien-r",
+      "distance": 0.1,
+      "a": [
+        -71.81,
+        72.05,
+        -25.47
+      ],
+      "b": [
+        -71.91,
+        72.08,
+        -25.45
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "kniearterie-r",
+      "to": "tibialishinten-r",
+      "distance": 0.41,
+      "a": [
+        -94.2,
+        325.47,
+        -59.61
+      ],
+      "b": [
+        -93.87,
+        325.47,
+        -59.36
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "tibialishinten-r",
+      "to": "fussarterien-r",
+      "distance": 0.08,
+      "a": [
+        -67.41,
+        26.92,
+        -29.59
+      ],
+      "b": [
+        -67.48,
+        26.91,
+        -29.58
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "fussarterien-r",
+      "to": "mittelfussarterien",
+      "distance": 0.2,
+      "a": [
+        -95.89,
+        21.31,
+        15.38
+      ],
+      "b": [
+        -95.94,
+        21.5,
+        15.44
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "mittelfussarterien",
+      "to": "zehenarterien",
+      "distance": 0.13,
+      "a": [
+        87.22,
+        6.78,
+        60.23
+      ],
+      "b": [
+        87.16,
+        6.88,
+        60.17
+      ]
+    },
+    {
+      "relation": "proximityOnly",
+      "from": "femoralarterie-r",
+      "to": "perforantes",
+      "distance": 1.53,
+      "a": [
+        -53.8,
+        821.88,
+        49.41
+      ],
+      "b": [
+        -54.94,
+        822.08,
+        48.41
+      ]
+    },
+    {
+      "relation": "proximityOnly",
+      "from": "perforantes",
+      "to": "hueftarterie-r",
+      "distance": 0.18,
+      "a": [
+        -78.17,
+        792.66,
+        30.36
+      ],
+      "b": [
+        -78.06,
+        792.66,
+        30.22
+      ]
+    },
+    {
+      "relation": "drainsInto",
+      "from": "rosenvene-r",
+      "to": "FMA21188",
+      "distance": 1.01,
+      "a": [
+        -33.53,
+        806.16,
+        57.36
+      ],
+      "b": [
+        -32.61,
+        805.77,
+        57.47
+      ]
+    },
+    {
+      "relation": "drainsInto",
+      "from": "FMA21188",
+      "to": "FMA18885",
+      "distance": 0.51,
+      "a": [
+        -38.86,
+        826.11,
+        52.69
+      ],
+      "b": [
+        -39.16,
+        826.41,
+        52.98
+      ]
+    },
+    {
+      "relation": "drainsInto",
+      "from": "kleinerosenvene-r",
+      "to": "knievene-r",
+      "distance": 0.2,
+      "a": [
+        -88.91,
+        441.95,
+        -48.08
+      ],
+      "b": [
+        -88.77,
+        441.81,
+        -48.06
+      ]
+    },
+    {
+      "relation": "drainsInto",
+      "from": "knievene-r",
+      "to": "FMA21188",
+      "distance": 0.45,
+      "a": [
+        -69.78,
+        520.44,
+        -19.92
+      ],
+      "b": [
+        -69.47,
+        520.36,
+        -20.23
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "vertebralis-r",
+      "to": "basilaris",
+      "distance": 0.33,
+      "a": [
+        -0.37,
+        1512.72,
+        -5.98
+      ],
+      "b": [
+        -0.17,
+        1512.67,
+        -6.23
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "basilaris",
+      "to": "FMA50639",
+      "distance": 0.09,
+      "a": [
+        -0.2,
+        1538.25,
+        4.61
+      ],
+      "b": [
+        -0.19,
+        1538.33,
+        4.64
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "FMA50639",
+      "to": "FMA50085",
+      "distance": 0.11,
+      "a": [
+        -6.02,
+        1540.58,
+        6.86
+      ],
+      "b": [
+        -6,
+        1540.67,
+        6.92
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "FMA50085",
+      "to": "carotis-r",
+      "distance": 0.37,
+      "a": [
+        -10.81,
+        1538.95,
+        17.19
+      ],
+      "b": [
+        -10.87,
+        1539.31,
+        17.13
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "carotis-r",
+      "to": "FMA50029",
+      "distance": 0.37,
+      "a": [
+        -14.69,
+        1544.69,
+        19.3
+      ],
+      "b": [
+        -14.59,
+        1544.83,
+        19.63
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "FMA50029",
+      "to": "communicans",
+      "distance": 0.42,
+      "a": [
+        -3.19,
+        1545.78,
+        20.19
+      ],
+      "b": [
+        -3.3,
+        1545.39,
+        20.08
+      ]
+    },
+    {
+      "relation": "visualPathway",
+      "from": "FMA12513",
+      "to": "FMA50875",
+      "distance": 0.93,
+      "a": [
+        -26.86,
+        1534.44,
+        44.23
+      ],
+      "b": [
+        -26.67,
+        1533.58,
+        43.92
+      ]
+    },
+    {
+      "relation": "visualPathway",
+      "from": "FMA50875",
+      "to": "FMA62045",
+      "distance": 0.12,
+      "a": [
+        -2.67,
+        1545.92,
+        18.44
+      ],
+      "b": [
+        -2.72,
+        1545.81,
+        18.47
+      ]
+    },
+    {
+      "relation": "visualPathway",
+      "from": "FMA62045",
+      "to": "FMA62382",
+      "distance": 0.09,
+      "a": [
+        -3.89,
+        1549.77,
+        9.02
+      ],
+      "b": [
+        -3.95,
+        1549.83,
+        9.02
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "armplexus-r",
+      "to": "radialis-r",
+      "distance": 1.11,
+      "a": [
+        -110.03,
+        1321.09,
+        -5.91
+      ],
+      "b": [
+        -109.41,
+        1321.09,
+        -6.83
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "armplexus-r",
+      "to": "medianus-r",
+      "distance": 1.11,
+      "a": [
+        -110.34,
+        1320.72,
+        -3.92
+      ],
+      "b": [
+        -109.67,
+        1319.92,
+        -4.3
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "armplexus-r",
+      "to": "ulnaris-r",
+      "distance": 0.93,
+      "a": [
+        -113.53,
+        1322.42,
+        -3.28
+      ],
+      "b": [
+        -113.5,
+        1322.11,
+        -2.41
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "N-C5-r",
+      "to": "armplexus-r",
+      "distance": 0.86,
+      "a": [
+        -19.77,
+        1426.41,
+        -26.41
+      ],
+      "b": [
+        -20.33,
+        1426.91,
+        -26.83
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "N-C6-r",
+      "to": "armplexus-r",
+      "distance": 0.86,
+      "a": [
+        -19.77,
+        1413.41,
+        -29.3
+      ],
+      "b": [
+        -20.33,
+        1413.92,
+        -29.69
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "N-C7-r",
+      "to": "armplexus-r",
+      "distance": 0.83,
+      "a": [
+        -19.77,
+        1399.41,
+        -33.5
+      ],
+      "b": [
+        -20.31,
+        1399.92,
+        -33.84
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "N-C8-r",
+      "to": "armplexus-r",
+      "distance": 0.81,
+      "a": [
+        -19.77,
+        1384.41,
+        -38.17
+      ],
+      "b": [
+        -20.3,
+        1384.95,
+        -38.45
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "N-Th1-r",
+      "to": "armplexus-r",
+      "distance": 0.48,
+      "a": [
+        -66.66,
+        1346.55,
+        -7.95
+      ],
+      "b": [
+        -66.73,
+        1346.48,
+        -8.42
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "N-C3-r",
+      "to": "phrenicus-r",
+      "distance": 0.35,
+      "a": [
+        -19.73,
+        1451.41,
+        -24.97
+      ],
+      "b": [
+        -19.92,
+        1451.64,
+        -25.14
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "N-C4-r",
+      "to": "phrenicus-r",
+      "distance": 0.16,
+      "a": [
+        -18.73,
+        1439.8,
+        -24.03
+      ],
+      "b": [
+        -18.69,
+        1439.94,
+        -23.97
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "N-C5-r",
+      "to": "phrenicus-r",
+      "distance": 0.18,
+      "a": [
+        -19.77,
+        1426.41,
+        -26.41
+      ],
+      "b": [
+        -19.69,
+        1426.33,
+        -26.55
+      ]
+    },
+    {
+      "relation": "nerveRoute",
+      "from": "lumbalplexus-r",
+      "to": "femoralis-r",
+      "distance": 1.84,
+      "a": [
+        -45.98,
+        900.67,
+        14.31
+      ],
+      "b": [
+        -47.19,
+        900.3,
+        12.97
+      ]
+    },
+    {
+      "relation": "nerveRoute",
+      "from": "femoralis-r",
+      "to": "saphenus-r",
+      "distance": 1.49,
+      "a": [
+        -68.62,
+        803.14,
+        34.44
+      ],
+      "b": [
+        -68.77,
+        804.42,
+        35.19
+      ]
+    },
+    {
+      "relation": "nerveRoute",
+      "from": "sakralplexus-r",
+      "to": "ischias-r",
+      "distance": 3.67,
+      "a": [
+        -59.16,
+        824.05,
+        -49.5
+      ],
+      "b": [
+        -56.03,
+        822.17,
+        -49.05
+      ]
+    },
+    {
+      "relation": "nerveRoute",
+      "from": "ischias-r",
+      "to": "tibialis-r",
+      "distance": 1.33,
+      "a": [
+        -81.62,
+        464.3,
+        -68.98
+      ],
+      "b": [
+        -80.3,
+        464.22,
+        -68.89
+      ]
+    },
+    {
+      "relation": "nerveRoute",
+      "from": "ischias-r",
+      "to": "fibularisnerv-r",
+      "distance": 1.51,
+      "a": [
+        -77.95,
+        463.88,
+        -70.7
+      ],
+      "b": [
+        -78.08,
+        463.88,
+        -69.2
+      ]
+    },
+    {
+      "relation": "nerveRoute",
+      "from": "fibularisnerv-r",
+      "to": "fibularistief-r",
+      "distance": 0.63,
+      "a": [
+        -119.53,
+        346.28,
+        -24.64
+      ],
+      "b": [
+        -120.03,
+        346.5,
+        -24.33
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "fibularisnerv-r",
+      "to": "wade-r",
+      "distance": 1.14,
+      "a": [
+        -127.27,
+        371.11,
+        -43.14
+      ],
+      "b": [
+        -126.12,
+        371.16,
+        -43.2
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "medianus-r",
+      "to": "handwurzel-r",
+      "distance": 10.31,
+      "a": [
+        -252.45,
+        803.72,
+        38.56
+      ],
+      "b": [
+        -246.94,
+        801.27,
+        30.2
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "ulnaris-r",
+      "to": "oberarm-r",
+      "distance": 1.4,
+      "a": [
+        -197.95,
+        1038.77,
+        -36.55
+      ],
+      "b": [
+        -198.73,
+        1039.92,
+        -36.59
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "radialis-r",
+      "to": "oberarm-r",
+      "distance": 1.74,
+      "a": [
+        -211.39,
+        1146,
+        -48
+      ],
+      "b": [
+        -211.69,
+        1144.3,
+        -47.83
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "FMA72701",
+      "to": "FMA72977",
+      "distance": 0.41,
+      "a": [
+        -31.61,
+        1561.69,
+        27.23
+      ],
+      "b": [
+        -31.34,
+        1561.94,
+        27.42
+      ]
+    },
+    {
+      "relation": "continuesAs",
+      "from": "FMA4694",
+      "to": "achselarterie-l",
+      "distance": 0.81,
+      "a": [
+        85.27,
+        1345.91,
+        -2.33
+      ],
+      "b": [
+        85.09,
+        1346.2,
+        -3.06
+      ]
+    },
+    {
+      "relation": "continuesAs",
+      "from": "achselarterie-l",
+      "to": "brachialis-l",
+      "distance": 0.46,
+      "a": [
+        149.25,
+        1277.94,
+        -14.7
+      ],
+      "b": [
+        149.61,
+        1278.02,
+        -14.42
+      ]
+    },
+    {
+      "relation": "continuesAs",
+      "from": "brachialis-l",
+      "to": "radialarterie-l",
+      "distance": 0.12,
+      "a": [
+        214.59,
+        1033.28,
+        -16.56
+      ],
+      "b": [
+        214.64,
+        1033.34,
+        -16.47
+      ]
+    },
+    {
+      "relation": "continuesAs",
+      "from": "radialarterie-l",
+      "to": "handarterien-l",
+      "distance": 0.23,
+      "a": [
+        270.17,
+        835.91,
+        20.23
+      ],
+      "b": [
+        270.31,
+        836.09,
+        20.25
+      ]
+    },
+    {
+      "relation": "continuesAs",
+      "from": "handarterien-l",
+      "to": "fingerarterien-l",
+      "distance": 0.06,
+      "a": [
+        274.83,
+        741.47,
+        39.77
+      ],
+      "b": [
+        274.83,
+        741.53,
+        39.77
+      ]
+    },
+    {
+      "relation": "branchOf",
+      "from": "ulnararterie-l",
+      "to": "brachialis-l",
+      "distance": 0.15,
+      "a": [
+        216.91,
+        1034.16,
+        -16.22
+      ],
+      "b": [
+        216.91,
+        1034.27,
+        -16.33
+      ]
+    },
+    {
+      "relation": "continuesAs",
+      "from": "ulnararterie-l",
+      "to": "handarterien-l",
+      "distance": 0.19,
+      "a": [
+        243.53,
+        807.45,
+        25.28
+      ],
+      "b": [
+        243.58,
+        807.44,
+        25.47
+      ]
+    },
+    {
+      "relation": "venousRoute",
+      "from": "cephalica-l",
+      "to": "achselvene-l",
+      "distance": 0.81,
+      "a": [
+        109.92,
+        1337.69,
+        10.86
+      ],
+      "b": [
+        109.78,
+        1337.02,
+        10.42
+      ]
+    },
+    {
+      "relation": "venousRoute",
+      "from": "achselvene-l",
+      "to": "FMA4763",
+      "distance": 0.64,
+      "a": [
+        92,
+        1337.44,
+        8.45
+      ],
+      "b": [
+        91.8,
+        1337.02,
+        8.02
+      ]
+    },
+    {
+      "relation": "venousRoute",
+      "from": "basilica-l",
+      "to": "achselvene-l",
+      "distance": 0.31,
+      "a": [
+        155.77,
+        1245.45,
+        -7.97
+      ],
+      "b": [
+        155.91,
+        1245.2,
+        -8.09
+      ]
+    },
+    {
+      "relation": "venousRoute",
+      "from": "armvenen-l",
+      "to": "achselvene-l",
+      "distance": 0.66,
+      "a": [
+        156.94,
+        1245.48,
+        -5.5
+      ],
+      "b": [
+        157.14,
+        1244.94,
+        -5.19
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "FMA18807",
+      "to": "femoralarterie-l",
+      "distance": 1.38,
+      "a": [
+        49,
+        845.02,
+        43.17
+      ],
+      "b": [
+        48,
+        844.48,
+        42.39
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "femoralarterie-l",
+      "to": "kniearterie-l",
+      "distance": 0.23,
+      "a": [
+        60.09,
+        502.59,
+        -15.77
+      ],
+      "b": [
+        60.17,
+        502.81,
+        -15.78
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "kniearterie-l",
+      "to": "tibialisvorn-l",
+      "distance": 0.11,
+      "a": [
+        99.8,
+        355.36,
+        -40.09
+      ],
+      "b": [
+        99.7,
+        355.38,
+        -40.16
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "tibialisvorn-l",
+      "to": "fussarterien-l",
+      "distance": 0.25,
+      "a": [
+        70.19,
+        71.52,
+        -22.61
+      ],
+      "b": [
+        70.27,
+        71.31,
+        -22.48
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "kniearterie-l",
+      "to": "tibialishinten-l",
+      "distance": 0.34,
+      "a": [
+        93.92,
+        325.47,
+        -59.7
+      ],
+      "b": [
+        93.72,
+        325.5,
+        -59.44
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "tibialishinten-l",
+      "to": "fussarterien-l",
+      "distance": 0.05,
+      "a": [
+        67.75,
+        25.44,
+        -29.44
+      ],
+      "b": [
+        67.75,
+        25.42,
+        -29.39
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "fussarterien-l",
+      "to": "mittelfussarterien",
+      "distance": 0.05,
+      "a": [
+        92.98,
+        29.63,
+        19.75
+      ],
+      "b": [
+        92.97,
+        29.66,
+        19.78
+      ]
+    },
+    {
+      "relation": "proximityOnly",
+      "from": "femoralarterie-l",
+      "to": "perforantes",
+      "distance": 0.6,
+      "a": [
+        51.64,
+        841.48,
+        42.03
+      ],
+      "b": [
+        51.09,
+        841.25,
+        42.09
+      ]
+    },
+    {
+      "relation": "proximityOnly",
+      "from": "perforantes",
+      "to": "hueftarterie-l",
+      "distance": 0.08,
+      "a": [
+        78.19,
+        793.83,
+        31.61
+      ],
+      "b": [
+        78.14,
+        793.88,
+        31.66
+      ]
+    },
+    {
+      "relation": "drainsInto",
+      "from": "rosenvene-l",
+      "to": "FMA21189",
+      "distance": 0.37,
+      "a": [
+        32.23,
+        810.52,
+        61.47
+      ],
+      "b": [
+        32.36,
+        810.69,
+        61.77
+      ]
+    },
+    {
+      "relation": "drainsInto",
+      "from": "FMA21189",
+      "to": "FMA18886",
+      "distance": 1.25,
+      "a": [
+        40.34,
+        825.25,
+        53.27
+      ],
+      "b": [
+        39.95,
+        826.41,
+        52.98
+      ]
+    },
+    {
+      "relation": "drainsInto",
+      "from": "kleinerosenvene-l",
+      "to": "knievene-l",
+      "distance": 0.22,
+      "a": [
+        88.38,
+        433.66,
+        -50.97
+      ],
+      "b": [
+        88.38,
+        433.86,
+        -51.06
+      ]
+    },
+    {
+      "relation": "drainsInto",
+      "from": "knievene-l",
+      "to": "FMA21189",
+      "distance": 0.39,
+      "a": [
+        75.31,
+        515.28,
+        -14.44
+      ],
+      "b": [
+        75.31,
+        515.59,
+        -14.67
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "vertebralis-l",
+      "to": "basilaris",
+      "distance": 0.06,
+      "a": [
+        -0.14,
+        1513.38,
+        -5.37
+      ],
+      "b": [
+        -0.17,
+        1513.33,
+        -5.39
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "basilaris",
+      "to": "FMA50640",
+      "distance": 0.23,
+      "a": [
+        -0.17,
+        1539.69,
+        5.81
+      ],
+      "b": [
+        -0.06,
+        1539.86,
+        5.92
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "FMA50640",
+      "to": "FMA50086",
+      "distance": 0.13,
+      "a": [
+        6.02,
+        1540.56,
+        6.86
+      ],
+      "b": [
+        6,
+        1540.67,
+        6.92
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "FMA50086",
+      "to": "carotis-l",
+      "distance": 0.37,
+      "a": [
+        10.81,
+        1538.95,
+        17.19
+      ],
+      "b": [
+        10.88,
+        1539.31,
+        17.13
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "carotis-l",
+      "to": "FMA50030",
+      "distance": 0.36,
+      "a": [
+        14.69,
+        1544.69,
+        19.3
+      ],
+      "b": [
+        14.59,
+        1544.81,
+        19.63
+      ]
+    },
+    {
+      "relation": "arterialRoute",
+      "from": "FMA50030",
+      "to": "communicans",
+      "distance": 0.21,
+      "a": [
+        1.95,
+        1545.8,
+        21.7
+      ],
+      "b": [
+        2.11,
+        1545.92,
+        21.66
+      ]
+    },
+    {
+      "relation": "visualPathway",
+      "from": "FMA12513",
+      "to": "FMA50878",
+      "distance": 0.59,
+      "a": [
+        25.5,
+        1533.48,
+        43.78
+      ],
+      "b": [
+        25.33,
+        1533.56,
+        43.22
+      ]
+    },
+    {
+      "relation": "visualPathway",
+      "from": "FMA50878",
+      "to": "FMA62045",
+      "distance": 0.08,
+      "a": [
+        0.73,
+        1545.3,
+        11.81
+      ],
+      "b": [
+        0.7,
+        1545.27,
+        11.88
+      ]
+    },
+    {
+      "relation": "visualPathway",
+      "from": "FMA62045",
+      "to": "FMA67936",
+      "distance": 0.03,
+      "a": [
+        2.31,
+        1549.94,
+        8.95
+      ],
+      "b": [
+        2.34,
+        1549.94,
+        8.97
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "armplexus-l",
+      "to": "radialis-l",
+      "distance": 1.11,
+      "a": [
+        110.03,
+        1321.09,
+        -5.91
+      ],
+      "b": [
+        109.41,
+        1321.09,
+        -6.83
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "armplexus-l",
+      "to": "medianus-l",
+      "distance": 1.11,
+      "a": [
+        110.34,
+        1320.72,
+        -3.92
+      ],
+      "b": [
+        109.67,
+        1319.92,
+        -4.3
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "armplexus-l",
+      "to": "ulnaris-l",
+      "distance": 0.93,
+      "a": [
+        113.53,
+        1322.42,
+        -3.28
+      ],
+      "b": [
+        113.5,
+        1322.11,
+        -2.41
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "N-C5-l",
+      "to": "armplexus-l",
+      "distance": 0.86,
+      "a": [
+        19.77,
+        1426.41,
+        -26.41
+      ],
+      "b": [
+        20.33,
+        1426.91,
+        -26.83
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "N-C6-l",
+      "to": "armplexus-l",
+      "distance": 0.86,
+      "a": [
+        19.77,
+        1413.41,
+        -29.3
+      ],
+      "b": [
+        20.33,
+        1413.92,
+        -29.69
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "N-C7-l",
+      "to": "armplexus-l",
+      "distance": 0.83,
+      "a": [
+        19.77,
+        1399.41,
+        -33.5
+      ],
+      "b": [
+        20.31,
+        1399.92,
+        -33.84
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "N-C8-l",
+      "to": "armplexus-l",
+      "distance": 0.81,
+      "a": [
+        19.77,
+        1384.41,
+        -38.17
+      ],
+      "b": [
+        20.3,
+        1384.95,
+        -38.45
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "N-Th1-l",
+      "to": "armplexus-l",
+      "distance": 0.48,
+      "a": [
+        66.66,
+        1346.55,
+        -7.95
+      ],
+      "b": [
+        66.73,
+        1346.48,
+        -8.42
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "N-C3-l",
+      "to": "phrenicus-l",
+      "distance": 0.36,
+      "a": [
+        18.09,
+        1452.03,
+        -23
+      ],
+      "b": [
+        18.08,
+        1452.36,
+        -22.86
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "N-C4-l",
+      "to": "phrenicus-l",
+      "distance": 0.34,
+      "a": [
+        17.83,
+        1438.03,
+        -25.58
+      ],
+      "b": [
+        18.11,
+        1438,
+        -25.77
+      ]
+    },
+    {
+      "relation": "contributesFibersTo",
+      "from": "N-C5-l",
+      "to": "phrenicus-l",
+      "distance": 0.18,
+      "a": [
+        19.77,
+        1426.41,
+        -26.41
+      ],
+      "b": [
+        19.69,
+        1426.33,
+        -26.55
+      ]
+    },
+    {
+      "relation": "nerveRoute",
+      "from": "lumbalplexus-l",
+      "to": "femoralis-l",
+      "distance": 1.84,
+      "a": [
+        44.02,
+        901.33,
+        17.69
+      ],
+      "b": [
+        42.81,
+        901.7,
+        19.03
+      ]
+    },
+    {
+      "relation": "nerveRoute",
+      "from": "femoralis-l",
+      "to": "saphenus-l",
+      "distance": 1.56,
+      "a": [
+        73.3,
+        811.13,
+        38.81
+      ],
+      "b": [
+        71.88,
+        811.66,
+        38.44
+      ]
+    },
+    {
+      "relation": "nerveRoute",
+      "from": "sakralplexus-l",
+      "to": "ischias-l",
+      "distance": 3.68,
+      "a": [
+        58.97,
+        824.41,
+        -50.25
+      ],
+      "b": [
+        55.48,
+        823.61,
+        -51.12
+      ]
+    },
+    {
+      "relation": "nerveRoute",
+      "from": "ischias-l",
+      "to": "tibialis-l",
+      "distance": 1.33,
+      "a": [
+        74.38,
+        463.7,
+        -63.02
+      ],
+      "b": [
+        75.7,
+        463.78,
+        -63.11
+      ]
+    },
+    {
+      "relation": "nerveRoute",
+      "from": "ischias-l",
+      "to": "fibularisnerv-l",
+      "distance": 2.19,
+      "a": [
+        79.98,
+        464.09,
+        -70.27
+      ],
+      "b": [
+        78.08,
+        463.88,
+        -69.2
+      ]
+    },
+    {
+      "relation": "nerveRoute",
+      "from": "fibularisnerv-l",
+      "to": "fibularistief-l",
+      "distance": 0.63,
+      "a": [
+        119.53,
+        346.28,
+        -24.64
+      ],
+      "b": [
+        120.03,
+        346.5,
+        -24.33
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "fibularisnerv-l",
+      "to": "wade-l",
+      "distance": 1.81,
+      "a": [
+        123.3,
+        371.44,
+        -42.3
+      ],
+      "b": [
+        124.56,
+        370.88,
+        -43.47
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "medianus-l",
+      "to": "handwurzel-l",
+      "distance": 11.06,
+      "a": [
+        252.45,
+        803.72,
+        38.56
+      ],
+      "b": [
+        246.05,
+        800.55,
+        30.13
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "ulnaris-l",
+      "to": "oberarm-l",
+      "distance": 1.93,
+      "a": [
+        197.95,
+        1038.77,
+        -36.55
+      ],
+      "b": [
+        197.11,
+        1040.34,
+        -37.27
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "radialis-l",
+      "to": "oberarm-l",
+      "distance": 2.44,
+      "a": [
+        211.39,
+        1146,
+        -48
+      ],
+      "b": [
+        211.02,
+        1144.22,
+        -46.37
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "FMA72702",
+      "to": "FMA72978",
+      "distance": 0.22,
+      "a": [
+        26.33,
+        1575.06,
+        29.63
+      ],
+      "b": [
+        26.27,
+        1575.16,
+        29.81
+      ]
+    },
+    {
+      "relation": "drainsInto",
+      "from": "milzvene",
+      "to": "pfortader",
+      "distance": 4.35,
+      "a": [
+        -8.78,
+        1076.67,
+        23.66
+      ],
+      "b": [
+        -9.66,
+        1080.11,
+        26.17
+      ]
+    },
+    {
+      "relation": "drainsInto",
+      "from": "gekroesevene",
+      "to": "pfortader",
+      "distance": 0.75,
+      "a": [
+        -8.36,
+        1083.69,
+        26.16
+      ],
+      "b": [
+        -7.72,
+        1083.3,
+        26.17
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "pfortader",
+      "to": "pankreas",
+      "distance": 1.94,
+      "a": [
+        -12.83,
+        1080.63,
+        29.91
+      ],
+      "b": [
+        -14.17,
+        1079.23,
+        30.02
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "pfortader",
+      "to": "leber",
+      "distance": 0.72,
+      "a": [
+        -16.2,
+        1124.42,
+        44.81
+      ],
+      "b": [
+        -15.69,
+        1124.8,
+        45.16
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "rippenvenen",
+      "to": "azygos",
+      "distance": 0.21,
+      "a": [
+        -14.36,
+        1180.55,
+        -28.06
+      ],
+      "b": [
+        -14.31,
+        1180.55,
+        -27.86
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "rippenvenen",
+      "to": "hemiazygos",
+      "distance": 0.3,
+      "a": [
+        18.89,
+        1150.19,
+        -36.55
+      ],
+      "b": [
+        18.64,
+        1150.27,
+        -36.39
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "rippenvenen",
+      "to": "brustbein",
+      "distance": 0.67,
+      "a": [
+        20.73,
+        1227.88,
+        90.06
+      ],
+      "b": [
+        21.39,
+        1227.98,
+        90.16
+      ]
+    },
+    {
+      "relation": "drainsInto",
+      "from": "FMA4751",
+      "to": "FMA4720",
+      "distance": 0.75,
+      "a": [
+        -21.45,
+        1318.38,
+        10.34
+      ],
+      "b": [
+        -21.53,
+        1318.94,
+        9.86
+      ]
+    },
+    {
+      "relation": "drainsInto",
+      "from": "FMA4761",
+      "to": "FMA4720",
+      "distance": 0.9,
+      "a": [
+        -21.45,
+        1318.38,
+        24.86
+      ],
+      "b": [
+        -21.94,
+        1318.94,
+        24.36
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "FMA7234",
+      "to": "FMA7274",
+      "distance": 0.15,
+      "a": [
+        -4.64,
+        1246.52,
+        27.09
+      ],
+      "b": [
+        -4.72,
+        1246.56,
+        26.97
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "FMA7235",
+      "to": "FMA7274",
+      "distance": 0.06,
+      "a": [
+        19.64,
+        1215.61,
+        -8.05
+      ],
+      "b": [
+        19.67,
+        1215.56,
+        -8.03
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "FMA7246",
+      "to": "FMA7274",
+      "distance": 0.19,
+      "a": [
+        22.27,
+        1269.81,
+        33.08
+      ],
+      "b": [
+        22.11,
+        1269.78,
+        32.97
+      ]
+    },
+    {
+      "relation": "landmark",
+      "from": "FMA7246",
+      "to": "lungenarterie",
+      "distance": 0.18,
+      "a": [
+        17.95,
+        1273.69,
+        52.58
+      ],
+      "b": [
+        17.88,
+        1273.56,
+        52.69
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "level": "C1",
+      "exit": [
+        19,
+        1483,
+        -24
+      ],
+      "boneAtPoint": [
+        [
+          "hals"
+        ],
+        [
+          "hals"
+        ]
+      ]
+    },
+    {
+      "level": "C2",
+      "exit": [
+        19,
+        1468,
+        -24
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "C3",
+      "exit": [
+        19,
+        1452,
+        -24
+      ],
+      "boneAtPoint": [
+        [
+          "hals"
+        ],
+        [
+          "hals"
+        ]
+      ]
+    },
+    {
+      "level": "C4",
+      "exit": [
+        19,
+        1439,
+        -25.1
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "C5",
+      "exit": [
+        19,
+        1425,
+        -26.5
+      ],
+      "boneAtPoint": [
+        [
+          "hals"
+        ],
+        [
+          "hals"
+        ]
+      ]
+    },
+    {
+      "level": "C6",
+      "exit": [
+        19,
+        1412,
+        -29.4
+      ],
+      "boneAtPoint": [
+        [
+          "hals"
+        ],
+        []
+      ]
+    },
+    {
+      "level": "C7",
+      "exit": [
+        19,
+        1398,
+        -33.6
+      ],
+      "boneAtPoint": [
+        [
+          "hals"
+        ],
+        [
+          "hals"
+        ]
+      ]
+    },
+    {
+      "level": "C8",
+      "exit": [
+        19,
+        1383,
+        -38.27
+      ],
+      "boneAtPoint": [
+        [
+          "brustwirbel"
+        ],
+        [
+          "brustwirbel"
+        ]
+      ]
+    },
+    {
+      "level": "Th1",
+      "exit": [
+        23,
+        1364,
+        -44.45
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "Th2",
+      "exit": [
+        23,
+        1343,
+        -50.75
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "Th3",
+      "exit": [
+        23,
+        1320,
+        -56.5
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "Th4",
+      "exit": [
+        23,
+        1296,
+        -60.68
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "Th5",
+      "exit": [
+        23,
+        1269,
+        -63.92
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "Th6",
+      "exit": [
+        23,
+        1241,
+        -63.48
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "Th7",
+      "exit": [
+        23,
+        1214,
+        -61.32
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "Th8",
+      "exit": [
+        23,
+        1188,
+        -55.72
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "Th9",
+      "exit": [
+        23,
+        1161,
+        -49.24
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "Th10",
+      "exit": [
+        23,
+        1134,
+        -42.24
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "Th11",
+      "exit": [
+        23,
+        1106,
+        -35.1
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "Th12",
+      "exit": [
+        23,
+        1076,
+        -28.35
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "L1",
+      "exit": [
+        23,
+        1044,
+        -22.32
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "L2",
+      "exit": [
+        23,
+        1014,
+        -17.7
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "L3",
+      "exit": [
+        23,
+        984,
+        -16.2
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "L4",
+      "exit": [
+        23,
+        953,
+        -24.1
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "L5",
+      "exit": [
+        23,
+        918,
+        -39
+      ],
+      "boneAtPoint": [
+        [
+          "kreuzbein"
+        ],
+        [
+          "kreuzbein"
+        ]
+      ]
+    },
+    {
+      "level": "S1",
+      "exit": [
+        18,
+        892,
+        -50.57
+      ],
+      "boneAtPoint": [
+        [
+          "kreuzbein"
+        ],
+        [
+          "kreuzbein"
+        ]
+      ]
+    },
+    {
+      "level": "S2",
+      "exit": [
+        18,
+        866,
+        -60.48
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "S3",
+      "exit": [
+        18,
+        842,
+        -63.74
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "S4",
+      "exit": [
+        18,
+        820,
+        -65.65
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "S5",
+      "exit": [
+        11,
+        802,
+        -61.76
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    },
+    {
+      "level": "Co1",
+      "exit": [
+        11,
+        785,
+        -56.61
+      ],
+      "boneAtPoint": [
+        [],
+        []
+      ]
+    }
+  ],
+  "cord": [
+    {
+      "y": 1485,
+      "z": -30,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1480,
+      "z": -30,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1475,
+      "z": -30,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1470,
+      "z": -30,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1465,
+      "z": -30,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1460,
+      "z": -30,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1455,
+      "z": -30,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1450,
+      "z": -30,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1445,
+      "z": -30.5,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1440,
+      "z": -31,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1435,
+      "z": -31.5,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1430,
+      "z": -32,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1425,
+      "z": -32.5,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1420,
+      "z": -33,
+      "boneAtCenter": [
+        "hals"
+      ]
+    },
+    {
+      "y": 1415,
+      "z": -34.5,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1410,
+      "z": -36,
+      "boneAtCenter": [
+        "hals"
+      ]
+    },
+    {
+      "y": 1405,
+      "z": -37.5,
+      "boneAtCenter": [
+        "hals"
+      ]
+    },
+    {
+      "y": 1400,
+      "z": -39,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1395,
+      "z": -40.5,
+      "boneAtCenter": [
+        "hals"
+      ]
+    },
+    {
+      "y": 1390,
+      "z": -42,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1385,
+      "z": -43.62,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1380,
+      "z": -45.25,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1375,
+      "z": -46.87,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1370,
+      "z": -48.5,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1365,
+      "z": -50.12,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1360,
+      "z": -51.75,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1355,
+      "z": -53.37,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1350,
+      "z": -55,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1345,
+      "z": -56.25,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1340,
+      "z": -57.5,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1335,
+      "z": -58.75,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1330,
+      "z": -60,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1325,
+      "z": -61.25,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1320,
+      "z": -62.5,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1315,
+      "z": -63.75,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1310,
+      "z": -65,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1305,
+      "z": -65.6,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1300,
+      "z": -66.2,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1295,
+      "z": -66.8,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1290,
+      "z": -67.4,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1285,
+      "z": -68,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1280,
+      "z": -68.6,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1275,
+      "z": -69.2,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1270,
+      "z": -69.8,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1265,
+      "z": -70.4,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1260,
+      "z": -71,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1255,
+      "z": -70.6,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1250,
+      "z": -70.2,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1245,
+      "z": -69.8,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1240,
+      "z": -69.4,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1235,
+      "z": -69,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1230,
+      "z": -68.6,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1225,
+      "z": -68.2,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1220,
+      "z": -67.8,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1215,
+      "z": -67.4,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1210,
+      "z": -67,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1205,
+      "z": -65.8,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1200,
+      "z": -64.6,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1195,
+      "z": -63.4,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1190,
+      "z": -62.2,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1185,
+      "z": -61,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1180,
+      "z": -59.8,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1175,
+      "z": -58.6,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1170,
+      "z": -57.4,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1165,
+      "z": -56.2,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1160,
+      "z": -55,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1155,
+      "z": -53.7,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1150,
+      "z": -52.4,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1145,
+      "z": -51.1,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1140,
+      "z": -49.8,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1135,
+      "z": -48.5,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1130,
+      "z": -47.2,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1125,
+      "z": -45.9,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1120,
+      "z": -44.6,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1115,
+      "z": -43.3,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1110,
+      "z": -42,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1105,
+      "z": -40.87,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1100,
+      "z": -39.75,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1095,
+      "z": -38.62,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1090,
+      "z": -37.5,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1085,
+      "z": -36.37,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1080,
+      "z": -35.25,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1075,
+      "z": -34.12,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1070,
+      "z": -33,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1065,
+      "z": -32.1,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1060,
+      "z": -31.2,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1055,
+      "z": -30.3,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1050,
+      "z": -29.4,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1045,
+      "z": -28.5,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1040,
+      "z": -27.6,
+      "boneAtCenter": []
+    },
+    {
+      "y": 1035,
+      "z": -26.7,
+      "boneAtCenter": []
+    }
+  ],
+  "midline": [
+    820,
+    821,
+    822,
+    823,
+    824,
+    825,
+    826,
+    827,
+    828,
+    829,
+    830,
+    831,
+    832,
+    833,
+    834,
+    835,
+    836,
+    837,
+    838,
+    839,
+    840,
+    841,
+    842,
+    843,
+    844,
+    845,
+    846,
+    847,
+    848,
+    849,
+    850,
+    851,
+    852,
+    853,
+    854,
+    855,
+    856,
+    857,
+    858,
+    859,
+    860,
+    861,
+    862,
+    863,
+    864,
+    865,
+    866,
+    867,
+    868,
+    869,
+    870,
+    871,
+    872,
+    873,
+    874,
+    875,
+    876,
+    877,
+    878,
+    879,
+    880,
+    881,
+    882,
+    883,
+    884,
+    885,
+    886,
+    887,
+    888,
+    889,
+    890,
+    891,
+    892,
+    893,
+    894,
+    895,
+    896,
+    897,
+    898,
+    899,
+    900,
+    901,
+    902,
+    903,
+    904,
+    905,
+    906,
+    907,
+    908,
+    909,
+    910,
+    911,
+    912,
+    913,
+    914,
+    915,
+    916,
+    917,
+    918,
+    919,
+    920,
+    921,
+    922,
+    923,
+    924,
+    925,
+    926,
+    927,
+    928,
+    929,
+    930,
+    931,
+    932,
+    933,
+    934,
+    935,
+    936,
+    937,
+    938,
+    939,
+    940,
+    941,
+    942,
+    943,
+    944,
+    945,
+    946,
+    947,
+    948,
+    949,
+    950,
+    951,
+    952,
+    953,
+    954,
+    955,
+    956,
+    957,
+    958,
+    959,
+    960,
+    961,
+    962,
+    963,
+    964,
+    965,
+    966,
+    967,
+    968,
+    969,
+    970,
+    971,
+    972,
+    973,
+    974,
+    975,
+    976,
+    977,
+    978,
+    979,
+    980,
+    981,
+    982,
+    983,
+    984,
+    985,
+    986,
+    987,
+    988,
+    989,
+    990,
+    991,
+    992,
+    993,
+    994,
+    995,
+    996,
+    997,
+    998,
+    999,
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1037,
+    1038,
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044,
+    1045,
+    1046,
+    1047,
+    1048,
+    1049,
+    1050,
+    1051,
+    1052,
+    1053,
+    1054,
+    1055,
+    1056,
+    1057,
+    1058,
+    1059,
+    1060,
+    1061,
+    1062,
+    1063,
+    1064,
+    1065,
+    1066,
+    1067,
+    1068,
+    1069,
+    1070,
+    1071,
+    1072,
+    1073,
+    1074,
+    1075,
+    1076,
+    1077,
+    1078,
+    1079,
+    1080,
+    1081,
+    1082,
+    1083,
+    1084,
+    1085,
+    1086,
+    1087,
+    1088,
+    1089,
+    1090,
+    1091,
+    1092,
+    1093,
+    1094,
+    1095,
+    1096,
+    1097,
+    1098,
+    1099,
+    1100,
+    1101,
+    1102,
+    1103,
+    1104,
+    1105,
+    1106,
+    1107,
+    1108,
+    1109,
+    1110,
+    1111,
+    1112,
+    1113,
+    1114,
+    1115,
+    1116,
+    1117,
+    1118,
+    1119,
+    1120,
+    1121,
+    1122,
+    1123,
+    1124,
+    1125,
+    1126,
+    1127,
+    1128,
+    1129,
+    1130,
+    1131,
+    1132,
+    1133,
+    1134,
+    1135,
+    1136,
+    1137,
+    1138,
+    1139,
+    1140,
+    1141,
+    1142,
+    1143,
+    1144,
+    1145,
+    1146,
+    1147,
+    1148,
+    1149,
+    1150,
+    1151,
+    1152,
+    1153,
+    1154,
+    1155,
+    1156,
+    1157,
+    1158,
+    1159,
+    1160,
+    1161,
+    1162,
+    1163,
+    1164,
+    1165,
+    1166,
+    1167,
+    1168,
+    1169
+  ],
+  "regions": {
+    "niere-r": {
+      "min": [
+        -95.45,
+        999.73,
+        -55.08
+      ],
+      "max": [
+        -35.7,
+        1101.77,
+        -2.19
+      ],
+      "center": [
+        -65.58,
+        1050.75,
+        -28.63
+      ]
+    },
+    "niere-l": {
+      "min": [
+        24.61,
+        1014.84,
+        -47.5
+      ],
+      "max": [
+        85.08,
+        1117.56,
+        -3.58
+      ],
+      "center": [
+        54.84,
+        1066.2,
+        -25.54
+      ]
+    },
+    "magen": {
+      "min": [
+        -27.53,
+        1061.95,
+        -19.47
+      ],
+      "max": [
+        114.19,
+        1181.83,
+        95.28
+      ],
+      "center": [
+        43.33,
+        1121.89,
+        37.91
+      ]
+    },
+    "pankreas": {
+      "min": [
+        -52.34,
+        1021.73,
+        10.05
+      ],
+      "max": [
+        60.08,
+        1093.98,
+        48.58
+      ],
+      "center": [
+        3.87,
+        1057.86,
+        29.31
+      ]
+    },
+    "leber": {
+      "min": [
+        -117.7,
+        1030.39,
+        -57.56
+      ],
+      "max": [
+        80.97,
+        1204.31,
+        92.17
+      ],
+      "center": [
+        -18.37,
+        1117.35,
+        17.3
+      ]
+    },
+    "FMA72701": {
+      "min": [
+        -59,
+        1553.55,
+        -1
+      ],
+      "max": [
+        -26,
+        1611.06,
+        58.95
+      ],
+      "center": [
+        -42.5,
+        1582.3,
+        28.98
+      ]
+    },
+    "FMA72702": {
+      "min": [
+        24.42,
+        1553.59,
+        -0.86
+      ],
+      "max": [
+        57.72,
+        1611.02,
+        58.84
+      ],
+      "center": [
+        41.07,
+        1582.3,
+        28.99
+      ]
+    },
+    "FMA72977": {
+      "min": [
+        -43.12,
+        1552.83,
+        -18.86
+      ],
+      "max": [
+        -24.83,
+        1585.42,
+        29.97
+      ],
+      "center": [
+        -33.98,
+        1569.13,
+        5.55
+      ]
+    },
+    "FMA72978": {
+      "min": [
+        23.52,
+        1552.75,
+        -18.86
+      ],
+      "max": [
+        41.73,
+        1585.39,
+        29.97
+      ],
+      "center": [
+        32.63,
+        1569.07,
+        5.55
+      ]
+    },
+    "FMA7235": {
+      "min": [
+        13.56,
+        1209.84,
+        -14.64
+      ],
+      "max": [
+        62.88,
+        1241.81,
+        23.22
+      ],
+      "center": [
+        38.22,
+        1225.83,
+        4.29
+      ]
+    },
+    "FMA7246": {
+      "min": [
+        8.73,
+        1254.98,
+        27.58
+      ],
+      "max": [
+        40.98,
+        1275.44,
+        59.63
+      ],
+      "center": [
+        24.86,
+        1265.21,
+        43.6
+      ]
+    },
+    "FMA3736": {
+      "min": [
+        -8.06,
+        1251.92,
+        5.52
+      ],
+      "max": [
+        26.56,
+        1302.91,
+        39.39
+      ],
+      "center": [
+        9.25,
+        1277.41,
+        22.45
+      ]
+    },
+    "rueckenmark": {
+      "min": [
+        -7.41,
+        1031.78,
+        -77.61
+      ],
+      "max": [
+        6.67,
+        1486,
+        -22.59
+      ],
+      "center": [
+        -0.37,
+        1258.89,
+        -50.1
+      ]
+    },
+    "FMA13900": {
+      "min": [
+        -17.05,
+        1377.28,
+        -29.61
+      ],
+      "max": [
+        13.02,
+        1389.2,
+        -12.39
+      ],
+      "center": [
+        -2.02,
+        1383.24,
+        -21
+      ]
+    },
+    "rippenvenen": {
+      "min": [
+        -132.36,
+        1026.45,
+        -90.97
+      ],
+      "max": [
+        132.31,
+        1367.98,
+        103.8
+      ],
+      "center": [
+        -0.02,
+        1197.22,
+        6.41
+      ]
+    },
+    "bronchien": {
+      "min": [
+        -120.37,
+        1125.14,
+        -75.47
+      ],
+      "max": [
+        123.34,
+        1369.83,
+        80.66
+      ],
+      "center": [
+        1.48,
+        1247.48,
+        2.59
+      ]
+    },
+    "kreuzbein": {
+      "min": [
+        -60.05,
+        790.8,
+        -94
+      ],
+      "max": [
+        62.09,
+        935.88,
+        -5.48
+      ],
+      "center": [
+        1.02,
+        863.34,
+        -49.74
+      ]
+    },
+    "FMA78454": {
+      "min": [
+        -4.3,
+        1545.28,
+        -24.16
+      ],
+      "max": [
+        2.97,
+        1567.08,
+        13.69
+      ],
+      "center": [
+        -0.66,
+        1556.18,
+        -5.23
+      ]
+    },
+    "FMA4761": {
+      "min": [
+        -23.83,
+        1307.13,
+        10.48
+      ],
+      "max": [
+        28.03,
+        1359.23,
+        32.27
+      ],
+      "center": [
+        2.1,
+        1333.18,
+        21.38
+      ]
+    },
+    "FMA4720": {
+      "min": [
+        -26.7,
+        1285.09,
+        3.52
+      ],
+      "max": [
+        -4.09,
+        1320.16,
+        27.22
+      ],
+      "center": [
+        -15.4,
+        1302.63,
+        15.37
+      ]
+    },
+    "FMA10951": {
+      "min": [
+        -26.72,
+        960.98,
+        3.47
+      ],
+      "max": [
+        -3.16,
+        1200.84,
+        33.41
+      ],
+      "center": [
+        -14.94,
+        1080.91,
+        18.44
+      ]
+    },
+    "FMA12519": {
+      "min": [
+        -42.27,
+        1471.19,
+        -46.77
+      ],
+      "max": [
+        41.7,
+        1490.48,
+        0.88
+      ],
+      "center": [
+        -0.28,
+        1480.84,
+        -22.95
+      ]
+    },
+    "FMA12525": {
+      "min": [
+        -34.94,
+        1379.73,
+        -77.11
+      ],
+      "max": [
+        31.25,
+        1406.69,
+        -8.83
+      ],
+      "center": [
+        -1.84,
+        1393.21,
+        -42.97
+      ]
+    },
+    "FMA9165": {
+      "min": [
+        -38.11,
+        1364.31,
+        -82.91
+      ],
+      "max": [
+        33.19,
+        1394.11,
+        -13.05
+      ],
+      "center": [
+        -2.46,
+        1379.21,
+        -47.98
+      ]
+    },
+    "FMA16033": {
+      "min": [
+        -21.48,
+        1044.78,
+        -25.23
+      ],
+      "max": [
+        20.38,
+        1059.95,
+        11.7
+      ],
+      "center": [
+        -0.55,
+        1052.37,
+        -6.77
+      ]
+    }
+  },
+  "breathing": [
+    {
+      "t": 0,
+      "objects": {
+        "lunge-r": {
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "min": [
+            -128.05,
+            1118.05,
+            -83.56
+          ],
+          "max": [
+            -1.58,
+            1372.38,
+            97.44
+          ]
+        },
+        "lunge-l": {
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "min": [
+            5.34,
+            1114.66,
+            -82.67
+          ],
+          "max": [
+            125.31,
+            1373.47,
+            96.7
+          ]
+        },
+        "zwerchfell": {
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "min": [
+            -122.66,
+            992.97,
+            -67.17
+          ],
+          "max": [
+            120.64,
+            1209.17,
+            96.97
+          ]
+        },
+        "bronchien": {
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "min": [
+            -120.37,
+            1125.14,
+            -75.47
+          ],
+          "max": [
+            123.34,
+            1369.83,
+            80.66
+          ]
+        },
+        "luftroehre": {
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "min": [
+            -13.47,
+            1299.16,
+            -22.75
+          ],
+          "max": [
+            12.3,
+            1416.53,
+            19.05
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.25,
+      "objects": {
+        "lunge-r": {
+          "scale": [
+            1.02,
+            1.045,
+            1.0275
+          ],
+          "translation": [
+            0,
+            -61.7399999999999,
+            0
+          ],
+          "min": [
+            -130.61,
+            1106.62,
+            -85.86
+          ],
+          "max": [
+            -1.61,
+            1372.39,
+            100.12
+          ]
+        },
+        "lunge-l": {
+          "scale": [
+            1.02,
+            1.045,
+            1.0275
+          ],
+          "translation": [
+            0,
+            -61.7399999999999,
+            0
+          ],
+          "min": [
+            5.45,
+            1103.08,
+            -84.95
+          ],
+          "max": [
+            127.82,
+            1373.53,
+            99.36
+          ]
+        },
+        "zwerchfell": {
+          "scale": [
+            1.012,
+            0.9425,
+            1.015
+          ],
+          "translation": [
+            0,
+            57.49999999999999,
+            0
+          ],
+          "min": [
+            -124.13,
+            993.37,
+            -68.18
+          ],
+          "max": [
+            122.09,
+            1197.14,
+            98.42
+          ]
+        },
+        "bronchien": {
+          "scale": [
+            1.02,
+            1.045,
+            1.0275
+          ],
+          "translation": [
+            0,
+            -61.7399999999999,
+            0
+          ],
+          "min": [
+            -122.78,
+            1114.03,
+            -77.54
+          ],
+          "max": [
+            125.81,
+            1369.73,
+            82.87
+          ]
+        },
+        "luftroehre": {
+          "scale": [
+            1,
+            1.0275,
+            1
+          ],
+          "translation": [
+            0,
+            -38.967500000000115,
+            0
+          ],
+          "min": [
+            -13.47,
+            1295.92,
+            -22.75
+          ],
+          "max": [
+            12.3,
+            1416.52,
+            19.05
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.5,
+      "objects": {
+        "lunge-r": {
+          "scale": [
+            1.04,
+            1.09,
+            1.055
+          ],
+          "translation": [
+            0,
+            -123.4800000000001,
+            0
+          ],
+          "min": [
+            -133.17,
+            1095.19,
+            -88.16
+          ],
+          "max": [
+            -1.64,
+            1372.41,
+            102.8
+          ]
+        },
+        "lunge-l": {
+          "scale": [
+            1.04,
+            1.09,
+            1.055
+          ],
+          "translation": [
+            0,
+            -123.4800000000001,
+            0
+          ],
+          "min": [
+            5.56,
+            1091.5,
+            -87.22
+          ],
+          "max": [
+            130.33,
+            1373.6,
+            102.02
+          ]
+        },
+        "zwerchfell": {
+          "scale": [
+            1.024,
+            0.885,
+            1.03
+          ],
+          "translation": [
+            0,
+            114.99999999999999,
+            0
+          ],
+          "min": [
+            -125.6,
+            993.78,
+            -69.19
+          ],
+          "max": [
+            123.54,
+            1185.12,
+            99.88
+          ]
+        },
+        "bronchien": {
+          "scale": [
+            1.04,
+            1.09,
+            1.055
+          ],
+          "translation": [
+            0,
+            -123.4800000000001,
+            0
+          ],
+          "min": [
+            -125.19,
+            1102.92,
+            -79.62
+          ],
+          "max": [
+            128.28,
+            1369.63,
+            85.09
+          ]
+        },
+        "luftroehre": {
+          "scale": [
+            1,
+            1.055,
+            1
+          ],
+          "translation": [
+            0,
+            -77.93499999999992,
+            0
+          ],
+          "min": [
+            -13.47,
+            1292.67,
+            -22.75
+          ],
+          "max": [
+            12.3,
+            1416.51,
+            19.05
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.75,
+      "objects": {
+        "lunge-r": {
+          "scale": [
+            1.02,
+            1.045,
+            1.0275
+          ],
+          "translation": [
+            0,
+            -61.7399999999999,
+            0
+          ],
+          "min": [
+            -130.61,
+            1106.62,
+            -85.86
+          ],
+          "max": [
+            -1.61,
+            1372.39,
+            100.12
+          ]
+        },
+        "lunge-l": {
+          "scale": [
+            1.02,
+            1.045,
+            1.0275
+          ],
+          "translation": [
+            0,
+            -61.7399999999999,
+            0
+          ],
+          "min": [
+            5.45,
+            1103.08,
+            -84.95
+          ],
+          "max": [
+            127.82,
+            1373.53,
+            99.36
+          ]
+        },
+        "zwerchfell": {
+          "scale": [
+            1.012,
+            0.9425,
+            1.015
+          ],
+          "translation": [
+            0,
+            57.49999999999999,
+            0
+          ],
+          "min": [
+            -124.13,
+            993.37,
+            -68.18
+          ],
+          "max": [
+            122.09,
+            1197.14,
+            98.42
+          ]
+        },
+        "bronchien": {
+          "scale": [
+            1.02,
+            1.045,
+            1.0275
+          ],
+          "translation": [
+            0,
+            -61.7399999999999,
+            0
+          ],
+          "min": [
+            -122.78,
+            1114.03,
+            -77.54
+          ],
+          "max": [
+            125.81,
+            1369.73,
+            82.87
+          ]
+        },
+        "luftroehre": {
+          "scale": [
+            1,
+            1.0275,
+            1
+          ],
+          "translation": [
+            0,
+            -38.967500000000115,
+            0
+          ],
+          "min": [
+            -13.47,
+            1295.92,
+            -22.75
+          ],
+          "max": [
+            12.3,
+            1416.52,
+            19.05
+          ]
+        }
+      }
+    },
+    {
+      "t": 1,
+      "objects": {
+        "lunge-r": {
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "min": [
+            -128.05,
+            1118.05,
+            -83.56
+          ],
+          "max": [
+            -1.58,
+            1372.38,
+            97.44
+          ]
+        },
+        "lunge-l": {
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "min": [
+            5.34,
+            1114.66,
+            -82.67
+          ],
+          "max": [
+            125.31,
+            1373.47,
+            96.7
+          ]
+        },
+        "zwerchfell": {
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "min": [
+            -122.66,
+            992.97,
+            -67.17
+          ],
+          "max": [
+            120.64,
+            1209.17,
+            96.97
+          ]
+        },
+        "bronchien": {
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "min": [
+            -120.37,
+            1125.14,
+            -75.47
+          ],
+          "max": [
+            123.34,
+            1369.83,
+            80.66
+          ]
+        },
+        "luftroehre": {
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "min": [
+            -13.47,
+            1299.16,
+            -22.75
+          ],
+          "max": [
+            12.3,
+            1416.53,
+            19.05
+          ]
+        }
+      }
+    }
+  ],
+  "candidate": [
+    {
+      "id": "FJ2426",
+      "toRoot": {
+        "distance": 1.25,
+        "a": [
+          23.71,
+          1262.84,
+          8.52
+        ],
+        "b": [
+          22.84,
+          1263.5,
+          9.13
+        ]
+      },
+      "toPulmonary": {
+        "distance": 1.34,
+        "a": [
+          27.9,
+          1264.98,
+          26.7
+        ],
+        "b": [
+          27.64,
+          1264.78,
+          28
+        ]
+      }
+    },
+    {
+      "id": "FJ2431",
+      "toRoot": {
+        "distance": 0.75,
+        "a": [
+          19.51,
+          1260.18,
+          6.15
+        ],
+        "b": [
+          19.08,
+          1260.8,
+          6.11
+        ]
+      },
+      "toPulmonary": {
+        "distance": 12.55,
+        "a": [
+          17.4,
+          1264.13,
+          19.67
+        ],
+        "b": [
+          25.28,
+          1266.27,
+          29.2
+        ]
+      }
+    },
+    {
+      "id": "FJ2435",
+      "toRoot": {
+        "distance": 0.59,
+        "a": [
+          16.05,
+          1264.88,
+          33.13
+        ],
+        "b": [
+          16,
+          1264.34,
+          32.91
+        ]
+      },
+      "toPulmonary": {
+        "distance": 0.23,
+        "a": [
+          24.6,
+          1265.64,
+          30.39
+        ],
+        "b": [
+          24.38,
+          1265.63,
+          30.31
+        ]
+      }
+    }
+  ],
+  "thorax": [
+    {
+      "side": -1,
+      "samples": [
+        {
+          "y": 1320,
+          "depth": {
+            "bronchien": [
+              -63.95,
+              -52.55,
+              -11.25
+            ],
+            "lungenarterie": [
+              -62.78,
+              -51.41,
+              -4.78
+            ],
+            "lungenvene": [
+              -39.23,
+              -5.97,
+              8.83
+            ],
+            "phrenicus-r": [
+              32.19,
+              35.16,
+              38.34
+            ],
+            "vagus-r": [
+              2.88,
+              8.05,
+              16.36
+            ]
+          }
+        },
+        {
+          "y": 1300,
+          "depth": {
+            "bronchien": [
+              -51.91,
+              -10.61,
+              44.75
+            ],
+            "lungenarterie": [
+              -47.2,
+              2.89,
+              45.41
+            ],
+            "lungenvene": [
+              -17.36,
+              0.81,
+              20
+            ],
+            "phrenicus-r": [
+              41.47,
+              45.08,
+              48.34
+            ],
+            "vagus-r": [
+              -6.41,
+              22.34,
+              27.06
+            ]
+          }
+        },
+        {
+          "y": 1280,
+          "depth": {
+            "bronchien": [
+              -72.42,
+              -12.61,
+              53.25
+            ],
+            "lungenarterie": [
+              -67.47,
+              -10.02,
+              55.77
+            ],
+            "lungenvene": [
+              -49.45,
+              2.56,
+              34.88
+            ],
+            "phrenicus-r": [
+              51.86,
+              54.81,
+              58.02
+            ],
+            "vagus-r": [
+              -11.48,
+              -6.86,
+              31.05
+            ]
+          }
+        },
+        {
+          "y": 1260,
+          "depth": {
+            "bronchien": [
+              -67.25,
+              -31.86,
+              55.53
+            ],
+            "lungenarterie": [
+              -67.02,
+              -29.52,
+              10.92
+            ],
+            "lungenvene": [
+              -77.45,
+              -70.47,
+              2.06
+            ],
+            "phrenicus-r": [
+              58.06,
+              60.67,
+              62.58
+            ],
+            "vagus-r": [
+              -15.42,
+              -13.03,
+              -10.64
+            ]
+          }
+        },
+        {
+          "y": 1240,
+          "depth": {
+            "bronchien": [
+              -71.05,
+              -27.36,
+              22.75
+            ],
+            "lungenarterie": [
+              -75.58,
+              -24.7,
+              67.67
+            ],
+            "lungenvene": [
+              -57.03,
+              -36.92,
+              4.73
+            ],
+            "phrenicus-r": [
+              59.73,
+              61.55,
+              63.42
+            ],
+            "vagus-r": [
+              -15.94,
+              -13.55,
+              -11.47
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "side": 1,
+      "samples": [
+        {
+          "y": 1320,
+          "depth": {
+            "bronchien": [
+              -30.05,
+              -16.2,
+              47.72
+            ],
+            "lungenarterie": [
+              -45.11,
+              -31.83,
+              -8.34
+            ],
+            "lungenvene": [
+              -12.78,
+              -2.83,
+              31
+            ],
+            "phrenicus-l": [
+              32.06,
+              35.5,
+              38.23
+            ],
+            "vagus-l": [
+              2.88,
+              7.81,
+              16.44
+            ]
+          }
+        },
+        {
+          "y": 1300,
+          "depth": {
+            "bronchien": [
+              -26.98,
+              -15.95,
+              46.17
+            ],
+            "lungenarterie": [
+              -61.92,
+              -13.61,
+              47.09
+            ],
+            "lungenvene": [
+              -11.8,
+              -4.42,
+              0.09
+            ],
+            "phrenicus-l": [
+              41.38,
+              45,
+              48.27
+            ],
+            "vagus-l": [
+              -6.41,
+              22.11,
+              27.16
+            ]
+          }
+        },
+        {
+          "y": 1280,
+          "depth": {
+            "bronchien": [
+              -67.06,
+              -13.83,
+              45.55
+            ],
+            "lungenarterie": [
+              -61.14,
+              -7.61,
+              57.3
+            ],
+            "lungenvene": [
+              -6.73,
+              -2.37,
+              1.91
+            ],
+            "phrenicus-l": [
+              51.8,
+              55,
+              57.95
+            ],
+            "vagus-l": [
+              -11.48,
+              -6.86,
+              31.16
+            ]
+          }
+        },
+        {
+          "y": 1260,
+          "depth": {
+            "bronchien": [
+              -66.28,
+              -26.67,
+              56.64
+            ],
+            "lungenarterie": [
+              -56.2,
+              -40.02,
+              58.98
+            ],
+            "lungenvene": [
+              -17.92,
+              -9.7,
+              5.25
+            ],
+            "phrenicus-l": [
+              58,
+              60.42,
+              62.52
+            ],
+            "vagus-l": [
+              -15.42,
+              -13.03,
+              -10.64
+            ]
+          }
+        },
+        {
+          "y": 1240,
+          "depth": {
+            "bronchien": [
+              -63.98,
+              -39.05,
+              69.63
+            ],
+            "lungenarterie": [
+              -49.91,
+              -37.91,
+              69.52
+            ],
+            "lungenvene": [
+              -73.06,
+              -53.44,
+              62.84
+            ],
+            "phrenicus-l": [
+              59.67,
+              61.8,
+              63.38
+            ],
+            "vagus-l": [
+              -15.94,
+              -13.55,
+              -11.47
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

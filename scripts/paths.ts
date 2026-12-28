@@ -6,7 +6,7 @@ import { levels } from '../src/model/nerves.ts';
 // the subject's left. Bilateral routes share control points. Calibres
 // are exaggerated so that a branch remains visible at whole-body scale.
 type Path = { radius: number; points: Vector[]; end: number };
-const paths = new Map<string, Path[]>();
+export const paths = new Map<string, Path[]>();
 function line(key: string, radius: number, points: Vector[], end = 0.76) {
   if (!paths.has(key)) paths.set(key, []);
   paths.get(key)!.push({ radius, points, end });
@@ -25,17 +25,20 @@ function bulb(key: string, [x, y, z]: Vector, r: number) {
 }
 const spine: Vector[] = [
   [0, 1486, -30],
-  [0, 1450, -30],
-  [0, 1420, -33],
-  [0, 1390, -42],
+  [0, 1460, -26],
+  [0, 1450, -27],
+  [0, 1420, -25],
+  [0, 1410, -27],
+  [0, 1400, -33],
+  [0, 1390, -37],
   [0, 1350, -55],
   [0, 1310, -65],
   [0, 1260, -71],
   [0, 1210, -67],
-  [0, 1160, -55],
-  [0, 1110, -42],
-  [0, 1070, -33],
-  [0, 1020, -24],
+  [0, 1160, -62],
+  [0, 1110, -49],
+  [0, 1070, -39],
+  [0, 1020, -30],
   [0, 980, -22],
   [0, 940, -34],
   [0, 904, -52],
@@ -43,41 +46,62 @@ const spine: Vector[] = [
   [0, 816, -72],
   [0, 783, -62],
 ];
-function canal(y: number) {
+export function canal(y: number) {
   const i = spine.findIndex((p) => p[1] <= y);
   if (i < 1) return spine[i < 0 ? spine.length - 1 : 0][2];
   const a = spine[i - 1],
     b = spine[i];
   return a[2] + ((b[2] - a[2]) * (y - a[1])) / (b[1] - a[1]);
 }
-line('rueckenmark', 7.4, spine.slice(0, 11), 0.84);
 line(
   'rueckenmark',
-  6.3,
+  6.6,
+  spine.filter((p) => p[1] >= 1070),
+  0.84,
+);
+line(
+  'rueckenmark',
+  5.55,
   [
-    [0, 1070, -33],
-    [0, 1047, canal(1047)],
-    [0, 1032, canal(1032)],
+    [0, 1070, -39],
+    [0, 1059, canal(1059)],
+    [0, 1049, canal(1049)],
   ],
   0.2,
 );
 
 // Superoinferior levels follow the atlas vertebrae. Lower roots travel
 // together below the spinal cord before reaching their respective exits.
-const exits = [
-  1483, 1468, 1452, 1439, 1425, 1412, 1398, 1383, 1364, 1343, 1320, 1296, 1269, 1241, 1214, 1188, 1161, 1134,
-  1106, 1076, 1044, 1014, 984, 953, 918, 892, 866, 842, 820, 802, 785,
-];
-const roots: Record<string, Vector> = {};
+import { exits } from '../src/model/levels.ts';
+export const roots: Record<string, Vector> = {};
 let levelIndex = 0;
 for (const [prefix, count] of levels) {
   for (let n = 1; n <= count; n++) {
     const name = prefix + n;
     const i = levelIndex++,
       y = exits[i];
-    const start = i < 19 ? Math.min(1485, y + 5 + i * 2.7) : 1141 - (i - 19) * 9.4;
+    const start = i < 19 ? Math.min(1485, y + 5 + i * 2.7) : 1141 - (i - 19) * 8.1;
     const x = i < 8 ? 19 : i < 25 ? 23 : i < 29 ? 18 : 11;
-    const exit: Vector = [x, y, canal(y) + 6];
+    // Paired exit landmarks in the atlas. Spinal level is explicit, never
+    // inferred from the nearest vertebral centroid.
+    const offsets: Record<string, [number, number]> = {
+      C1: [16, -30],
+      C2: [20, -27],
+      C3: [18, -14],
+      C4: [20, -13],
+      C5: [20, -30],
+      C6: [18, -16],
+      C7: [18, -21],
+      C8: [20, -26],
+      Th1: [24, -38],
+      L5: [22, -24],
+      S1: [22, -35],
+      S2: [17, -55],
+      S3: [15, -58],
+      S4: [13, -64],
+    };
+    const [ex, ez] = offsets[name] ?? [x, canal(y) + 6];
+    const exit: Vector = [ex, y, ez];
     roots[name] = exit;
     for (const dir of [-1, 1]) {
       const root: Vector[] = [[4.1, start, canal(start) + dir * 3.1]];
@@ -89,7 +113,7 @@ for (const [prefix, count] of levels) {
       }
       line(name, 1.35, [...root, exit], 1);
     }
-    bulb(name, [x - 4, y + 1, canal(y) + 4], 2.65);
+
     line(
       name,
       1.6,
@@ -243,9 +267,9 @@ line(
     [26, 1483, -7],
     [26, 1437, 1],
     [25, 1372, 5],
-    [34, 1324, 7],
-    [37, 1286, -7],
-    [23, 1240, -14],
+    [29, 1324, -30],
+    [31, 1286, -45],
+    [24, 1240, -43],
     [12, 1182, 3],
     [13, 1114, 26],
     [26, 1082, 48],
@@ -253,13 +277,13 @@ line(
   0.65,
 );
 line('vagus', 1.45, [
-  [34, 1324, 7],
+  [29, 1324, -30],
   [22, 1302, 24],
   [12, 1279, 32],
 ]);
 line('vagus', 1.35, [
-  [37, 1286, -7],
-  [53, 1280, -6],
+  [31, 1286, -45],
+  [46, 1280, -37],
   [78, 1262, -21],
 ]);
 for (const i of [1, 2, 3])
@@ -274,7 +298,7 @@ for (const i of [3, 4, 5]) line('phrenicus', 1.5, [roots['C' + i], [26, 1422, -9
 line('phrenicus', 2.1, [
   [29, 1394, 3],
   [34, 1355, 23],
-  [48, 1317, 37],
+  [48, 1317, 46],
   [59, 1271, 58],
   [67, 1215, 60],
   [76, 1150, 38],
@@ -614,17 +638,23 @@ line('tibialis', 2.1, [
 
 // Separate schematic segments span gaps at the boundary between the two
 // source releases. The upper branches are mirrored, the inlets are offset.
-line('halsschlagader', 4.2, [
-  [18, 1381, 9],
-  [21, 1400, 6],
-  [24, 1427, 6],
-  [33, 1447, 12],
-]);
-line('wirbelarterie', 2.4, [
-  [35, 1360, 0],
+line(
+  'halsschlagader',
+  3.5,
+  [
+    [18, 1384, 10],
+    [21, 1400, 6],
+    [24, 1427, 6],
+    [34, 1440, 10.4],
+    [34.55, 1448, 10.25],
+  ],
+  0.56,
+);
+line('wirbelarterie', 1.95, [
+  [39, 1361, 0],
   [24, 1373, -8],
-  [16, 1398, -16],
-  [15, 1411, -14],
+  [15.4, 1400, -16.3],
+  [15, 1411.5, -16.4],
 ]);
 line(
   'carotisexterna',
@@ -665,9 +695,9 @@ line(
 );
 line(
   'jugularis',
-  5.2,
+  3.8,
   [
-    [26, 1388, 16],
+    [26, 1391, 16.8],
     [31, 1419, 8],
     [39, 1462, -1],
     [35, 1491, -19],
@@ -675,18 +705,7 @@ line(
   ],
   0.78,
 );
-line(
-  'jugularis',
-  2.3,
-  [
-    [31, 1419, 8],
-    [38, 1443, 32],
-    [44, 1461, 55],
-    [39, 1481, 69],
-    [21, 1510, 74],
-  ],
-  0.55,
-);
+// An unverified lateral tributary is omitted from the jugular trunk.
 
 // Build indexed, capped tubes along parallel-transport frames. Rings are
 // shared between adjacent spans. Both resolutions use the same paths.
