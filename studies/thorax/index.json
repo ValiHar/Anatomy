@@ -1,0 +1,544 @@
+{
+  "title": "Brustkorb",
+  "description": "Axiale CT-Schichten von unten nach oben. Die Markierungen stammen aus den 3D-Oberflächen des Atlas. Bei Überlagerungen haben feine Gefäße und Bronchien Vorrang. Dünne Äste können einen ganzen Bildpunkt einnehmen.",
+  "source": "Mauritanian Anatomy Laboratory Thoracic Atlas",
+  "url": "https://www.openanatomy.org/atlas-pages/atlas-mauritania-thorax.html",
+  "license": "3D Slicer License · Teil B",
+  "credit": "Haythem Guermazi, Ahmedou Moulaye IDRISS und Tfeil Yahya · Universität Nouakchott Al Aasriya und National Cardiovascular Centre, Mauretanien. Bearbeitete Fassung des MAL Thoracic Atlas.",
+  "download": "https://www.openanatomy.org/atlases/macbioidi/mauritania/thorax-2020-11-15/",
+  "sha256": {
+    "atlas": "dab34fb95ffdb9c971078cb75661094638b50a4be0dab6cd566edf5772dd9e1f",
+    "ct": "0126544a377923f5aa13e440719c7b30ec421a9752a2bd2a3410f6e6210f85c5",
+    "labels": "54dadbf6c85038223e95231077e9f5ca758b7de10d7d822b2ed3753f030ea731",
+    "surfaces": "3f3044cfadec3144bdf058e11823cc4dc86456764407277780a758b2298b6440"
+  },
+  "parts": [
+    {
+      "id": 1,
+      "name": "Rechter Lungenoberlappen",
+      "latin": "Lobus superior pulmonis dextri",
+      "group": "Lungenlappen",
+      "color": "#df938b",
+      "source": "models/superior lobe of right lung.vtk",
+      "vertices": 15124,
+      "triangles": 30247,
+      "slice": 144
+    },
+    {
+      "id": 12,
+      "name": "Rechter Lungenmittellappen",
+      "latin": "Lobus medius pulmonis dextri",
+      "group": "Lungenlappen",
+      "color": "#f5b38f",
+      "source": "models/middle lobe of right lung.vtk",
+      "vertices": 7110,
+      "triangles": 14214,
+      "slice": 126
+    },
+    {
+      "id": 23,
+      "name": "Rechter Lungenunterlappen",
+      "latin": "Lobus inferior pulmonis dextri",
+      "group": "Lungenlappen",
+      "color": "#b96971",
+      "source": "models/inferior lobe of right lung.vtk",
+      "vertices": 14449,
+      "triangles": 28894,
+      "slice": 119
+    },
+    {
+      "id": 28,
+      "name": "Linker Lungenoberlappen",
+      "latin": "Lobus superior pulmonis sinistri",
+      "group": "Lungenlappen",
+      "color": "#df938b",
+      "source": "models/superior lobe of left lung.vtk",
+      "vertices": 15387,
+      "triangles": 30769,
+      "slice": 161
+    },
+    {
+      "id": 29,
+      "name": "Linker Lungenunterlappen",
+      "latin": "Lobus inferior pulmonis sinistri",
+      "group": "Lungenlappen",
+      "color": "#b96971",
+      "source": "models/inferior lobe of left lung.vtk",
+      "vertices": 15755,
+      "triangles": 31509,
+      "slice": 107
+    },
+    {
+      "id": 26,
+      "name": "Herz",
+      "latin": "Cor",
+      "group": "Herz und Herzkranzgefäße",
+      "color": "#b6434b",
+      "source": "models/heart.vtk",
+      "vertices": 13016,
+      "triangles": 26049,
+      "slice": 121
+    },
+    {
+      "id": 14,
+      "name": "Speiseröhre",
+      "latin": "Oesophagus",
+      "group": "Verdauung",
+      "color": "#edb974",
+      "source": "models/esophagus.vtk",
+      "vertices": 3105,
+      "triangles": 6206,
+      "slice": 88
+    },
+    {
+      "id": 18,
+      "name": "Rippen",
+      "latin": "Costae",
+      "group": "Knochen",
+      "color": "#ecdabc",
+      "source": "models/ribs.vtk",
+      "vertices": 69271,
+      "triangles": 138456,
+      "slice": 99
+    },
+    {
+      "id": 15,
+      "name": "Brustbeingriff",
+      "latin": "Manubrium sterni",
+      "group": "Knochen",
+      "color": "#ecdabc",
+      "source": "models/manubrium of sternum.vtk",
+      "vertices": 1710,
+      "triangles": 3416,
+      "slice": 171
+    },
+    {
+      "id": 16,
+      "name": "Brustbeinkörper",
+      "latin": "Corpus sterni",
+      "group": "Knochen",
+      "color": "#ecdabc",
+      "source": "models/body of sternum.vtk",
+      "vertices": 2491,
+      "triangles": 4978,
+      "slice": 99
+    },
+    {
+      "id": 17,
+      "name": "Schwertfortsatz",
+      "latin": "Processus xiphoideus",
+      "group": "Knochen",
+      "color": "#ecdabc",
+      "source": "models/xiphoid process.vtk",
+      "vertices": 366,
+      "triangles": 728,
+      "slice": 85
+    },
+    {
+      "id": 20,
+      "name": "Schlüsselbeine",
+      "latin": "Claviculae",
+      "group": "Knochen",
+      "color": "#ecdabc",
+      "source": "models/clavicle.vtk",
+      "vertices": 4350,
+      "triangles": 8692,
+      "slice": 206
+    },
+    {
+      "id": 22,
+      "name": "Schulterblätter",
+      "latin": "Scapulae",
+      "group": "Knochen",
+      "color": "#ecdabc",
+      "source": "models/scapula.vtk",
+      "vertices": 20938,
+      "triangles": 41868,
+      "slice": 199
+    },
+    {
+      "id": 24,
+      "name": "Wirbel",
+      "latin": "Vertebrae",
+      "group": "Knochen",
+      "color": "#ecdabc",
+      "source": "models/vertebra.vtk",
+      "vertices": 26500,
+      "triangles": 53057,
+      "slice": 64
+    },
+    {
+      "id": 19,
+      "name": "Rippenknorpel",
+      "latin": "Cartilagines costales",
+      "group": "Gelenke und Knorpel",
+      "color": "#82bcb8",
+      "source": "models/costal cartilages.vtk",
+      "vertices": 12692,
+      "triangles": 25354,
+      "slice": 87
+    },
+    {
+      "id": 21,
+      "name": "Brustbein-Schlüsselbein-Gelenke",
+      "latin": "Articulationes sternoclaviculares",
+      "group": "Gelenke und Knorpel",
+      "color": "#82bcb8",
+      "source": "models/sternoclavicular joint.vtk",
+      "vertices": 558,
+      "triangles": 1112,
+      "slice": 175
+    },
+    {
+      "id": 25,
+      "name": "Bandscheiben",
+      "latin": "Disci intervertebrales",
+      "group": "Gelenke und Knorpel",
+      "color": "#82bcb8",
+      "source": "models/intervertebral discs.vtk",
+      "vertices": 6927,
+      "triangles": 13806,
+      "slice": 36
+    },
+    {
+      "id": 2,
+      "name": "Aorta",
+      "latin": "Aorta",
+      "group": "Arterien",
+      "color": "#e64d4d",
+      "source": "models/aorta.vtk",
+      "vertices": 12587,
+      "triangles": 25165,
+      "slice": 157
+    },
+    {
+      "id": 8,
+      "name": "Lungenstamm",
+      "latin": "Truncus pulmonalis",
+      "group": "Arterien",
+      "color": "#6a79c6",
+      "source": "models/pulmonary trunk.vtk",
+      "vertices": 1584,
+      "triangles": 3164,
+      "slice": 148
+    },
+    {
+      "id": 9,
+      "name": "Lungenarterien",
+      "latin": "Arteriae pulmonales",
+      "group": "Arterien",
+      "color": "#6a79c6",
+      "source": "models/pulmonary arteries.vtk",
+      "vertices": 7674,
+      "triangles": 15337,
+      "slice": 146
+    },
+    {
+      "id": 27,
+      "name": "Lungenvenen",
+      "latin": "Venae pulmonales",
+      "group": "Venen",
+      "color": "#f57370",
+      "source": "models/pulmonary veins.vtk",
+      "vertices": 11750,
+      "triangles": 23906,
+      "slice": 134
+    },
+    {
+      "id": 10,
+      "name": "Obere Hohlvene",
+      "latin": "Vena cava superior",
+      "group": "Venen",
+      "color": "#5489d0",
+      "source": "models/superior vena cava.vtk",
+      "vertices": 2755,
+      "triangles": 5506,
+      "slice": 171
+    },
+    {
+      "id": 13,
+      "name": "Untere Hohlvene",
+      "latin": "Vena cava inferior",
+      "group": "Venen",
+      "color": "#5489d0",
+      "source": "models/inferior vena cava.vtk",
+      "vertices": 3273,
+      "triangles": 6542,
+      "slice": 108
+    },
+    {
+      "id": 11,
+      "name": "Vena azygos",
+      "latin": "Vena azygos",
+      "group": "Venen",
+      "color": "#5489d0",
+      "source": "models/azygos vein.vtk",
+      "vertices": 996,
+      "triangles": 1989,
+      "slice": 161
+    },
+    {
+      "id": 7,
+      "name": "Herzvenensinus",
+      "latin": "Sinus coronarius",
+      "group": "Herz und Herzkranzgefäße",
+      "color": "#568be0",
+      "source": "models/coronary sinus.vtk",
+      "vertices": 1570,
+      "triangles": 3136,
+      "slice": 110
+    },
+    {
+      "id": 3,
+      "name": "Rechte Herzkranzarterie",
+      "latin": "Arteria coronaria dextra",
+      "group": "Herz und Herzkranzgefäße",
+      "color": "#f99f48",
+      "source": "models/right coronary artery.vtk",
+      "vertices": 937,
+      "triangles": 1872,
+      "slice": 145
+    },
+    {
+      "id": 5,
+      "name": "Linke Herzkranzarterie",
+      "latin": "Arteria coronaria sinistra",
+      "group": "Herz und Herzkranzgefäße",
+      "color": "#f99f48",
+      "source": "models/left coronary artery.vtk",
+      "vertices": 452,
+      "triangles": 900,
+      "slice": 139
+    },
+    {
+      "id": 4,
+      "name": "Unterer Zwischenkammerast",
+      "latin": "Arteria interventricularis inferior",
+      "group": "Herz und Herzkranzgefäße",
+      "color": "#ffcb64",
+      "source": "models/inferior interventricular artery.vtk",
+      "vertices": 183,
+      "triangles": 362,
+      "slice": 103
+    },
+    {
+      "id": 6,
+      "name": "Vorderer Zwischenkammerast",
+      "latin": "Ramus interventricularis anterior",
+      "group": "Herz und Herzkranzgefäße",
+      "color": "#ffcb64",
+      "source": "models/anterior interventricular artery.vtk",
+      "vertices": 564,
+      "triangles": 1124,
+      "slice": 144
+    },
+    {
+      "id": 30,
+      "name": "Luftröhre",
+      "latin": "Trachea",
+      "group": "Atemwege",
+      "color": "#8bd5c5",
+      "source": "models/trachea.vtk",
+      "vertices": 1440,
+      "triangles": 2876,
+      "slice": 189
+    },
+    {
+      "id": 31,
+      "name": "Luftröhrensporn",
+      "latin": "Carina tracheae",
+      "group": "Atemwege",
+      "color": "#ffdb83",
+      "source": "models/carina of trachea.vtk",
+      "vertices": 297,
+      "triangles": 590,
+      "slice": 157
+    },
+    {
+      "id": 32,
+      "name": "Hauptbronchien",
+      "latin": "Bronchi principales",
+      "group": "Atemwege",
+      "color": "#64bec1",
+      "source": "models/main bronchi.vtk",
+      "vertices": 1145,
+      "triangles": 2282,
+      "slice": 149
+    },
+    {
+      "id": 33,
+      "name": "Lappenbronchien",
+      "latin": "Bronchi lobares",
+      "group": "Atemwege",
+      "color": "#4ab4a2",
+      "source": "models/lobar bronchi.vtk",
+      "vertices": 380,
+      "triangles": 752,
+      "slice": 137
+    },
+    {
+      "id": 34,
+      "name": "Segmentbronchien",
+      "latin": "Bronchi segmentales",
+      "group": "Atemwege",
+      "color": "#b0e4b7",
+      "source": "models/segmental bronchi.vtk",
+      "vertices": 2638,
+      "triangles": 5206,
+      "slice": 149
+    }
+  ],
+  "scan": {
+    "modality": "CT",
+    "plane": "Axial",
+    "width": 256,
+    "height": 256,
+    "count": 232,
+    "initial": 132,
+    "origin": [
+      -164.864,
+      -185.6,
+      164.864
+    ],
+    "u": [
+      1.288,
+      0,
+      0
+    ],
+    "v": [
+      0,
+      0,
+      -1.288
+    ],
+    "step": [
+      0,
+      1.6,
+      0
+    ],
+    "labels": [
+      "Rechts",
+      "Links",
+      "Vorn",
+      "Hinten"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Herz und Lunge",
+      "ids": [
+        1,
+        12,
+        23,
+        28,
+        29,
+        26,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        27,
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "name": "Lungenlappen",
+      "ids": [
+        1,
+        12,
+        23,
+        28,
+        29
+      ]
+    },
+    {
+      "name": "Bronchialbaum",
+      "ids": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "name": "Lungenkreislauf",
+      "ids": [
+        8,
+        9,
+        27,
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "name": "Herzkranzgefäße",
+      "ids": [
+        26,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "name": "Herz und große Gefäße",
+      "ids": [
+        26,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        27
+      ]
+    },
+    {
+      "name": "Speiseröhre und Luftröhre",
+      "ids": [
+        14,
+        30,
+        31,
+        32,
+        2,
+        24,
+        25
+      ]
+    },
+    {
+      "name": "Brustkorb und Schultergürtel",
+      "ids": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        24,
+        25
+      ]
+    }
+  ]
+}
