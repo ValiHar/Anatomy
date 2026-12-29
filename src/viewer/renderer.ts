@@ -6,15 +6,26 @@ import * as T from 'three';
 import { side, nmat, studio } from './lighting.ts';
 import { components, lookup } from '../model/components.ts';
 import { decodeGeometry, hitPart, splitGeometry, type Range } from './decode.ts';
+import { surfaceGLSL, tissueFrame } from './surface.ts';
 import { raster } from './raster.ts';
 declare const DETAIL_FILES: Record<string, string>;
 export type Parts = Record<string, T.Mesh<T.BufferGeometry, T.ShaderMaterial>>;
 export async function makeView(canvas: HTMLCanvasElement) {
-  const raw = atob(document.getElementById('geometry')!.textContent.trim());
-  const zip = new Uint8Array(raw.length);
-  for (let i = 0; i < raw.length; i++) zip[i] = raw.charCodeAt(i);
+  const source = document.getElementById('geometry')!;
+  const url = source.dataset.src;
+  async function compressed() {
+    if (url) {
+      const response = await fetch(url);
+      if (!response.ok || !response.body) throw Error('Modell nicht verfügbar');
+      return response.body;
+    }
+    const raw = atob(source.textContent.trim());
+    const zip = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) zip[i] = raw.charCodeAt(i);
+    return new Blob([zip]).stream();
+  }
   const bytes = new DataView(
-    await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),
+    await new Response((await compressed()).pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),
   );
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 12000),
     scene = new T.Scene(),
@@ -30,6 +41,7 @@ export async function makeView(canvas: HTMLCanvasElement) {
   function attach(id: string, g: T.BufferGeometry) {
     let mat = new T.ShaderMaterial({
       uniforms: {
+        fibers: { value: tissueFrame(g) },
         reference: { value: 0 },
         ring: { value: 0 },
         atlas: { value: tex },
@@ -38,21 +50,22 @@ export async function makeView(canvas: HTMLCanvasElement) {
         tint: { value: new T.Vector3(1, 1, 1) },
       },
       vertexShader: `
-    attribute float finish,ao;
+    attribute float finish,ao; varying vec3 localPoint;
     uniform vec2 highlight;
     uniform float emph;
     varying vec3 vN;varying float vF,vA,vEmph,vHeight;
     void main(){
       float i=float(gl_VertexID);
       vEmph = emph > 0. && (i < highlight.x || i >= highlight.y) ? 0. : emph;
-      vHeight=position.y;vF=finish;vA=ao;vN=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      localPoint=position;vHeight=position.y;vF=finish;vA=ao;vN=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
     }
    `,
       fragmentShader: `
+    ${surfaceGLSL}
     varying vec3 vN;varying float vF,vA,vEmph,vHeight; uniform sampler2D atlas;uniform vec3 tint;uniform float reference,ring;
     void main(){
       vec2 uv=normalize(vN).xy*.496+.5;uv.y=(uv.y+vF)/${nmat}.;
-      vec3 c=texture2D(atlas,uv).rgb*tint*(vA*.91+.09);
+      vec3 c=texture2D(atlas,uv).rgb*tint*(vA*.91+.09)*finishDetail(vF);
       if(ring!=0.)c=ring==1.||(ring==2.&&vHeight>1535.)?vec3(1.,.75,.28)*(.32+.82*c.r):vec3(.39,.55,.64)*(.25+.74*c.r);
       if(vEmph>0.)c=mix(c,vec3(.52,1.,.87)*(.53+c.r*.69),vEmph);
       if(vEmph<0.)c=mix(c,vec3(.07,.135,.137),-vEmph);

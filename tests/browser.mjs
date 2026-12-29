@@ -7,7 +7,7 @@ import { chromium } from 'playwright-core';
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 const before = process.argv.includes('--before');
-const root = 'docs/accuracy/' + (before ? 'before' : 'after');
+const root = process.env.ATLAS_REPORT || 'docs/accuracy/' + (before ? 'before' : 'after');
 mkdirSync(root, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const page = await browser.newPage({ viewport: { width: 1370, height: 860 }, reducedMotion: 'reduce' });

@@ -1,0 +1,13 @@
+Weibliches Skelett
+
+Seyed Hamidreza Alavi und Malte Asseln · Visible Human 3D Models. CT-Daten von T. E. Andreassen et al. (2023), University of Denver und NLM Visible Human Project.
+
+https://huggingface.co/datasets/BoneHub/visible-human-3d-models
+
+S. H. Alavi & M. Asseln (2026), Visible-Human-3d-Models, https://doi.org/10.57967/hf/10464
+T. E. Andreassen et al., Three Dimensional Lower Extremity Musculoskeletal Geometry of the Visible Human Female and Male, https://doi.org/10.1038/s41597-022-01905-2
+
+Bearbeitung für Anatomie 3D · Auswahl, Umrechnung in Millimeter, deutsche Beschriftungen, Farben, Vereinfachung und Komprimierung.
+
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+

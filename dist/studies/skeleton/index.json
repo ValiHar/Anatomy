@@ -1,0 +1,2173 @@
+{
+  "title": "Weibliches Skelett",
+  "source": "BoneHub · Visible Human Female",
+  "credit": "Seyed Hamidreza Alavi und Malte Asseln · Visible Human 3D Models. CT-Daten von T. E. Andreassen et al. (2023), University of Denver und NLM Visible Human Project.",
+  "url": "https://huggingface.co/datasets/BoneHub/visible-human-3d-models",
+  "license": "CC BY 4.0",
+  "description": "CT-Rekonstruktion einer einzelnen Person mit sechs Lendenwirbeln. Die Ellenbogen sind unvollständig erfasst. Finger- und Zehenglieder sind pro Strahl zusammengefasst, Kreuz- und Steißbein bilden ein Teil. Die Körperhaltung entspricht der Aufnahme.",
+  "parts": [
+    {
+      "id": 1,
+      "source": "FOOT_LEFT/CALCANEUS_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 2708,
+      "triangles": 5412,
+      "name": "Fersenbein · links",
+      "latin": "Calcaneus",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 24380,
+        "triangles": 48756
+      }
+    },
+    {
+      "id": 2,
+      "source": "FOOT_LEFT/CUBOID_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 1034,
+      "triangles": 2064,
+      "name": "Würfelbein · links",
+      "latin": "Os cuboideum",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6764,
+        "triangles": 13524
+      }
+    },
+    {
+      "id": 3,
+      "source": "FOOT_LEFT/INTERMEDIATE_CUNEIFORM_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 711,
+      "triangles": 1418,
+      "name": "Mittleres Keilbein · links",
+      "latin": "Os cuneiforme intermedium",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 3358,
+        "triangles": 6710
+      }
+    },
+    {
+      "id": 4,
+      "source": "FOOT_LEFT/LATERAL_CUNEIFORM_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 749,
+      "triangles": 1494,
+      "name": "Äußeres Keilbein · links",
+      "latin": "Os cuneiforme laterale",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 3766,
+        "triangles": 7528
+      }
+    },
+    {
+      "id": 5,
+      "source": "FOOT_LEFT/MEDIAL_CUNEIFORM_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 927,
+      "triangles": 1850,
+      "name": "Inneres Keilbein · links",
+      "latin": "Os cuneiforme mediale",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 5640,
+        "triangles": 11276
+      }
+    },
+    {
+      "id": 6,
+      "source": "FOOT_LEFT/METATARSAL_1_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 1353,
+      "triangles": 2702,
+      "name": "Mittelfußknochen 1 · links",
+      "latin": "Os metatarsale I",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 10116,
+        "triangles": 20228
+      }
+    },
+    {
+      "id": 7,
+      "source": "FOOT_LEFT/METATARSAL_2_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 1041,
+      "triangles": 2078,
+      "name": "Mittelfußknochen 2 · links",
+      "latin": "Os metatarsale II",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6832,
+        "triangles": 13660
+      }
+    },
+    {
+      "id": 8,
+      "source": "FOOT_LEFT/METATARSAL_3_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 984,
+      "triangles": 1964,
+      "name": "Mittelfußknochen 3 · links",
+      "latin": "Os metatarsale III",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6236,
+        "triangles": 12468
+      }
+    },
+    {
+      "id": 9,
+      "source": "FOOT_LEFT/METATARSAL_4_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 954,
+      "triangles": 1904,
+      "name": "Mittelfußknochen 4 · links",
+      "latin": "Os metatarsale IV",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 5922,
+        "triangles": 11840
+      }
+    },
+    {
+      "id": 10,
+      "source": "FOOT_LEFT/METATARSAL_5_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 989,
+      "triangles": 1974,
+      "name": "Mittelfußknochen 5 · links",
+      "latin": "Os metatarsale V",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6290,
+        "triangles": 12576
+      }
+    },
+    {
+      "id": 11,
+      "source": "FOOT_LEFT/NAVICULAR_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 1009,
+      "triangles": 2014,
+      "name": "Kahnbein des Fußes · links",
+      "latin": "Os naviculare",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6496,
+        "triangles": 12988
+      }
+    },
+    {
+      "id": 12,
+      "source": "FOOT_LEFT/PHALANGE_FOOT_1_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 1130,
+      "triangles": 2256,
+      "name": "Großzehe · Zehenglieder · links",
+      "latin": "Phalanges digiti I pedis",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 7774,
+        "triangles": 15544
+      }
+    },
+    {
+      "id": 13,
+      "source": "FOOT_LEFT/PHALANGE_FOOT_2_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 745,
+      "triangles": 1486,
+      "name": "Zweite Zehe · Zehenglieder · links",
+      "latin": "Phalanges digiti II pedis",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 3724,
+        "triangles": 7444
+      }
+    },
+    {
+      "id": 14,
+      "source": "FOOT_LEFT/PHALANGE_FOOT_3_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 674,
+      "triangles": 1344,
+      "name": "Dritte Zehe · Zehenglieder · links",
+      "latin": "Phalanges digiti III pedis",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 2974,
+        "triangles": 5944
+      }
+    },
+    {
+      "id": 15,
+      "source": "FOOT_LEFT/PHALANGE_FOOT_4_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 640,
+      "triangles": 1276,
+      "name": "Vierte Zehe · Zehenglieder · links",
+      "latin": "Phalanges digiti IV pedis",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 2614,
+        "triangles": 5224
+      }
+    },
+    {
+      "id": 16,
+      "source": "FOOT_LEFT/PHALANGE_FOOT_5_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 645,
+      "triangles": 1286,
+      "name": "Kleinzehe · Zehenglieder · links",
+      "latin": "Phalanges digiti V pedis",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 2670,
+        "triangles": 5336
+      }
+    },
+    {
+      "id": 17,
+      "source": "FOOT_LEFT/TALUS_LEFT.stl",
+      "group": "Fuß",
+      "vertices": 1882,
+      "triangles": 3760,
+      "name": "Sprungbein · links",
+      "latin": "Talus",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 15688,
+        "triangles": 31372
+      }
+    },
+    {
+      "id": 18,
+      "source": "FOOT_RIGHT/CALCANEUS_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 2760,
+      "triangles": 5516,
+      "name": "Fersenbein · rechts",
+      "latin": "Calcaneus",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 24930,
+        "triangles": 49856
+      }
+    },
+    {
+      "id": 19,
+      "source": "FOOT_RIGHT/CUBOID_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 1035,
+      "triangles": 2066,
+      "name": "Würfelbein · rechts",
+      "latin": "Os cuboideum",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6778,
+        "triangles": 13552
+      }
+    },
+    {
+      "id": 20,
+      "source": "FOOT_RIGHT/INTERMEDIATE_CUNEIFORM_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 687,
+      "triangles": 1370,
+      "name": "Mittleres Keilbein · rechts",
+      "latin": "Os cuneiforme intermedium",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 3106,
+        "triangles": 6208
+      }
+    },
+    {
+      "id": 21,
+      "source": "FOOT_RIGHT/LATERAL_CUNEIFORM_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 753,
+      "triangles": 1502,
+      "name": "Äußeres Keilbein · rechts",
+      "latin": "Os cuneiforme laterale",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 3800,
+        "triangles": 7596
+      }
+    },
+    {
+      "id": 22,
+      "source": "FOOT_RIGHT/MEDIAL_CUNEIFORM_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 933,
+      "triangles": 1862,
+      "name": "Inneres Keilbein · rechts",
+      "latin": "Os cuneiforme mediale",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 5698,
+        "triangles": 11392
+      }
+    },
+    {
+      "id": 23,
+      "source": "FOOT_RIGHT/METATARSAL_1_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 1429,
+      "triangles": 2854,
+      "name": "Mittelfußknochen 1 · rechts",
+      "latin": "Os metatarsale I",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 10922,
+        "triangles": 21838
+      }
+    },
+    {
+      "id": 24,
+      "source": "FOOT_RIGHT/METATARSAL_2_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 1015,
+      "triangles": 2026,
+      "name": "Mittelfußknochen 2 · rechts",
+      "latin": "Os metatarsale II",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6566,
+        "triangles": 13128
+      }
+    },
+    {
+      "id": 25,
+      "source": "FOOT_RIGHT/METATARSAL_3_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 988,
+      "triangles": 1972,
+      "name": "Mittelfußknochen 3 · rechts",
+      "latin": "Os metatarsale III",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6274,
+        "triangles": 12544
+      }
+    },
+    {
+      "id": 26,
+      "source": "FOOT_RIGHT/METATARSAL_4_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 950,
+      "triangles": 1896,
+      "name": "Mittelfußknochen 4 · rechts",
+      "latin": "Os metatarsale IV",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 5878,
+        "triangles": 11752
+      }
+    },
+    {
+      "id": 27,
+      "source": "FOOT_RIGHT/METATARSAL_5_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 976,
+      "triangles": 1948,
+      "name": "Mittelfußknochen 5 · rechts",
+      "latin": "Os metatarsale V",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6156,
+        "triangles": 12308
+      }
+    },
+    {
+      "id": 28,
+      "source": "FOOT_RIGHT/NAVICULAR_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 980,
+      "triangles": 1956,
+      "name": "Kahnbein des Fußes · rechts",
+      "latin": "Os naviculare",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6196,
+        "triangles": 12388
+      }
+    },
+    {
+      "id": 29,
+      "source": "FOOT_RIGHT/PHALANGE_FOOT_1_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 1078,
+      "triangles": 2152,
+      "name": "Großzehe · Zehenglieder · rechts",
+      "latin": "Phalanges digiti I pedis",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 7228,
+        "triangles": 14452
+      }
+    },
+    {
+      "id": 30,
+      "source": "FOOT_RIGHT/PHALANGE_FOOT_2_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 727,
+      "triangles": 1450,
+      "name": "Zweite Zehe · Zehenglieder · rechts",
+      "latin": "Phalanges digiti II pedis",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 3530,
+        "triangles": 7056
+      }
+    },
+    {
+      "id": 31,
+      "source": "FOOT_RIGHT/PHALANGE_FOOT_3_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 703,
+      "triangles": 1402,
+      "name": "Dritte Zehe · Zehenglieder · rechts",
+      "latin": "Phalanges digiti III pedis",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 3276,
+        "triangles": 6548
+      }
+    },
+    {
+      "id": 32,
+      "source": "FOOT_RIGHT/PHALANGE_FOOT_4_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 664,
+      "triangles": 1324,
+      "name": "Vierte Zehe · Zehenglieder · rechts",
+      "latin": "Phalanges digiti IV pedis",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 2868,
+        "triangles": 5732
+      }
+    },
+    {
+      "id": 33,
+      "source": "FOOT_RIGHT/PHALANGE_FOOT_5_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 628,
+      "triangles": 1252,
+      "name": "Kleinzehe · Zehenglieder · rechts",
+      "latin": "Phalanges digiti V pedis",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 2486,
+        "triangles": 4968
+      }
+    },
+    {
+      "id": 34,
+      "source": "FOOT_RIGHT/TALUS_RIGHT.stl",
+      "group": "Fuß",
+      "vertices": 1882,
+      "triangles": 3760,
+      "name": "Sprungbein · rechts",
+      "latin": "Talus",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 15684,
+        "triangles": 31364
+      }
+    },
+    {
+      "id": 35,
+      "source": "HAND_LEFT/CAPITATE_LEFT.stl",
+      "group": "Hand",
+      "vertices": 671,
+      "triangles": 1338,
+      "name": "Kopfbein · links",
+      "latin": "Os capitatum",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 2942,
+        "triangles": 5880
+      }
+    },
+    {
+      "id": 36,
+      "source": "HAND_LEFT/HAMATE_LEFT.stl",
+      "group": "Hand",
+      "vertices": 614,
+      "triangles": 1224,
+      "name": "Hakenbein · links",
+      "latin": "Os hamatum",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 2344,
+        "triangles": 4684
+      }
+    },
+    {
+      "id": 37,
+      "source": "HAND_LEFT/LUNATE_LEFT.stl",
+      "group": "Hand",
+      "vertices": 583,
+      "triangles": 1162,
+      "name": "Mondbein · links",
+      "latin": "Os lunatum",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 2018,
+        "triangles": 4032
+      }
+    },
+    {
+      "id": 38,
+      "source": "HAND_LEFT/METACARPAL_1_LEFT.stl",
+      "group": "Hand",
+      "vertices": 846,
+      "triangles": 1688,
+      "name": "Mittelhandknochen 1 · links",
+      "latin": "Os metacarpale I",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 4784,
+        "triangles": 9564
+      }
+    },
+    {
+      "id": 39,
+      "source": "HAND_LEFT/METACARPAL_2_LEFT.stl",
+      "group": "Hand",
+      "vertices": 978,
+      "triangles": 1952,
+      "name": "Mittelhandknochen 2 · links",
+      "latin": "Os metacarpale II",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6170,
+        "triangles": 12336
+      }
+    },
+    {
+      "id": 40,
+      "source": "HAND_LEFT/METACARPAL_3_LEFT.stl",
+      "group": "Hand",
+      "vertices": 977,
+      "triangles": 1950,
+      "name": "Mittelhandknochen 3 · links",
+      "latin": "Os metacarpale III",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6166,
+        "triangles": 12328
+      }
+    },
+    {
+      "id": 41,
+      "source": "HAND_LEFT/METACARPAL_4_LEFT.stl",
+      "group": "Hand",
+      "vertices": 786,
+      "triangles": 1568,
+      "name": "Mittelhandknochen 4 · links",
+      "latin": "Os metacarpale IV",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 4156,
+        "triangles": 8308
+      }
+    },
+    {
+      "id": 42,
+      "source": "HAND_LEFT/METACARPAL_5_LEFT.stl",
+      "group": "Hand",
+      "vertices": 769,
+      "triangles": 1534,
+      "name": "Mittelhandknochen 5 · links",
+      "latin": "Os metacarpale V",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 3972,
+        "triangles": 7940
+      }
+    },
+    {
+      "id": 43,
+      "source": "HAND_LEFT/PHALANGE_HAND_1_LEFT.stl",
+      "group": "Hand",
+      "vertices": 801,
+      "triangles": 1598,
+      "name": "Daumen · Fingerglieder · links",
+      "latin": "Phalanges digiti I manus",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 4306,
+        "triangles": 8608
+      }
+    },
+    {
+      "id": 44,
+      "source": "HAND_LEFT/PHALANGE_HAND_2_LEFT.stl",
+      "group": "Hand",
+      "vertices": 999,
+      "triangles": 1994,
+      "name": "Zeigefinger · Fingerglieder · links",
+      "latin": "Phalanges digiti II manus",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6392,
+        "triangles": 12780
+      }
+    },
+    {
+      "id": 45,
+      "source": "HAND_LEFT/PHALANGE_HAND_3_LEFT.stl",
+      "group": "Hand",
+      "vertices": 1102,
+      "triangles": 2200,
+      "name": "Mittelfinger · Fingerglieder · links",
+      "latin": "Phalanges digiti III manus",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 7482,
+        "triangles": 14960
+      }
+    },
+    {
+      "id": 46,
+      "source": "HAND_LEFT/PHALANGE_HAND_4_LEFT.stl",
+      "group": "Hand",
+      "vertices": 1021,
+      "triangles": 2038,
+      "name": "Ringfinger · Fingerglieder · links",
+      "latin": "Phalanges digiti IV manus",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6630,
+        "triangles": 13256
+      }
+    },
+    {
+      "id": 47,
+      "source": "HAND_LEFT/PHALANGE_HAND_5_LEFT.stl",
+      "group": "Hand",
+      "vertices": 826,
+      "triangles": 1648,
+      "name": "Kleinfinger · Fingerglieder · links",
+      "latin": "Phalanges digiti V manus",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 4572,
+        "triangles": 9140
+      }
+    },
+    {
+      "id": 48,
+      "source": "HAND_LEFT/PISIFORM_LEFT.stl",
+      "group": "Hand",
+      "vertices": 488,
+      "triangles": 972,
+      "name": "Erbsenbein · links",
+      "latin": "Os pisiforme",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 1020,
+        "triangles": 2036
+      }
+    },
+    {
+      "id": 49,
+      "source": "HAND_LEFT/SCAPHOID_LEFT.stl",
+      "group": "Hand",
+      "vertices": 653,
+      "triangles": 1302,
+      "name": "Kahnbein der Hand · links",
+      "latin": "Os scaphoideum",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 2748,
+        "triangles": 5492
+      }
+    },
+    {
+      "id": 50,
+      "source": "HAND_LEFT/TRAPEZIUM_LEFT.stl",
+      "group": "Hand",
+      "vertices": 609,
+      "triangles": 1214,
+      "name": "Großes Vieleckbein · links",
+      "latin": "Os trapezium",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 2284,
+        "triangles": 4564
+      }
+    },
+    {
+      "id": 51,
+      "source": "HAND_LEFT/TRAPEZOID_LEFT.stl",
+      "group": "Hand",
+      "vertices": 480,
+      "triangles": 956,
+      "name": "Kleines Vieleckbein · links",
+      "latin": "Os trapezoideum",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 926,
+        "triangles": 1848
+      }
+    },
+    {
+      "id": 52,
+      "source": "HAND_LEFT/TRIQUETRUM_LEFT.stl",
+      "group": "Hand",
+      "vertices": 542,
+      "triangles": 1080,
+      "name": "Dreiecksbein · links",
+      "latin": "Os triquetrum",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 1588,
+        "triangles": 3172
+      }
+    },
+    {
+      "id": 53,
+      "source": "HAND_RIGHT/CAPITATE_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 658,
+      "triangles": 1312,
+      "name": "Kopfbein · rechts",
+      "latin": "Os capitatum",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 2802,
+        "triangles": 5600
+      }
+    },
+    {
+      "id": 54,
+      "source": "HAND_RIGHT/HAMATE_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 613,
+      "triangles": 1222,
+      "name": "Hakenbein · rechts",
+      "latin": "Os hamatum",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 2328,
+        "triangles": 4652
+      }
+    },
+    {
+      "id": 55,
+      "source": "HAND_RIGHT/LUNATE_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 582,
+      "triangles": 1160,
+      "name": "Mondbein · rechts",
+      "latin": "Os lunatum",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 2006,
+        "triangles": 4008
+      }
+    },
+    {
+      "id": 56,
+      "source": "HAND_RIGHT/METACARPAL_1_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 850,
+      "triangles": 1696,
+      "name": "Mittelhandknochen 1 · rechts",
+      "latin": "Os metacarpale I",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 4824,
+        "triangles": 9644
+      }
+    },
+    {
+      "id": 57,
+      "source": "HAND_RIGHT/METACARPAL_2_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 977,
+      "triangles": 1950,
+      "name": "Mittelhandknochen 2 · rechts",
+      "latin": "Os metacarpale II",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6158,
+        "triangles": 12312
+      }
+    },
+    {
+      "id": 58,
+      "source": "HAND_RIGHT/METACARPAL_3_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 959,
+      "triangles": 1914,
+      "name": "Mittelhandknochen 3 · rechts",
+      "latin": "Os metacarpale III",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 5968,
+        "triangles": 11932
+      }
+    },
+    {
+      "id": 59,
+      "source": "HAND_RIGHT/METACARPAL_4_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 778,
+      "triangles": 1552,
+      "name": "Mittelhandknochen 4 · rechts",
+      "latin": "Os metacarpale IV",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 4066,
+        "triangles": 8128
+      }
+    },
+    {
+      "id": 60,
+      "source": "HAND_RIGHT/METACARPAL_5_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 759,
+      "triangles": 1514,
+      "name": "Mittelhandknochen 5 · rechts",
+      "latin": "Os metacarpale V",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 3868,
+        "triangles": 7732
+      }
+    },
+    {
+      "id": 61,
+      "source": "HAND_RIGHT/PHALANGE_HAND_1_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 780,
+      "triangles": 1556,
+      "name": "Daumen · Fingerglieder · rechts",
+      "latin": "Phalanges digiti I manus",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 4088,
+        "triangles": 8172
+      }
+    },
+    {
+      "id": 62,
+      "source": "HAND_RIGHT/PHALANGE_HAND_2_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 1011,
+      "triangles": 2018,
+      "name": "Zeigefinger · Fingerglieder · rechts",
+      "latin": "Phalanges digiti II manus",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6524,
+        "triangles": 13044
+      }
+    },
+    {
+      "id": 63,
+      "source": "HAND_RIGHT/PHALANGE_HAND_3_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 1068,
+      "triangles": 2132,
+      "name": "Mittelfinger · Fingerglieder · rechts",
+      "latin": "Phalanges digiti III manus",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 7120,
+        "triangles": 14236
+      }
+    },
+    {
+      "id": 64,
+      "source": "HAND_RIGHT/PHALANGE_HAND_4_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 976,
+      "triangles": 1948,
+      "name": "Ringfinger · Fingerglieder · rechts",
+      "latin": "Phalanges digiti IV manus",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 6154,
+        "triangles": 12304
+      }
+    },
+    {
+      "id": 65,
+      "source": "HAND_RIGHT/PHALANGE_HAND_5_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 820,
+      "triangles": 1636,
+      "name": "Kleinfinger · Fingerglieder · rechts",
+      "latin": "Phalanges digiti V manus",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 4512,
+        "triangles": 9020
+      }
+    },
+    {
+      "id": 66,
+      "source": "HAND_RIGHT/PISIFORM_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 496,
+      "triangles": 988,
+      "name": "Erbsenbein · rechts",
+      "latin": "Os pisiforme",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 1098,
+        "triangles": 2192
+      }
+    },
+    {
+      "id": 67,
+      "source": "HAND_RIGHT/SCAPHOID_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 644,
+      "triangles": 1284,
+      "name": "Kahnbein der Hand · rechts",
+      "latin": "Os scaphoideum",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 2654,
+        "triangles": 5304
+      }
+    },
+    {
+      "id": 68,
+      "source": "HAND_RIGHT/TRAPEZIUM_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 582,
+      "triangles": 1160,
+      "name": "Großes Vieleckbein · rechts",
+      "latin": "Os trapezium",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 2006,
+        "triangles": 4008
+      }
+    },
+    {
+      "id": 69,
+      "source": "HAND_RIGHT/TRAPEZOID_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 518,
+      "triangles": 1032,
+      "name": "Kleines Vieleckbein · rechts",
+      "latin": "Os trapezoideum",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 1328,
+        "triangles": 2652
+      }
+    },
+    {
+      "id": 70,
+      "source": "HAND_RIGHT/TRIQUETRUM_RIGHT.stl",
+      "group": "Hand",
+      "vertices": 544,
+      "triangles": 1084,
+      "name": "Dreiecksbein · rechts",
+      "latin": "Os triquetrum",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 1602,
+        "triangles": 3200
+      }
+    },
+    {
+      "id": 71,
+      "source": "LOWER_EXTREMITY_LEFT/FEMUR_LEFT.stl",
+      "group": "Becken und Bein",
+      "vertices": 12279,
+      "triangles": 24554,
+      "name": "Oberschenkelknochen · links",
+      "latin": "Femur",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 125130,
+        "triangles": 250256
+      }
+    },
+    {
+      "id": 72,
+      "source": "LOWER_EXTREMITY_LEFT/FIBULA_LEFT.stl",
+      "group": "Becken und Bein",
+      "vertices": 3284,
+      "triangles": 6564,
+      "name": "Wadenbein · links",
+      "latin": "Fibula",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 30444,
+        "triangles": 60884
+      }
+    },
+    {
+      "id": 73,
+      "source": "LOWER_EXTREMITY_LEFT/HIP_LEFT.stl",
+      "group": "Becken und Bein",
+      "vertices": 13924,
+      "triangles": 27848,
+      "name": "Hüftbein · links",
+      "latin": "Os coxae",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 142470,
+        "triangles": 284937
+      }
+    },
+    {
+      "id": 74,
+      "source": "LOWER_EXTREMITY_LEFT/PATELLA_LEFT.stl",
+      "group": "Becken und Bein",
+      "vertices": 1338,
+      "triangles": 2672,
+      "name": "Kniescheibe · links",
+      "latin": "Patella",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 9960,
+        "triangles": 19916
+      }
+    },
+    {
+      "id": 75,
+      "source": "LOWER_EXTREMITY_LEFT/TIBIA_LEFT.stl",
+      "group": "Becken und Bein",
+      "vertices": 8168,
+      "triangles": 16332,
+      "name": "Schienbein · links",
+      "latin": "Tibia",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 81854,
+        "triangles": 163704
+      }
+    },
+    {
+      "id": 76,
+      "source": "LOWER_EXTREMITY_RIGHT/FEMUR_RIGHT.stl",
+      "group": "Becken und Bein",
+      "vertices": 12319,
+      "triangles": 24634,
+      "name": "Oberschenkelknochen · rechts",
+      "latin": "Femur",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 125550,
+        "triangles": 251096
+      }
+    },
+    {
+      "id": 77,
+      "source": "LOWER_EXTREMITY_RIGHT/FIBULA_RIGHT.stl",
+      "group": "Becken und Bein",
+      "vertices": 3298,
+      "triangles": 6592,
+      "name": "Wadenbein · rechts",
+      "latin": "Fibula",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 30598,
+        "triangles": 61192
+      }
+    },
+    {
+      "id": 78,
+      "source": "LOWER_EXTREMITY_RIGHT/HIP_RIGHT.stl",
+      "group": "Becken und Bein",
+      "vertices": 13761,
+      "triangles": 27522,
+      "name": "Hüftbein · rechts",
+      "latin": "Os coxae",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 140752,
+        "triangles": 281504
+      }
+    },
+    {
+      "id": 79,
+      "source": "LOWER_EXTREMITY_RIGHT/PATELLA_RIGHT.stl",
+      "group": "Becken und Bein",
+      "vertices": 1361,
+      "triangles": 2718,
+      "name": "Kniescheibe · rechts",
+      "latin": "Patella",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 10208,
+        "triangles": 20412
+      }
+    },
+    {
+      "id": 80,
+      "source": "LOWER_EXTREMITY_RIGHT/TIBIA_RIGHT.stl",
+      "group": "Becken und Bein",
+      "vertices": 8235,
+      "triangles": 16466,
+      "name": "Schienbein · rechts",
+      "latin": "Tibia",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 82558,
+        "triangles": 165112
+      }
+    },
+    {
+      "id": 81,
+      "source": "SKULL/SKULL_CRANIAL_MAXILLA.stl",
+      "group": "Schädel",
+      "vertices": 22467,
+      "triangles": 44998,
+      "name": "Schädel mit Oberkiefer",
+      "latin": "Cranium · Maxilla",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 249954,
+        "triangles": 499951
+      }
+    },
+    {
+      "id": 82,
+      "source": "SKULL/SKULL_MANDIBLE.stl",
+      "group": "Schädel",
+      "vertices": 3959,
+      "triangles": 7964,
+      "name": "Unterkiefer",
+      "latin": "Mandibula",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 37820,
+        "triangles": 75705
+      }
+    },
+    {
+      "id": 83,
+      "source": "SPINAL_COLUMN/SACRUM.stl",
+      "group": "Wirbelsäule",
+      "vertices": 9463,
+      "triangles": 18966,
+      "name": "Kreuzbein und Steißbein",
+      "latin": "Os sacrum · Os coccygis",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 95702,
+        "triangles": 191444
+      }
+    },
+    {
+      "id": 84,
+      "source": "SPINAL_COLUMN/VERTEBRA_C1.stl",
+      "group": "Wirbelsäule",
+      "vertices": 1892,
+      "triangles": 3792,
+      "name": "Halswirbel C1",
+      "latin": "Atlas",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 15852,
+        "triangles": 31712
+      }
+    },
+    {
+      "id": 85,
+      "source": "SPINAL_COLUMN/VERTEBRA_C2.stl",
+      "group": "Wirbelsäule",
+      "vertices": 1724,
+      "triangles": 3456,
+      "name": "Halswirbel C2",
+      "latin": "Axis",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 14088,
+        "triangles": 28184
+      }
+    },
+    {
+      "id": 86,
+      "source": "SPINAL_COLUMN/VERTEBRA_C3.stl",
+      "group": "Wirbelsäule",
+      "vertices": 1381,
+      "triangles": 2770,
+      "name": "Halswirbel C3",
+      "latin": "Vertebra cervicalis III",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 10474,
+        "triangles": 20956
+      }
+    },
+    {
+      "id": 87,
+      "source": "SPINAL_COLUMN/VERTEBRA_C4.stl",
+      "group": "Wirbelsäule",
+      "vertices": 1395,
+      "triangles": 2798,
+      "name": "Halswirbel C4",
+      "latin": "Vertebra cervicalis IV",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 10620,
+        "triangles": 21248
+      }
+    },
+    {
+      "id": 88,
+      "source": "SPINAL_COLUMN/VERTEBRA_C5.stl",
+      "group": "Wirbelsäule",
+      "vertices": 1540,
+      "triangles": 3088,
+      "name": "Halswirbel C5",
+      "latin": "Vertebra cervicalis V",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 12150,
+        "triangles": 24308
+      }
+    },
+    {
+      "id": 89,
+      "source": "SPINAL_COLUMN/VERTEBRA_C6.stl",
+      "group": "Wirbelsäule",
+      "vertices": 1589,
+      "triangles": 3186,
+      "name": "Halswirbel C6",
+      "latin": "Vertebra cervicalis VI",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 12664,
+        "triangles": 25336
+      }
+    },
+    {
+      "id": 90,
+      "source": "SPINAL_COLUMN/VERTEBRA_C7.stl",
+      "group": "Wirbelsäule",
+      "vertices": 1774,
+      "triangles": 3552,
+      "name": "Halswirbel C7",
+      "latin": "Vertebra cervicalis VII",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 14594,
+        "triangles": 29192
+      }
+    },
+    {
+      "id": 91,
+      "source": "SPINAL_COLUMN/VERTEBRA_L1.stl",
+      "group": "Wirbelsäule",
+      "vertices": 2896,
+      "triangles": 5792,
+      "name": "Lendenwirbel L1",
+      "latin": "Vertebra lumbalis I",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 26378,
+        "triangles": 52756
+      }
+    },
+    {
+      "id": 92,
+      "source": "SPINAL_COLUMN/VERTEBRA_L2.stl",
+      "group": "Wirbelsäule",
+      "vertices": 3279,
+      "triangles": 6558,
+      "name": "Lendenwirbel L2",
+      "latin": "Vertebra lumbalis II",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 30412,
+        "triangles": 60824
+      }
+    },
+    {
+      "id": 93,
+      "source": "SPINAL_COLUMN/VERTEBRA_L3.stl",
+      "group": "Wirbelsäule",
+      "vertices": 3666,
+      "triangles": 7332,
+      "name": "Lendenwirbel L3",
+      "latin": "Vertebra lumbalis III",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 34482,
+        "triangles": 68964
+      }
+    },
+    {
+      "id": 94,
+      "source": "SPINAL_COLUMN/VERTEBRA_L4.stl",
+      "group": "Wirbelsäule",
+      "vertices": 3730,
+      "triangles": 7460,
+      "name": "Lendenwirbel L4",
+      "latin": "Vertebra lumbalis IV",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 35156,
+        "triangles": 70312
+      }
+    },
+    {
+      "id": 95,
+      "source": "SPINAL_COLUMN/VERTEBRA_L5.stl",
+      "group": "Wirbelsäule",
+      "vertices": 3616,
+      "triangles": 7232,
+      "name": "Lendenwirbel L5",
+      "latin": "Vertebra lumbalis V",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 33958,
+        "triangles": 67916
+      }
+    },
+    {
+      "id": 96,
+      "source": "SPINAL_COLUMN/VERTEBRA_L6.stl",
+      "group": "Wirbelsäule",
+      "vertices": 3772,
+      "triangles": 7544,
+      "name": "Lendenwirbel L6",
+      "latin": "Vertebra lumbalis VI",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 35604,
+        "triangles": 71208
+      }
+    },
+    {
+      "id": 97,
+      "source": "SPINAL_COLUMN/VERTEBRA_T1.stl",
+      "group": "Wirbelsäule",
+      "vertices": 1917,
+      "triangles": 3834,
+      "name": "Brustwirbel Th1",
+      "latin": "Vertebra thoracica I",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 16076,
+        "triangles": 32152
+      }
+    },
+    {
+      "id": 98,
+      "source": "SPINAL_COLUMN/VERTEBRA_T10.stl",
+      "group": "Wirbelsäule",
+      "vertices": 2364,
+      "triangles": 4728,
+      "name": "Brustwirbel Th10",
+      "latin": "Vertebra thoracica X",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 20786,
+        "triangles": 41572
+      }
+    },
+    {
+      "id": 99,
+      "source": "SPINAL_COLUMN/VERTEBRA_T11.stl",
+      "group": "Wirbelsäule",
+      "vertices": 2429,
+      "triangles": 4858,
+      "name": "Brustwirbel Th11",
+      "latin": "Vertebra thoracica XI",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 21466,
+        "triangles": 42932
+      }
+    },
+    {
+      "id": 100,
+      "source": "SPINAL_COLUMN/VERTEBRA_T12.stl",
+      "group": "Wirbelsäule",
+      "vertices": 2561,
+      "triangles": 5122,
+      "name": "Brustwirbel Th12",
+      "latin": "Vertebra thoracica XII",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 22856,
+        "triangles": 45712
+      }
+    },
+    {
+      "id": 101,
+      "source": "SPINAL_COLUMN/VERTEBRA_T2.stl",
+      "group": "Wirbelsäule",
+      "vertices": 1965,
+      "triangles": 3930,
+      "name": "Brustwirbel Th2",
+      "latin": "Vertebra thoracica II",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 16578,
+        "triangles": 33156
+      }
+    },
+    {
+      "id": 102,
+      "source": "SPINAL_COLUMN/VERTEBRA_T3.stl",
+      "group": "Wirbelsäule",
+      "vertices": 1990,
+      "triangles": 3980,
+      "name": "Brustwirbel Th3",
+      "latin": "Vertebra thoracica III",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 16844,
+        "triangles": 33688
+      }
+    },
+    {
+      "id": 103,
+      "source": "SPINAL_COLUMN/VERTEBRA_T4.stl",
+      "group": "Wirbelsäule",
+      "vertices": 1969,
+      "triangles": 3938,
+      "name": "Brustwirbel Th4",
+      "latin": "Vertebra thoracica IV",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 16620,
+        "triangles": 33240
+      }
+    },
+    {
+      "id": 104,
+      "source": "SPINAL_COLUMN/VERTEBRA_T5.stl",
+      "group": "Wirbelsäule",
+      "vertices": 1967,
+      "triangles": 3934,
+      "name": "Brustwirbel Th5",
+      "latin": "Vertebra thoracica V",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 16598,
+        "triangles": 33196
+      }
+    },
+    {
+      "id": 105,
+      "source": "SPINAL_COLUMN/VERTEBRA_T6.stl",
+      "group": "Wirbelsäule",
+      "vertices": 2015,
+      "triangles": 4030,
+      "name": "Brustwirbel Th6",
+      "latin": "Vertebra thoracica VI",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 17112,
+        "triangles": 34224
+      }
+    },
+    {
+      "id": 106,
+      "source": "SPINAL_COLUMN/VERTEBRA_T7.stl",
+      "group": "Wirbelsäule",
+      "vertices": 2085,
+      "triangles": 4170,
+      "name": "Brustwirbel Th7",
+      "latin": "Vertebra thoracica VII",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 17848,
+        "triangles": 35696
+      }
+    },
+    {
+      "id": 107,
+      "source": "SPINAL_COLUMN/VERTEBRA_T8.stl",
+      "group": "Wirbelsäule",
+      "vertices": 2165,
+      "triangles": 4330,
+      "name": "Brustwirbel Th8",
+      "latin": "Vertebra thoracica VIII",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 18684,
+        "triangles": 37368
+      }
+    },
+    {
+      "id": 108,
+      "source": "SPINAL_COLUMN/VERTEBRA_T9.stl",
+      "group": "Wirbelsäule",
+      "vertices": 2176,
+      "triangles": 4352,
+      "name": "Brustwirbel Th9",
+      "latin": "Vertebra thoracica IX",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 18798,
+        "triangles": 37596
+      }
+    },
+    {
+      "id": 109,
+      "source": "THORAX/RIB_10_LEFT.stl",
+      "group": "Brustkorb",
+      "vertices": 1956,
+      "triangles": 3908,
+      "name": "Rippe 10 · links",
+      "latin": "Costa X",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 16468,
+        "triangles": 32932
+      }
+    },
+    {
+      "id": 110,
+      "source": "THORAX/RIB_10_RIGHT.stl",
+      "group": "Brustkorb",
+      "vertices": 1787,
+      "triangles": 3570,
+      "name": "Rippe 10 · rechts",
+      "latin": "Costa X",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 14694,
+        "triangles": 29384
+      }
+    },
+    {
+      "id": 111,
+      "source": "THORAX/RIB_11_LEFT.stl",
+      "group": "Brustkorb",
+      "vertices": 1545,
+      "triangles": 3086,
+      "name": "Rippe 11 · links",
+      "latin": "Costa XI",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 12140,
+        "triangles": 24276
+      }
+    },
+    {
+      "id": 112,
+      "source": "THORAX/RIB_11_RIGHT.stl",
+      "group": "Brustkorb",
+      "vertices": 1600,
+      "triangles": 3196,
+      "name": "Rippe 11 · rechts",
+      "latin": "Costa XI",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 12722,
+        "triangles": 25440
+      }
+    },
+    {
+      "id": 113,
+      "source": "THORAX/RIB_12_LEFT.stl",
+      "group": "Brustkorb",
+      "vertices": 1080,
+      "triangles": 2156,
+      "name": "Rippe 12 · links",
+      "latin": "Costa XII",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 7246,
+        "triangles": 14488
+      }
+    },
+    {
+      "id": 114,
+      "source": "THORAX/RIB_12_RIGHT.stl",
+      "group": "Brustkorb",
+      "vertices": 1259,
+      "triangles": 2514,
+      "name": "Rippe 12 · rechts",
+      "latin": "Costa XII",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 9126,
+        "triangles": 18248
+      }
+    },
+    {
+      "id": 115,
+      "source": "THORAX/RIB_1_LEFT.stl",
+      "group": "Brustkorb",
+      "vertices": 1647,
+      "triangles": 3290,
+      "name": "Rippe 1 · links",
+      "latin": "Costa I",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 13220,
+        "triangles": 26436
+      }
+    },
+    {
+      "id": 116,
+      "source": "THORAX/RIB_1_RIGHT.stl",
+      "group": "Brustkorb",
+      "vertices": 1758,
+      "triangles": 3512,
+      "name": "Rippe 1 · rechts",
+      "latin": "Costa I",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 14382,
+        "triangles": 28760
+      }
+    },
+    {
+      "id": 117,
+      "source": "THORAX/RIB_2_LEFT.stl",
+      "group": "Brustkorb",
+      "vertices": 1937,
+      "triangles": 3870,
+      "name": "Rippe 2 · links",
+      "latin": "Costa II",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 16270,
+        "triangles": 32536
+      }
+    },
+    {
+      "id": 118,
+      "source": "THORAX/RIB_2_RIGHT.stl",
+      "group": "Brustkorb",
+      "vertices": 1848,
+      "triangles": 3692,
+      "name": "Rippe 2 · rechts",
+      "latin": "Costa II",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 15330,
+        "triangles": 30656
+      }
+    },
+    {
+      "id": 119,
+      "source": "THORAX/RIB_3_LEFT.stl",
+      "group": "Brustkorb",
+      "vertices": 2074,
+      "triangles": 4144,
+      "name": "Rippe 3 · links",
+      "latin": "Costa III",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 17712,
+        "triangles": 35420
+      }
+    },
+    {
+      "id": 120,
+      "source": "THORAX/RIB_3_RIGHT.stl",
+      "group": "Brustkorb",
+      "vertices": 2006,
+      "triangles": 4008,
+      "name": "Rippe 3 · rechts",
+      "latin": "Costa III",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 16996,
+        "triangles": 33988
+      }
+    },
+    {
+      "id": 121,
+      "source": "THORAX/RIB_4_LEFT.stl",
+      "group": "Brustkorb",
+      "vertices": 2163,
+      "triangles": 4322,
+      "name": "Rippe 4 · links",
+      "latin": "Costa IV",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 18642,
+        "triangles": 37280
+      }
+    },
+    {
+      "id": 122,
+      "source": "THORAX/RIB_4_RIGHT.stl",
+      "group": "Brustkorb",
+      "vertices": 2119,
+      "triangles": 4234,
+      "name": "Rippe 4 · rechts",
+      "latin": "Costa IV",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 18188,
+        "triangles": 36372
+      }
+    },
+    {
+      "id": 123,
+      "source": "THORAX/RIB_5_LEFT.stl",
+      "group": "Brustkorb",
+      "vertices": 2263,
+      "triangles": 4522,
+      "name": "Rippe 5 · links",
+      "latin": "Costa V",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 19698,
+        "triangles": 39392
+      }
+    },
+    {
+      "id": 124,
+      "source": "THORAX/RIB_5_RIGHT.stl",
+      "group": "Brustkorb",
+      "vertices": 2232,
+      "triangles": 4460,
+      "name": "Rippe 5 · rechts",
+      "latin": "Costa V",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 19378,
+        "triangles": 38752
+      }
+    },
+    {
+      "id": 125,
+      "source": "THORAX/RIB_6_LEFT.stl",
+      "group": "Brustkorb",
+      "vertices": 2254,
+      "triangles": 4504,
+      "name": "Rippe 6 · links",
+      "latin": "Costa VI",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 19600,
+        "triangles": 39196
+      }
+    },
+    {
+      "id": 126,
+      "source": "THORAX/RIB_6_RIGHT.stl",
+      "group": "Brustkorb",
+      "vertices": 2295,
+      "triangles": 4586,
+      "name": "Rippe 6 · rechts",
+      "latin": "Costa VI",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 20036,
+        "triangles": 40068
+      }
+    },
+    {
+      "id": 127,
+      "source": "THORAX/RIB_7_LEFT.stl",
+      "group": "Brustkorb",
+      "vertices": 2401,
+      "triangles": 4798,
+      "name": "Rippe 7 · links",
+      "latin": "Costa VII",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 21152,
+        "triangles": 42300
+      }
+    },
+    {
+      "id": 128,
+      "source": "THORAX/RIB_7_RIGHT.stl",
+      "group": "Brustkorb",
+      "vertices": 2426,
+      "triangles": 4848,
+      "name": "Rippe 7 · rechts",
+      "latin": "Costa VII",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 21414,
+        "triangles": 42824
+      }
+    },
+    {
+      "id": 129,
+      "source": "THORAX/RIB_8_LEFT.stl",
+      "group": "Brustkorb",
+      "vertices": 2338,
+      "triangles": 4672,
+      "name": "Rippe 8 · links",
+      "latin": "Costa VIII",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 20490,
+        "triangles": 40976
+      }
+    },
+    {
+      "id": 130,
+      "source": "THORAX/RIB_8_RIGHT.stl",
+      "group": "Brustkorb",
+      "vertices": 2289,
+      "triangles": 4574,
+      "name": "Rippe 8 · rechts",
+      "latin": "Costa VIII",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 19978,
+        "triangles": 39952
+      }
+    },
+    {
+      "id": 131,
+      "source": "THORAX/RIB_9_LEFT.stl",
+      "group": "Brustkorb",
+      "vertices": 2167,
+      "triangles": 4330,
+      "name": "Rippe 9 · links",
+      "latin": "Costa IX",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 18694,
+        "triangles": 37384
+      }
+    },
+    {
+      "id": 132,
+      "source": "THORAX/RIB_9_RIGHT.stl",
+      "group": "Brustkorb",
+      "vertices": 2182,
+      "triangles": 4360,
+      "name": "Rippe 9 · rechts",
+      "latin": "Costa IX",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 18842,
+        "triangles": 37680
+      }
+    },
+    {
+      "id": 133,
+      "source": "THORAX/STERNUM.stl",
+      "group": "Brustkorb",
+      "vertices": 3326,
+      "triangles": 6648,
+      "name": "Brustbein",
+      "latin": "Sternum",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 30894,
+        "triangles": 61784
+      }
+    },
+    {
+      "id": 134,
+      "source": "UPPER_EXTREMITY_LEFT/CLAVICLE_LEFT.stl",
+      "group": "Schulter und Arm",
+      "vertices": 2177,
+      "triangles": 4350,
+      "name": "Schlüsselbein · links",
+      "latin": "Clavicula",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 18794,
+        "triangles": 37584
+      }
+    },
+    {
+      "id": 135,
+      "source": "UPPER_EXTREMITY_LEFT/HUMERUS_LEFT.stl",
+      "group": "Schulter und Arm",
+      "vertices": 5827,
+      "triangles": 11650,
+      "name": "Oberarmknochen · links",
+      "latin": "Humerus",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 57220,
+        "triangles": 114436
+      }
+    },
+    {
+      "id": 136,
+      "source": "UPPER_EXTREMITY_LEFT/RADIUS_LEFT.stl",
+      "group": "Schulter und Arm",
+      "vertices": 2837,
+      "triangles": 5670,
+      "name": "Speiche · links",
+      "latin": "Radius",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 25740,
+        "triangles": 51476
+      }
+    },
+    {
+      "id": 137,
+      "source": "UPPER_EXTREMITY_LEFT/SCAPULA_LEFT.stl",
+      "group": "Schulter und Arm",
+      "vertices": 7405,
+      "triangles": 14806,
+      "name": "Schulterblatt · links",
+      "latin": "Scapula",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 73828,
+        "triangles": 147652
+      }
+    },
+    {
+      "id": 138,
+      "source": "UPPER_EXTREMITY_LEFT/ULNA_LEFT.stl",
+      "group": "Schulter und Arm",
+      "vertices": 3099,
+      "triangles": 6194,
+      "name": "Elle · links",
+      "latin": "Ulna",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 28502,
+        "triangles": 57000
+      }
+    },
+    {
+      "id": 139,
+      "source": "UPPER_EXTREMITY_RIGHT/CLAVICLE_RIGHT.stl",
+      "group": "Schulter und Arm",
+      "vertices": 2281,
+      "triangles": 4558,
+      "name": "Schlüsselbein · rechts",
+      "latin": "Clavicula",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 19886,
+        "triangles": 39768
+      }
+    },
+    {
+      "id": 140,
+      "source": "UPPER_EXTREMITY_RIGHT/HUMERUS_RIGHT.stl",
+      "group": "Schulter und Arm",
+      "vertices": 5288,
+      "triangles": 10572,
+      "name": "Oberarmknochen · rechts",
+      "latin": "Humerus",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 51544,
+        "triangles": 103084
+      }
+    },
+    {
+      "id": 141,
+      "source": "UPPER_EXTREMITY_RIGHT/RADIUS_RIGHT.stl",
+      "group": "Schulter und Arm",
+      "vertices": 2472,
+      "triangles": 4940,
+      "name": "Speiche · rechts",
+      "latin": "Radius",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 21902,
+        "triangles": 43800
+      }
+    },
+    {
+      "id": 142,
+      "source": "UPPER_EXTREMITY_RIGHT/SCAPULA_RIGHT.stl",
+      "group": "Schulter und Arm",
+      "vertices": 7379,
+      "triangles": 14754,
+      "name": "Schulterblatt · rechts",
+      "latin": "Scapula",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 73548,
+        "triangles": 147092
+      }
+    },
+    {
+      "id": 143,
+      "source": "UPPER_EXTREMITY_RIGHT/ULNA_RIGHT.stl",
+      "group": "Schulter und Arm",
+      "vertices": 1752,
+      "triangles": 3500,
+      "name": "Elle · rechts",
+      "latin": "Ulna",
+      "color": "#ebd6b8",
+      "detail": {
+        "vertices": 14316,
+        "triangles": 28628
+      }
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ganzkörper",
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143
+      ]
+    },
+    {
+      "name": "Schultergürtel",
+      "ids": [
+        134,
+        135,
+        137,
+        139,
+        140,
+        142
+      ]
+    }
+  ]
+}

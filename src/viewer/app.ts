@@ -4,6 +4,7 @@ import { views, nameOf, type Layer, type Route, type View, type Group } from '..
 import { findParts } from '../model/search.ts';
 import { syncTeaching } from './teaching.ts';
 import { bindCamera } from './camera.ts';
+import { openReference, referenceResults } from './references.ts';
 import { initDocument } from './document.ts';
 import { frameModel, type Frame } from './frame.ts';
 import { labels, labelControls, hint } from './labels.ts';
@@ -13,6 +14,7 @@ import { about, details, menu, searchResults, organGallery } from './panels.ts';
 import { $, clamp, setButton } from './ui.ts';
 
 initDocument();
+openReference();
 async function begin() {
   const view = $('view'),
     slider = $('slider'),
@@ -376,14 +378,17 @@ async function begin() {
       const term = input.value.trim();
       $('groups').hidden = !!term;
       results.hidden = !term;
-      results.innerHTML = term ? searchResults(findParts(term)) : '';
+      const found = findParts(term);
+      const refs = term ? referenceResults(term) : '';
+      const none = refs && !found.matches.length && !found.related.length && !found.info;
+      results.innerHTML = term ? (none ? '' : searchResults(found)) + refs : '';
       panel.scrollTop = 0;
     }
     input.oninput = filter;
     input.onkeydown = (e) => {
       if (e.key === 'Enter' || e.key === 'ArrowDown') {
         e.preventDefault();
-        const first = results.querySelector('button');
+        const first = results.querySelector<HTMLElement>('button,a');
         if (e.key === 'Enter') first?.click();
         else first?.focus();
       }
@@ -391,7 +396,7 @@ async function begin() {
     results.onkeydown = (e) => {
       if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
       e.preventDefault();
-      const list = Array.from(results.querySelectorAll('button'));
+      const list = Array.from(results.querySelectorAll<HTMLElement>('button,a'));
       const i = list.findIndex((b) => b === document.activeElement);
       if (i === 0 && e.key === 'ArrowUp') input.focus();
       else list[i + (e.key === 'ArrowDown' ? 1 : -1)]?.focus();

@@ -1,0 +1,20 @@
+Weibliches Becken
+
+Kristen Browne und Heidi Schlehlein · HuBMAP, Visible Human Female, National Library of Medicine.
+
+https://humanatlas.io/3d-reference-library
+
+fallopian-tube-female-left v1.2 · https://doi.org/10.48539/HBM529.KBQT.896
+fallopian-tube-female-right v1.2 · https://doi.org/10.48539/HBM952.XJJV.857
+ovary-female-left v1.3 · https://doi.org/10.48539/HBM695.KCXS.294
+ovary-female-right v1.3 · https://doi.org/10.48539/HBM277.TVMB.676
+pelvis-female v1.3 · https://doi.org/10.48539/HBM853.VCFM.778
+urinary-bladder-female v1.2 · https://doi.org/10.48539/HBM595.LMKX.573
+uterus-female v1.2 · https://doi.org/10.48539/HBM627.VTKD.892
+
+Die Oberflächen „cornua“ und „abdominal_ostium_of_uterine_tube“ wurden jeweils in eine rechte und eine linke Seite aufgeteilt. Die zweite liegt im Modell am Übergang zur Gebärmutter. Die Bezeichnung der Quelldatei ist anatomisch uneindeutig. Kleine Spalten zwischen den unabhängigen Netzen sind möglich.
+
+Bearbeitung für Anatomie 3D · Auswahl, Umrechnung in Millimeter, deutsche Beschriftungen, Farben, Vereinfachung und Komprimierung.
+
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+

@@ -4,9 +4,10 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.ts",
+    "build:studies": "node scripts/scans/knee.ts && node scripts/scans/abdomen.ts && node scripts/joints.mjs && node scripts/female.ts && npm run build",
     "build:model": "node scripts/build.ts --model",
     "build:preview": "node scripts/build.ts --preview",
-    "test": "node tests/model.ts && node tests/navigation.ts && node tests/detail.ts && node tests/search.ts && node tests/landmarks.ts && node tests/organs.ts",
+    "test": "node tests/model.ts && node tests/navigation.ts && node tests/detail.ts && node tests/search.ts && node tests/landmarks.ts && node tests/organs.ts && node tests/studies.ts",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint --deny-warnings src scripts tests",
     "format": "prettier --write src scripts tests package.json tsconfig.json",
@@ -14,7 +15,8 @@
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
     "build:detail": "node scripts/detail.ts && node scripts/build.ts",
     "audit:anatomy": "node --max-old-space-size=5500 scripts/inventory.ts && node --max-old-space-size=5500 scripts/joins.ts && node tests/search.ts --record",
-    "test:browser": "node tests/browser.mjs"
+    "test:browser": "node tests/browser.mjs",
+    "test:studies": "node tests/studies-browser.mjs"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "6.0.1",

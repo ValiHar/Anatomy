@@ -8,6 +8,25 @@ Die Übersicht startet mit allen **1.053 Teilmodellen in Körperlage**. Über da
 
 [![Gesamter Körper in der Vorderansicht mit deutschen und lateinischen Beschriftungen](docs/anatomie.jpg)](https://valihar.github.io/Anatomy/)
 
+## Detailatlas · Schnittbilder und Gelenke
+
+Öffne **Detailatlas** neben der Suche. Im linken Knie kannst du den **Außenmeniskus** im MRT anklicken. Die entsprechende Struktur leuchtet im 3D-Modell auf. Wähle dann den **Innenmeniskus** in der Liste. Das MRT springt zu Schicht 39, wo seine markierte Fläche am größten ist. Mit **Schnitt** legst du die Ebene im Modell frei.
+
+[![Linkes Knie in 3D mit deckungsgleicher axialer MRT-Schicht und auswählbaren Strukturen](docs/studies/knee.jpg)](docs/studies/README.md)
+
+| Referenz | Wählbare Teile | Beispiel |
+| --- | ---: | --- |
+| [Knie · MRT](Lizenzen/Knee.md) | 48 | Beide Menisken, Kreuzbänder und Knorpel in 119 Schichten verfolgen |
+| [Bauchraum · CT](Lizenzen/Abdomen.md) | 94 | Nieren, Leber und Gefäße in 113 Schichten vergleichen |
+| [Rechte Schulter](Lizenzen/Joints.md) | 96 | Rotatorenmanschette, Gelenklippe und Schleimbeutel freilegen |
+| [Rechte Hand](Lizenzen/Joints.md) | 190 | Den Mittelnerv im Karpaltunnel finden und die Beugesehnen einblenden |
+| [Weibliches Becken](Lizenzen/Female.md) | 41 | Gebärmutter, Eierstöcke, Eileiter, Harnblase und Beckenknochen einzeln betrachten |
+| [Weibliches Skelett](Lizenzen/Female.md) | 143 | Aus CT-Daten rekonstruierte Knochen einzeln in HD öffnen |
+
+Die Suche im Körperatlas findet auch die **612 Teile der sechs Referenzmodelle**. 541 davon haben zusätzlich eine lateinische Bezeichnung. Die Referenzen bleiben räumlich getrennt. Mehrere Modelle können denselben Knochen zeigen. Bei 20 Knochen führt ein Link direkt zur passenden Körperseite im CT-Skelett und wieder zurück.
+
+Durchblättern funktioniert mit Mausrad, Regler, Pfeiltasten am Bild oder durch vertikales Ziehen. **Markierung** blendet die Farben ein oder aus. Mit **1×** wechselst du zu 2× und 3×. Vergrößerte Bilder kannst du durch Ziehen verschieben. Die [Anleitung zum Detailatlas](docs/studies/README.md) beschreibt Direktlinks, Ladegrößen, Tests und Grenzen.
+
 ## Organaufbau
 
 Über **[Organe](https://valihar.github.io/Anatomy/#organe) → Alle 15** öffnest du die Galerie. Die 15 Organmodelle enthalten **205 zusätzliche Teile** in **59 Ansichten**. Mit **Organ wechseln** kommst du zurück zur Galerie.
@@ -115,13 +134,13 @@ Fahre mit der Maus über das Modell, um auch Strukturen ohne eigene Linie zu erk
 | Anatomische Region | Unter **Strukturen** neben einer Gruppe auf **Ansehen** klicken, etwa für [Arm und Hand](https://valihar.github.io/Anatomy/#arm) oder [Nieren und Harnwege](https://valihar.github.io/Anatomy/#harnwege). |
 | Teile vergleichen | **Ausblenden** entfernt eine Struktur aus der aktuellen Ansicht. Über **Einblenden** erscheinen die ausgeblendeten Teile wieder. |
 | Navigation | **Esc** schließt eine Ebene. **R** setzt alle Ansichten zurück. Kamera, Beschriftungen, ausgeblendete Teile und Reglerstand bleiben beim Ansichtswechsel erhalten. |
-| Offline nutzen | Über das Downloadsymbol die einzelne HTML-Datei speichern. Alle Einzelteile und Bewegungen stehen in der Grundauflösung zur Verfügung. Die zusätzlichen HD-Oberflächen und externen Quellen benötigen Internet. |
+| Offline nutzen | Über das Downloadsymbol die einzelne HTML-Datei speichern. Alle Einzelteile und Bewegungen stehen in der Grundauflösung zur Verfügung. Der separate Detailatlas, die zusätzlichen HD-Oberflächen und externe Quellen sind online verfügbar. |
 
 ## Modell und Grenzen
 
-Der Atlas umfasst 31 Haupt- und Regionalansichten und 350 Strukturen und Gruppen. Davon lassen sich 142 weiter zerlegen. Die **1.258 einzeln wählbaren Teilmodelle** setzen sich aus den 1.053 Teilen der Körperansicht und den 205 Teilen der separaten Organmodelle zusammen. Einige Quelldateien stellen einen Verbund dar, etwa mehrere kleine Gefäße. Ein Teilmodell entspricht daher nicht immer einer einzelnen anatomischen Struktur.
+Der Körperatlas umfasst 31 Haupt- und Regionalansichten und 350 Strukturen und Gruppen. Davon lassen sich 142 weiter zerlegen. Die **1.258 einzeln wählbaren Teilmodelle** setzen sich aus den 1.053 Teilen der Körperansicht und den 205 Teilen der separaten Organmodelle zusammen. Einige Quelldateien stellen einen Verbund dar, etwa mehrere kleine Gefäße. Ein Teilmodell entspricht daher nicht immer einer einzelnen anatomischen Struktur.
 
-Das eingebettete Modell umfasst 2.269.289 Dreiecke. Online lädt jede Nahansicht nur die zugehörigen feineren Oberflächen. Sobald die Daten verfügbar sind, erscheint **HD**. Alle 350 Detaildateien zusammen umfassen 19.370.702 Dreiecke. Die Kamera lässt sich bis auf das Zehnfache der eingepassten Ansicht vergrößern.
+Das Grundmodell umfasst 2.269.289 Dreiecke. Die feine Schattierung an Knochen, Muskeln und Sehnen ist schematisch. Online lädt jede Nahansicht nur die zugehörigen feineren Oberflächen. Sobald die Daten verfügbar sind, erscheint **HD**. Alle 350 Detaildateien zusammen umfassen 19.370.702 Dreiecke. Die Kamera lässt sich bis auf das Zehnfache der eingepassten Ansicht vergrößern.
 
 [![Großhirn mit farblich getrennten Hirnwindungen](docs/grosshirn.jpg)](https://valihar.github.io/Anatomy/#grosshirn)
 
@@ -131,6 +150,8 @@ Die Körpergeometrie basiert auf der [erwachsenen männlichen BodyParts3D-Refere
 
 Die Bedienung, die Kamera, die Geometriekompression, die vorberechnete Verschattung, der Software-Renderer und der HTML-Build basieren auf dem Projekt [BMW B48](https://github.com/ValiHar/BMW-B48). Die Hinweise zu Three.js, Montserrat, esbuild und meshoptimizer stehen in [Lizenzen](Lizenzen/).
 
+Für Schulter und Hand verwenden wir die Oberflächen und Texturen von [AnatomyTOOL](https://anatomytool.org/open3dmodel-create) unter [CC BY-SA 4.0](Lizenzen/Joints.md). Die bearbeiteten Daten des Surgical Planning Laboratory unterliegen der 3D Slicer License, Teil B. Der vollständige Lizenztext liegt dem [Knie](dist/studies/knee/LICENSE.txt) und dem [Bauchraum](dist/studies/abdomen/LICENSE.txt) bei. Das [weibliche Becken und Skelett](Lizenzen/Female.md) basieren auf dem Human Reference Atlas und BoneHub unter CC BY 4.0.
+
 ## Daten und Prüfung
 
 Der [Prüfbericht](docs/accuracy/README.md) dokumentiert Messwerte und offene Fragen. Die [Tests der Organmodelle](docs/accuracy/organs.md) zeigen die Schnitte auf dem Desktop und in der mobilen Offline-Kopie. Bei fünf Teilen der Lunge und der Harnblase verwendet die Quelle dieselbe Kennung für unterschiedliche Strukturen. Die betroffenen Karten erklären die Zuordnung.
@@ -139,22 +160,26 @@ Die automatischen Tests prüfen alle 205 zusätzlichen Teile nach deutschem Name
 
 ## Entwicklung
 
-[dist/index.html](dist/index.html) lässt sich direkt im Browser öffnen. Für Änderungen am Viewer genügen Node.js und npm. Getestet mit Node.js 26.
+Für den vollständigen Atlas starte den lokalen Server aus dem Projektverzeichnis. Ohne Server öffnet [dist/Anatomie-3D.html](dist/Anatomie-3D.html) die Offline-Kopie des Körperatlas. Für Änderungen am Viewer genügen Node.js und npm. Getestet mit Node.js 26.
 
 ```sh
 npm ci
 npm run build
 npm run check
+python3 -m http.server 4182 --bind 127.0.0.1 --directory dist
 ```
 
-- `npm run build` bündelt Viewer, Schriften und die gespeicherte Geometrie zu einer eigenständigen HTML-Datei.
+Öffne danach [den Körperatlas](http://127.0.0.1:4182/) oder [den Detailatlas](http://127.0.0.1:4182/studies/?view=knee).
+
+- `npm run build` baut beide Viewer mit den versionierten Daten, schreibt die komprimierte Grundgeometrie nach `dist/base.bin` und erzeugt die eigenständige Offline-Datei.
+- `npm run build:studies` erzeugt die sechs Datensätze mit ihren Bildern und Texturen aus den geprüften Originalen neu. Dafür werden `curl` und `unzip` benötigt. Die Dateien in `.cache/` werden wiederverwendet.
+- `npm run test:studies` prüft die sechs Modelle, die Verbindung von Schnittbild und Oberfläche, den Wechsel zum CT-Skelett und das Nachladen im installierten Chrome. Der lokale Server muss laufen. Screenshots landen in `.cache/studies-browser/`.
 - `npm run build:model` lädt beim ersten Mal die OBJ-Archive der Versionen 3.0 und 4.0 in `.cache/`, richtet die Gefäße am Skelett aus, erzeugt die [schematischen Verläufe](scripts/paths.ts), vereinfacht die Geometrie, berechnet die Verschattung und baut die Seite neu. Die [versionierten GLB-Dateien](src/model/hraSources.ts) der Organmodelle werden in `.cache/hra/` gespeichert und per SHA-256 geprüft. Dafür werden curl, unzip und ein C++17-Compiler benötigt. Unter Linux lässt sich OpenMP mit `OPENMP=0` abschalten.
 - `npm run build:detail` erzeugt die feineren Geometrien in `dist/detail/` und aktualisiert die Dateiversionen im Viewer. Dafür werden das feinere 3.0-Archiv, die 4.0-Oberflächen ohne weitere Polygonreduktion und dichter abgetastete Kurven verwendet. Für die [Organmodelle](src/model/organs.ts) werden die ausgewählten Flächen mit bis zu 78.000 Dreiecken pro Teil aufbereitet. Nach Änderungen an Kurven, Reihenfolge, Zuordnung oder Materialien zuerst `npm run build:model`, dann `npm run build:detail` und `npm run audit:anatomy` ausführen.
-- `python3 -m http.server 4182 --bind 127.0.0.1 --directory dist` stellt beide Auflösungen für einen lokalen Test unter `http://127.0.0.1:4182/` bereit.
 - `npm run build:preview` erzeugt eine Vorschau in `.cache/preview/` ohne vorberechnete Verschattung.
-- `npm run check` prüft Typen, Lint-Regeln, Formatierung, den Geometriedecoder, die Körperseiten, die Zuordnung und Platzierung der Beschriftungen, getrennte Teile in der Vorderansicht, den Atemzyklus, Suchbegriffe und Direktlinks.
+- `npm run check` prüft Typen, Lint-Regeln, Formatierung, den Geometriedecoder, die Körperseiten, die Zuordnung und Platzierung der Beschriftungen, getrennte Teile in der Vorderansicht, den Atemzyklus, Suchbegriffe und Direktlinks. Der Test für den Detailatlas dekodiert alle sechs Modelle, die 143 HD-Dateien und sämtliche 232 Schnittbilder.
 - `npm run audit:anatomy` erzeugt nach dem Modellbau das [Inventar](docs/accuracy/inventory.json), die [Quellennachweise](docs/accuracy/sources.json), Messungen und Suchergebnisse. Der erste Lauf lädt zusätzlich die Tabellen und das PART-OF-Archiv. Geänderte Archivprüfsummen erfordern eine erneute Quellenprüfung.
-- `npm run test:browser` verwendet das installierte Chrome und den lokalen Server auf Port 4182. Es prüft die HD-Umschaltung, erstellt die Offline-Kopie über den Downloadknopf und öffnet sie bei abgeschaltetem Netzwerk in einer mobilen Ansicht. Mit `ATLAS_URL` lässt sich die lokale Testadresse ändern.
+- `npm run test:browser` verwendet das installierte Chrome und den lokalen Server auf Port 4182. Es prüft die HD-Umschaltung, erstellt die Offline-Kopie über den Downloadknopf und öffnet sie bei abgeschaltetem Netzwerk in einer mobilen Ansicht. Mit `ATLAS_URL` lässt sich die lokale Testadresse ändern. `ATLAS_REPORT` legt für beide Browsertests ein alternatives Ausgabeverzeichnis fest.
 
 Der [Katalog](src/model/catalog.ts) definiert die übergeordneten Strukturen. Die [Einzelteile](src/model/components.ts) sind über ihre Quelldateien zugeordnet. Ihre [Explosionsansicht](src/viewer/explode.ts) berücksichtigt die tatsächlichen Abmessungen. Die [Geometrieaufbereitung](scripts/geometry.ts) erhält die gemeinsame Ausgangslage der Organe. Die Y-Achse zeigt nach oben, positives X zur linken Körperseite und positives Z nach vorn. [Bewegungen](src/viewer/motion.ts), [Ansichten](src/viewer/navigation.ts) und [Beschriftungen](src/viewer/labels.ts) lassen sich getrennt anpassen.
 

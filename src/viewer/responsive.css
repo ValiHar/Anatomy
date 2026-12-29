@@ -572,3 +572,160 @@
     width: min(394px, 100% - 310px);
   }
 }
+#studies {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: var(--size);
+  height: 40px;
+  padding: 0 12px;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  margin-right: 5px;
+}
+#studies:hover {
+  background: #55757148;
+}
+.refs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 12px 0;
+}
+.refs h3 {
+  grid-column: 1/-1;
+  margin: 4px 0 !important;
+}
+#results .refs {
+  grid-template-columns: 1fr;
+}
+.refs a:only-of-type {
+  grid-column: 1/-1;
+}
+.refs a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #55757124;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1.45;
+  min-height: 40px;
+  gap: 4px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 7px 10px;
+  overflow-wrap: anywhere;
+}
+.refs a:hover {
+  background: #55757148;
+}
+.refs small {
+  display: block;
+  color: var(--muted);
+}
+@media (min-width: 721px) and (max-width: 1520px) {
+  #list span,
+  #list kbd {
+    display: none;
+  }
+  #list {
+    padding: 0;
+    width: var(--size);
+    margin: 0;
+  }
+}
+@media (min-width: 721px) and (max-width: 1170px), (max-width: 540px), (max-height: 520px) {
+  #studies span {
+    display: none;
+  }
+  #studies {
+    width: var(--size);
+    height: var(--size);
+    margin: 0;
+    padding: 0;
+  }
+}
+@media (min-width: 721px) and (max-width: 950px) {
+  nav {
+    gap: 10px;
+  }
+  nav button {
+    font-size: 12px;
+  }
+  header {
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+  }
+  nav {
+    justify-self: center;
+  }
+}
+@media (min-width: 721px) and (max-width: 803px), (max-height: 520px) and (orientation: landscape) {
+  .utilities {
+    gap: 0;
+  }
+  .utilities button,
+  #studies,
+  #list {
+    min-width: 31px;
+    width: 31px;
+  }
+  #studies {
+    height: 34px;
+  }
+}
+@media (min-width: 1171px) and (max-width: 1260px) {
+  nav {
+    gap: 22px;
+  }
+}
+@media (max-width: 540px) and (min-height: 521px) {
+  #list span {
+    display: none;
+  }
+  #list {
+    width: var(--size);
+    padding: 0;
+    margin: 0;
+  }
+}
+@media (max-width: 425px) {
+  .brand small {
+    display: none;
+  }
+}
+@media (max-width: 540px) and (min-height: 521px) {
+  #studies {
+    width: auto;
+    padding-inline: 8px;
+    height: 36px;
+    font-size: 11px;
+  }
+  #studies span {
+    display: inline;
+  }
+  #studies svg {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  #studies {
+    width: 34px;
+    min-width: 34px;
+    padding: 0;
+  }
+  #studies span {
+    display: none;
+  }
+  #studies svg {
+    display: block;
+  }
+}

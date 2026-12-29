@@ -2,17 +2,19 @@ import { icons } from './icons.ts';
 import { $, icon, setButton } from './ui.ts';
 export function initDocument() {
   const buttons = document.querySelectorAll<HTMLButtonElement>('button[data-i]');
-  const html =
-    '<!doctype html>\n<html lang="de"><head>' +
-    Array.from(document.head.childNodes)
-      .filter((e) => e.nodeType === 8 || ['META', 'STYLE', 'TITLE', 'LINK'].includes(e.nodeName))
-      .map((e) => (e.nodeType === 8 ? '<!--' + e.textContent + '-->' : (e as Element).outerHTML))
-      .join('') +
-    '</head><body>' +
-    $('app').outerHTML +
-    $('geometry').outerHTML +
-    $('viewer').outerHTML +
-    '</body></html>';
+  const online = !!$('geometry').dataset.src;
+  const html = online
+    ? ''
+    : '<!doctype html>\n<html lang="de"><head>' +
+      Array.from(document.head.childNodes)
+        .filter((e) => e.nodeType === 8 || ['META', 'STYLE', 'TITLE', 'LINK'].includes(e.nodeName))
+        .map((e) => (e.nodeType === 8 ? '<!--' + e.textContent + '-->' : (e as Element).outerHTML))
+        .join('') +
+      '</head><body>' +
+      $('app').outerHTML +
+      $('geometry').outerHTML +
+      $('viewer').outerHTML +
+      '</body></html>';
   for (const b of buttons) {
     const name = b.dataset.i;
     if (name && Object.hasOwn(icons, name))
@@ -28,11 +30,13 @@ export function initDocument() {
   $('save').onclick = () => {
     const link = document.createElement('a');
     link.download = 'Anatomie-3D.html';
-    link.href = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+    link.href = online
+      ? './Anatomie-3D.html'
+      : URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
     document.body.append(link);
     link.click();
     link.remove();
-    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    if (!online) setTimeout(() => URL.revokeObjectURL(link.href), 30000);
   };
   if (!document.fullscreenEnabled) $('fullscreen').hidden = true;
   $('fullscreen').onclick = async () => {
