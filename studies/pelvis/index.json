@@ -1,0 +1,496 @@
+{
+  "title": "Weibliches Becken",
+  "source": "Human Reference Atlas",
+  "credit": "Kristen Browne und Heidi Schlehlein · HuBMAP, Visible Human Female, National Library of Medicine.",
+  "url": "https://humanatlas.io/3d-reference-library",
+  "license": "CC BY 4.0",
+  "description": "Beckenring, Gebärmutter, Eileiter, Eierstöcke und Harnblase aus sieben HRA-Modellen in ihrer gemeinsamen Ausgangslage. Die Übergänge zwischen Eileitern und Gebärmutter sind nach ihrer Lage im Modell benannt.",
+  "parts": [
+    {
+      "id": 1,
+      "latin": "Infundibulum tubae uterinae",
+      "source": "fallopian-tube-female-left/VH_F_uterine_tube_infundibulum_L",
+      "vertices": 1098,
+      "triangles": 2116,
+      "name": "Eileitertrichter · links",
+      "group": "Eileiter",
+      "color": "#ffa595"
+    },
+    {
+      "id": 2,
+      "latin": "Fimbriae tubae uterinae",
+      "source": "fallopian-tube-female-left/VH_F_fibria_of_uterine_tube_L",
+      "vertices": 1456,
+      "triangles": 2832,
+      "name": "Fimbrien · links",
+      "group": "Eileiter",
+      "color": "#c75078"
+    },
+    {
+      "id": 3,
+      "latin": "Isthmus tubae uterinae",
+      "source": "fallopian-tube-female-left/VH_F_isthmus_of_fallopian_tube_L",
+      "vertices": 976,
+      "triangles": 1870,
+      "name": "Eileiterenge · links",
+      "group": "Eileiter",
+      "color": "#fb8b6d"
+    },
+    {
+      "id": 4,
+      "latin": "Ampulla tubae uterinae",
+      "source": "fallopian-tube-female-left/VH_F_ampulla_of_uterine_tube_L",
+      "vertices": 5752,
+      "triangles": 11424,
+      "name": "Eileiterampulle · links",
+      "group": "Eileiter",
+      "color": "#dc6874"
+    },
+    {
+      "id": 5,
+      "latin": "Ampulla tubae uterinae",
+      "source": "fallopian-tube-female-right/VH_F_ampulla_of_uterine_tube_R",
+      "vertices": 5260,
+      "triangles": 10440,
+      "name": "Eileiterampulle · rechts",
+      "group": "Eileiter",
+      "color": "#dc6874"
+    },
+    {
+      "id": 6,
+      "latin": "Isthmus tubae uterinae",
+      "source": "fallopian-tube-female-right/VH_F_isthmus_of_fallopian_tube_R",
+      "vertices": 840,
+      "triangles": 1600,
+      "name": "Eileiterenge · rechts",
+      "group": "Eileiter",
+      "color": "#fb8b6d"
+    },
+    {
+      "id": 7,
+      "latin": "Fimbriae tubae uterinae",
+      "source": "fallopian-tube-female-right/VH_F_fibria_of_uterine_tube_R",
+      "vertices": 1785,
+      "triangles": 3530,
+      "name": "Fimbrien · rechts",
+      "group": "Eileiter",
+      "color": "#c75078"
+    },
+    {
+      "id": 8,
+      "latin": "Infundibulum tubae uterinae",
+      "source": "fallopian-tube-female-right/VH_F_uterine_tube_infundibulum_R",
+      "vertices": 1140,
+      "triangles": 2200,
+      "name": "Eileitertrichter · rechts",
+      "group": "Eileiter",
+      "color": "#ffa595"
+    },
+    {
+      "id": 9,
+      "latin": "Ovarium sinistrum",
+      "source": "ovary-female-left/VH_F_left_ovary",
+      "vertices": 214,
+      "triangles": 424,
+      "name": "Eierstock · links",
+      "group": "Eierstöcke",
+      "color": "#ffcc7b"
+    },
+    {
+      "id": 10,
+      "latin": "Ovarium dextrum",
+      "source": "ovary-female-right/VH_F_right_ovary",
+      "vertices": 207,
+      "triangles": 410,
+      "name": "Eierstock · rechts",
+      "group": "Eierstöcke",
+      "color": "#ffcc7b"
+    },
+    {
+      "id": 11,
+      "latin": "Os sacrum",
+      "source": "pelvis-female/VH_F_sacrum",
+      "vertices": 9786,
+      "triangles": 19636,
+      "name": "Kreuzbein",
+      "group": "Knochen",
+      "color": "#edd6af"
+    },
+    {
+      "id": 12,
+      "latin": "Os coccygis",
+      "source": "pelvis-female/VH_F_coccyx",
+      "vertices": 697,
+      "triangles": 1390,
+      "name": "Steißbein",
+      "group": "Knochen",
+      "color": "#e8bf9c"
+    },
+    {
+      "id": 13,
+      "source": "pelvis-female/VH_F_pubis_spongy_bone_L",
+      "vertices": 1203,
+      "triangles": 2312,
+      "name": "Schambein · Spongiosa · links",
+      "group": "Spongiosa",
+      "color": "#cb9673"
+    },
+    {
+      "id": 14,
+      "source": "pelvis-female/VH_F_pubis_spongy_bone_R",
+      "vertices": 1132,
+      "triangles": 2172,
+      "name": "Schambein · Spongiosa · rechts",
+      "group": "Spongiosa",
+      "color": "#cb9673"
+    },
+    {
+      "id": 15,
+      "source": "pelvis-female/VH_F_pubis_compact_bone_R",
+      "vertices": 2540,
+      "triangles": 5080,
+      "name": "Schambein · Kompakta · rechts",
+      "group": "Knochen",
+      "color": "#ead8b8"
+    },
+    {
+      "id": 16,
+      "source": "pelvis-female/VH_F_pubis_compact_bone_L",
+      "vertices": 2688,
+      "triangles": 5376,
+      "name": "Schambein · Kompakta · links",
+      "group": "Knochen",
+      "color": "#ead8b8"
+    },
+    {
+      "id": 17,
+      "source": "pelvis-female/VH_F_ilium_compact_bone_R",
+      "vertices": 5907,
+      "triangles": 11810,
+      "name": "Darmbein · Kompakta · rechts",
+      "group": "Knochen",
+      "color": "#ead8b8"
+    },
+    {
+      "id": 18,
+      "source": "pelvis-female/VH_F_ilium_compact_bone_L",
+      "vertices": 6344,
+      "triangles": 12684,
+      "name": "Darmbein · Kompakta · links",
+      "group": "Knochen",
+      "color": "#ead8b8"
+    },
+    {
+      "id": 19,
+      "source": "pelvis-female/VH_F_ilium_spongy_bone_L",
+      "vertices": 3052,
+      "triangles": 6022,
+      "name": "Darmbein · Spongiosa · links",
+      "group": "Spongiosa",
+      "color": "#cb9673"
+    },
+    {
+      "id": 20,
+      "source": "pelvis-female/VH_F_ilium_spongy_bone_R",
+      "vertices": 2838,
+      "triangles": 5597,
+      "name": "Darmbein · Spongiosa · rechts",
+      "group": "Spongiosa",
+      "color": "#cb9673"
+    },
+    {
+      "id": 21,
+      "source": "pelvis-female/VH_F_ischium_compact_bone_R",
+      "vertices": 2695,
+      "triangles": 5390,
+      "name": "Sitzbein · Kompakta · rechts",
+      "group": "Knochen",
+      "color": "#ead8b8"
+    },
+    {
+      "id": 22,
+      "source": "pelvis-female/VH_F_ischium_compact_bone_L",
+      "vertices": 2696,
+      "triangles": 5392,
+      "name": "Sitzbein · Kompakta · links",
+      "group": "Knochen",
+      "color": "#ead8b8"
+    },
+    {
+      "id": 23,
+      "source": "pelvis-female/VH_F_ischium_spongy_bone_R",
+      "vertices": 1196,
+      "triangles": 2291,
+      "name": "Sitzbein · Spongiosa · rechts",
+      "group": "Spongiosa",
+      "color": "#cb9673"
+    },
+    {
+      "id": 24,
+      "source": "pelvis-female/VH_F_ischium_spongy_bone_L",
+      "vertices": 1198,
+      "triangles": 2296,
+      "name": "Sitzbein · Spongiosa · links",
+      "group": "Spongiosa",
+      "color": "#cb9673"
+    },
+    {
+      "id": 25,
+      "source": "urinary-bladder-female/VH_F_fundus_of_urinary_bladder_dome",
+      "vertices": 6138,
+      "triangles": 11916,
+      "name": "Blasendach",
+      "group": "Harnblase",
+      "color": "#87c9ce"
+    },
+    {
+      "id": 26,
+      "source": "urinary-bladder-female/VH_F_urinary_bladder_neck_smooth_muscle",
+      "vertices": 935,
+      "triangles": 1790,
+      "name": "Blasenhals · Muskulatur",
+      "group": "Harnblase",
+      "color": "#d5695d"
+    },
+    {
+      "id": 27,
+      "source": "urinary-bladder-female/VH_F_fundus_of_urinary_bladder_base",
+      "vertices": 13071,
+      "triangles": 25526,
+      "name": "Blasenbasis",
+      "group": "Harnblase",
+      "color": "#628ebd"
+    },
+    {
+      "id": 28,
+      "latin": "Trigonum vesicae",
+      "source": "urinary-bladder-female/VH_F_trigone_of_urinary_bladder",
+      "vertices": 934,
+      "triangles": 1684,
+      "name": "Blasendreieck",
+      "group": "Harnblase",
+      "color": "#e0b07e"
+    },
+    {
+      "id": 29,
+      "latin": "Ostium ureteris",
+      "source": "urinary-bladder-female/VH_F_ureteral_orifice_R",
+      "vertices": 106,
+      "triangles": 180,
+      "name": "Harnleitermündung · rechts",
+      "group": "Harnblase",
+      "color": "#f5cd80"
+    },
+    {
+      "id": 30,
+      "latin": "Ostium ureteris",
+      "source": "urinary-bladder-female/VH_F_ureteral_orifice_L",
+      "vertices": 118,
+      "triangles": 194,
+      "name": "Harnleitermündung · links",
+      "group": "Harnblase",
+      "color": "#f5cd80"
+    },
+    {
+      "id": 31,
+      "source": "uterus-female/VH_F_cervicovaginal_junction",
+      "vertices": 1952,
+      "triangles": 3766,
+      "name": "Übergang zur Scheide",
+      "group": "Gebärmutter",
+      "color": "#c47892"
+    },
+    {
+      "id": 32,
+      "source": "uterus-female/VH_F_abdominal_ostium_of_uterine_tube",
+      "vertices": 142,
+      "triangles": 242,
+      "name": "Übergang zur Gebärmutter · links",
+      "group": "Eileiter",
+      "color": "#f3ac80"
+    },
+    {
+      "id": 33,
+      "source": "uterus-female/VH_F_abdominal_ostium_of_uterine_tube",
+      "vertices": 171,
+      "triangles": 304,
+      "name": "Übergang zur Gebärmutter · rechts",
+      "group": "Eileiter",
+      "color": "#f3ac80"
+    },
+    {
+      "id": 34,
+      "latin": "Corpus uteri",
+      "source": "uterus-female/VH_F_body_of_uterus",
+      "vertices": 2823,
+      "triangles": 5344,
+      "name": "Gebärmutterkörper",
+      "group": "Gebärmutter",
+      "color": "#d65d65"
+    },
+    {
+      "id": 35,
+      "latin": "Fundus uteri",
+      "source": "uterus-female/VH_F_fundus_of_uterus",
+      "vertices": 1640,
+      "triangles": 3062,
+      "name": "Gebärmuttergrund",
+      "group": "Gebärmutter",
+      "color": "#ef9293"
+    },
+    {
+      "id": 36,
+      "latin": "Cornu uteri",
+      "source": "uterus-female/VH_F_cornua",
+      "vertices": 160,
+      "triangles": 280,
+      "name": "Gebärmutterhorn · links",
+      "group": "Gebärmutter",
+      "color": "#ef848a"
+    },
+    {
+      "id": 37,
+      "latin": "Cornu uteri",
+      "source": "uterus-female/VH_F_cornua",
+      "vertices": 209,
+      "triangles": 380,
+      "name": "Gebärmutterhorn · rechts",
+      "group": "Gebärmutter",
+      "color": "#ef848a"
+    },
+    {
+      "id": 38,
+      "source": "uterus-female/VH_F_lower_uterine_segment",
+      "vertices": 792,
+      "triangles": 1408,
+      "name": "Unterer Gebärmutterabschnitt",
+      "group": "Gebärmutter",
+      "color": "#b24d59"
+    },
+    {
+      "id": 39,
+      "latin": "Cervix uteri",
+      "source": "uterus-female/VH_F_cervix",
+      "vertices": 1825,
+      "triangles": 3508,
+      "name": "Gebärmutterhals",
+      "group": "Gebärmutter",
+      "color": "#ec8b70"
+    },
+    {
+      "id": 40,
+      "latin": "Ostium uteri internum",
+      "source": "uterus-female/VH_F_internal_cervical_os",
+      "vertices": 135,
+      "triangles": 216,
+      "name": "Innerer Muttermund",
+      "group": "Gebärmutter",
+      "color": "#9bcdb5"
+    },
+    {
+      "id": 41,
+      "latin": "Ostium uteri externum",
+      "source": "uterus-female/VH_F_external_cervical_os",
+      "vertices": 162,
+      "triangles": 270,
+      "name": "Äußerer Muttermund",
+      "group": "Gebärmutter",
+      "color": "#5ec1bc"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Organe",
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ]
+    },
+    {
+      "name": "Gebärmutter und Adnexe",
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ]
+    },
+    {
+      "name": "Harnblase",
+      "ids": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "name": "Beckenring",
+      "ids": [
+        11,
+        12,
+        15,
+        16,
+        17,
+        18,
+        21,
+        22
+      ]
+    },
+    {
+      "name": "Spongiosa",
+      "ids": [
+        13,
+        14,
+        19,
+        20,
+        23,
+        24
+      ]
+    }
+  ]
+}
