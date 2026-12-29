@@ -18,7 +18,7 @@ export function rows(list: Part[], context = false) {
     list
       .map(
         (p) =>
-          `<div class="part-row"><button data-part="${p.id}">${dot(p)}<span>${nameOf(p)}<small>${context && p.parentId ? lookup[p.parentId].title + ' · ' : ''}${p.latin}</small></span>${components[p.id] ? '<em>' + components[p.id].length + ' Teile</em>' : ''}</button></div>`,
+          `<div class="part-row"><button data-part="${p.id}">${dot(p)}<span>${nameOf(p)}<small>${context && p.parentId ? lookup[p.parentId].title + ' · ' : ''}${p.latin}</small></span>${components[p.id] ? '<em>' + components[p.id].length + ' Teile</em>' : ''}</button>${relatedReference(p.id, '', true)}</div>`,
       )
       .join('') || '<p class="small">Keine Treffer. Versuche es mit „Herz“ oder „Femur“.</p>'
   );
@@ -33,17 +33,18 @@ function childrenOf(id: string) {
     '</div>'
   );
 }
-export function searchResults({ matches, related, info }: Result) {
+export function searchResults({ matches, related, info }: Result, references = '', featured = false) {
   if (info) {
     const topic = coverage[info];
-    return `<div class="topic"><h3>${topic.name}</h3><strong>${topic.teaching ? 'Lernansicht' : 'Nicht separat dargestellt'}</strong><p>${topic.text}</p><button class="main" data-topic="${info}" data-route="${topic.route}">Ansicht öffnen</button></div>`;
+    return `<div class="topic"><h3>${topic.name}</h3><strong>${topic.teaching ? 'Lernansicht' : 'Nicht separat dargestellt im Körpermodell'}</strong><p>${topic.text}</p><button class="main" data-topic="${info}" data-route="${topic.route}">Ansicht öffnen</button></div>${references}`;
   }
   const exact =
-    matches.length || !related.length
+    matches.length || (!related.length && !references && !featured)
       ? `<div data-primary>${matches.some((p) => p.id === 'herz' || p.parentId === 'herz') ? '<p class="small">' + heartNote + '</p>' : ''}${rows(matches, true)}</div>`
       : '';
   return (
     exact +
+    references +
     (related.length
       ? `<section class="related"><h3>Verwandte Strukturen · ${related.length}</h3>${rows(related, true)}</section>`
       : '')
@@ -98,13 +99,19 @@ function studyLinks(root: string) {
         '</div>'
     : '';
 }
-export function menu(assembly = '') {
+export function menu(assembly = '', active = '') {
   return `<div class="search">${icon('search', 18)}<input type="search" autocapitalize="off" autocomplete="off" id="partSearch" placeholder="Deutsch, Latein oder Modell-ID" aria-label="Strukturen durchsuchen"></div>
   <div id="results" hidden></div>
+  <div id="catalogTabs">
+   ${active ? '<button data-catalog="active">Teile</button>' : ''}
+   <button data-catalog="body">Körper</button>
+   <button data-catalog="organs">Aufbau</button>
+   <button data-catalog="scans">MRT &amp; CT</button>
+  </div>
+  <div id="catalogContent" hidden></div>
   <div id="groups">
   ${components[assembly] ? `<div class="section"><h3>${nameOf(lookup[assembly])} · ${components[assembly].length} Teile</h3></div><div class="components">${assembly === 'herz' ? '<p class="small">' + heartNote + '</p>' : ''}${childrenOf(assembly)}</div>` : ''}
-  <div class="studyLinks"><button data-gallery>${icon('layers', 18)}<span>Organaufbau<small>${Object.keys(organs).length} Nahansichten · ${Object.keys(organPieces).length} Teile</small></span>›</button></div>
-  ${introduction()}
+  <div class="section"><h3>Gliedmaßen und weibliche Anatomie</h3></div>${introduction(false)}
   <div class="section"><h3>Direkt ins Detail</h3></div>
   <div class="shortcuts">${['schaedel', 'herz', 'grosshirn', 'gesicht', 'hals', 'handwurzel-r'].map((id) => `<button data-zoom="${id}">${lookup[id].title} <small>${components[id].length}</small></button>`).join('')}</div>
   ${(['skelett', 'muskeln', 'organe', 'nerven', 'blut'] as const)
@@ -216,7 +223,7 @@ export function details(p: Part, alone: boolean, canHide: boolean, back = 'allen
     <p>${p.text || 'Keine geprüfte Einzelbeschreibung vorhanden.'}</p>
     ${organReview[p.id] ? '<p class="small"><strong>Quellenhinweis</strong> · ' + organReview[p.id] + '</p>' : ''}
     ${!organ ? studyLinks(root) : ''}
-    ${relatedReference(root, system)}
+    ${relatedReference(p.id, system, false, root)}
     ${schematic ? '<p class="small">' + schematicNote + '</p>' : ''}
     ${portion ? '<p class="small">' + portion + '</p>' : ''}
     ${!organ && container && container.text && container.text !== p.text ? '<h3>Zur Gruppe · ' + nameOf(container) + '</h3><p class="small">' + container.text + '</p>' : ''}
@@ -247,9 +254,9 @@ export const about = `<p>Die Übersicht zeigt den ganzen Körper mit allen model
 <p>Unter „Nerven“ zeigt „Zentral“ Gehirn, Sehbahn und Rückenmark. Das Verzeichnis „Hirnnerven“ enthält alle zwölf Paare, auch den zum ZNS gehörenden Sehnerv II. „Peripher“ zeigt die übrigen Hirnnerven, die 31 Spinalnervenpaare und ausgewählte Äste. Rückenmark und Nervenverläufe sind schematisch.</p>
 <p>Unter „Kreislauf“ kannst du Arterien und Venen getrennt betrachten. Rot steht für sauerstoffreiches, Blau für sauerstoffarmes Blut. Arterien führen vom Herzen weg, Venen zum Herzen hin. Deshalb sind die Lungenarterien blau und die Lungenvenen rot. Am Herzen sind die Herzkranzarterien farblich hervorgehoben.</p>
 <p>Das zuschaltbare Skelett dient in beiden Ansichten der Orientierung. Es liegt immer hinter den farbigen Strukturen. Beim Trennen blendet es sich aus.</p>
-<h3>Detailatlas · online</h3>
-<p>Öffne die MRT des linken Knies oder die CT des Bauchraums und wähle eine Struktur im Schnittbild oder im 3D-Modell. Für die rechte Schulter und Hand gibt es Texturen und eigene Ansichten. Das weibliche Becken und das aus CT-Aufnahmen rekonstruierte Skelett sind separate Modelle.</p>
-<p class="small">Die sechs Referenzen stammen aus dem Surgical Planning Laboratory, von AnatomyTOOL, aus dem Human Reference Atlas und von BoneHub. In jeder Ansicht findest du die Lizenz und die Bearbeitungshinweise unter „Quellen“. Die Oberflächendetails am Ganzkörpermodell sind schematisch.</p>
+<h3>Schnittbilder und Gewebe · online</h3>
+<p>Unter „Strukturen“ findest du MRT-Aufnahmen von Gehirn, Knie und Prostata sowie CT-Aufnahmen von Brustkorb und Bauchraum. Wähle eine Struktur im Schnittbild oder im 3D-Modell. Mit dem Explosionsregler ziehst du die Teile auseinander. Bei 0 % liegt die Schnittebene wieder im Modell.</p>
+<p class="small">Unter „Modelldaten“ findest du die jeweilige Quelle und Lizenz. Die Originaltexturen von Hand, Arm und Bein stammen von AnatomyTOOL. Unter „Beschriftungen und Texturen“ kannst du die Texturen ausschalten. Die übrigen Oberflächenmuster veranschaulichen Gewebe. Sie sind keine histologischen Befunde.</p>
 <h3>Modell bedienen</h3>
 <p>Ziehe zum Drehen, halte die Umschalttaste zum Verschieben. Zoome mit dem Mausrad oder zwei Fingern. Wähle eine Beschriftung oder eine Struktur direkt im Modell aus.</p>
 <p>Mit dem Regler trennst du die Strukturen. In der Ansicht „Atmung“ durchläufst du damit einen schematischen Atemzyklus. Von 0 bis 50 % senkt sich das Zwerchfell. Die Lunge dehnt sich passiv aus. Die Rippen heben sich dabei nach außen, sind hier aber ausgeblendet. Bis 100 % folgt die überwiegend passive Ausatmung. Die Prozentzahl zeigt den Zyklusfortschritt, keine Zeit- oder Volumenmessung. ${link(book + '/pages/22-3-the-process-of-breathing', 'OpenStax 22.3')}</p>
@@ -260,7 +267,7 @@ export const about = `<p>Die Übersicht zeigt den ganzen Körper mit allen model
 <h3>Einzelteile erkunden</h3>
 <p>Wähle „Teile erkunden“, um eine Gruppe zu öffnen. Der Regler trennt jetzt ihre Einzelteile. Das Farbsymbol hebt Grenzen hervor. Bei Herz, Schädel und Großhirn legt die Innenansicht verdeckte Strukturen frei.</p>
 <h3>Umfang und Grenzen</h3>
-<p>Der Körperatlas enthält ${leaves.length} einzeln aufrufbare Teilmodelle einschließlich der Organansichten. Der Detailatlas ergänzt sechs separate Referenzen mit 612 auswählbaren Teilen. Das Körpermodell basiert auf der erwachsenen männlichen ${link('https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html', 'BodyParts3D-Referenz')}.  ${Object.keys(components).length} Gruppen lassen sich zerlegen. Die Online-Nahansichten laden feinere Oberflächen nach (HD). Die Offline-Kopie enthält alle Teile in Grundauflösung.</p>
+<p>Der Körperatlas enthält ${leaves.length} einzeln aufrufbare Teilmodelle einschließlich der Organansichten. Die verknüpften Modelle und Schnittbilder zeigen weitere auswählbare Strukturen in ihrer jeweiligen Referenz. Das Körpermodell basiert auf der erwachsenen männlichen ${link('https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html', 'BodyParts3D-Referenz')}.  ${Object.keys(components).length} Gruppen lassen sich zerlegen. Die Online-Nahansichten laden feinere Oberflächen nach (HD). Die Offline-Kopie enthält alle Teile in Grundauflösung.</p>
 <p>Das Skelett enthält 21 Schädelknochen und den Unterkiefer als 22. Knochen. Die Zahnreihen zeigen 28 bleibende Zähne ohne Weisheitszähne. Zahnzahl und Anatomie können variieren. Die Muskelschicht umfasst auch Sehnen und Faszien. Sehnenplatten sind lückenhaft. Organe zeigen eine Auswahl. Die Vorhöfe, Kammern und vier Herzklappen sind im Herzaufbau einzeln wählbar. Nervenwurzeln und Äste sind teilweise zusammengefasst.</p>
 <p>Die Auswahl ist unvollständig. Kleine Äste und Kapillarnetze fehlen. Die Gefäße zeigen keinen Blutfluss. Einige Kopf- und Halsgefäße, Farben, Explosionsabstände und Atmung sind schematisch. Bei der Auswahl erscheinen auch verdeckte Strukturen im Vordergrund. Das Modell dient der Anschauung und eignet sich nicht für medizinische Entscheidungen.</p>
 <h3>Quellen</h3>

@@ -116,6 +116,12 @@ async function capture() {
     }, action);
     await page.waitForTimeout(360);
     await wait();
+    if (!before && action === 'zoom') {
+      // HD replacements can change which surfaces are visible. Sample the
+      // finished frame before testing every marker against its 3D hit.
+      await page.waitForFunction(() => document.getElementById('view').getAttribute('aria-busy') === 'false');
+      await wait();
+    }
     await page.screenshot({ path: root + '/' + name + '.jpg', quality: 86 });
     if (!before) {
       await markers(page, name);

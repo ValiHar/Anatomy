@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { keys } from '../src/studies/catalog.ts';
+import { keys, studyPresets } from '../src/studies/catalog.ts';
 import type { Study } from '../src/studies/model.ts';
 import { signature } from './layout.ts';
 
@@ -40,7 +40,13 @@ const montserrat = dirname(require.resolve('@fontsource-variable/montserrat'));
 const searchIndex = Object.fromEntries(
   keys.map((key) => {
     const data: Study = JSON.parse(read('dist/studies/' + key + '/index.json', 'utf8'));
-    return [key, data.parts.map((p) => [p.id, p.name, p.latin ?? ''])];
+    return [
+      key,
+      {
+        parts: data.parts.map((p) => [p.id, p.name, p.latin ?? '']),
+        views: studyPresets(key, data, false).map((p) => p.name),
+      },
+    ];
   }),
 );
 async function bundle(entry: string) {
@@ -60,24 +66,28 @@ async function bundle(entry: string) {
 }
 const licenses = [
   ...[three, montserrat].map((d) => read(join(d, 'LICENSE'), 'utf8')),
-  ...['hand', 'shoulder', 'skeleton', 'pelvis'].map((dir) =>
+  ...['hand', 'shoulder', 'leg', 'skeleton', 'pelvis', 'pelvic'].map((dir) =>
     read('dist/studies/' + dir + '/LICENSE.txt', 'utf8'),
   ),
-  'SPL Knee Atlas and SPL Abdominal Atlas · Brigham and Women’s Hospital. Derived models, translated labels, resampled images and masks for educational use.',
+  'SPL Knee Atlas, SPL Abdominal Atlas and SPL/NAC Brain Atlas · Brigham and Women’s Hospital. Mauritanian Thoracic Atlas · Open Anatomy Project. Derived models, translated labels, resampled images and masks for educational use.',
   read('scripts/scans/SPL-LICENSE.txt', 'utf8'),
 ]
   .join('\n')
   .replaceAll('--', '- -');
 const font = read(join(montserrat, 'files/montserrat-latin-wght-normal.woff2')).toString('base64');
-async function sheet(dir: string, html: string) {
-  const script = await bundle('src/' + dir + '/app.ts');
-  return read('src/' + dir + '/' + html, 'utf8')
+async function sheet() {
+  const script = await bundle('src/viewer/app.ts');
+  return read('src/viewer/page.html', 'utf8')
     .replace('SCRIPT_DATA', () => script)
     .replace('</head>', () => '<!--\n' + licenses + '\n-->\n</head>');
 }
-const page = (await sheet('viewer', 'page.html'))
-  .replace('STYLE_DATA', () =>
-    ['style', 'catalog', 'responsive'].map((name) => read(`src/viewer/${name}.css`, 'utf8')).join('\n'),
+const page = (await sheet())
+  .replace(
+    'STYLE_DATA',
+    () =>
+      ['style', 'catalog', 'responsive'].map((name) => read(`src/viewer/${name}.css`, 'utf8')).join('\n') +
+      '\n' +
+      read('src/studies/style.css', 'utf8'),
   )
   .replace('FONT_DATA', () => font);
 
@@ -98,15 +108,7 @@ else {
   write(join(dest, 'index.html'), online);
   write(join(dest, 'Anatomie-3D.html'), offline);
   mkdirSync('dist/studies', { recursive: true });
-  const study = (await sheet('studies', 'index.html'))
-    .replace('STYLE_DATA', () => read('src/studies/style.css', 'utf8'))
-    .replace('FONT_DATA', () => font);
-  write('dist/studies/index.html', study);
-  console.log(
-    'Initial HTML + geometry',
-    Buffer.byteLength(online) + geometry.length,
-    'bytes, study page',
-    Buffer.byteLength(study),
-  );
+  write('dist/studies/index.html', read('src/studies/index.html'));
+  console.log('Initial HTML + geometry', Buffer.byteLength(online) + geometry.length, 'bytes');
 }
 console.log('Standalone', Buffer.byteLength(offline), 'bytes');

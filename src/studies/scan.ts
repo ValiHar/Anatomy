@@ -19,8 +19,16 @@ async function unpack(url: string, signal: AbortSignal, s: Scan) {
 }
 
 // Keep the current frame and one neighbour on each side, even on a fast scrub.
-function frames(path: string, s: Scan) {
+function frames(path: string, s: Scan, signal: AbortSignal) {
   const cache = new Map<number, { data: ReturnType<typeof unpack>; job: AbortController }>();
+  signal.addEventListener(
+    'abort',
+    () => {
+      for (const entry of cache.values()) entry.job.abort();
+      cache.clear();
+    },
+    { once: true },
+  );
   function get(i: number) {
     const found = cache.get(i);
     if (found) return found.data;
@@ -50,13 +58,14 @@ function frames(path: string, s: Scan) {
 
 export function slices(
   key: string,
+  signal: AbortSignal,
   s: Scan,
   parts: Piece[],
   select: (part?: Piece) => void,
   plane: (image: HTMLCanvasElement | null, index: number, pixel?: number) => void,
 ) {
   const canvas = el<HTMLCanvasElement>('slice');
-  const slider = el<HTMLInputElement>('slider');
+  const slider = el<HTMLInputElement>('scanSlider');
   const notice = el('notice');
   const { width: w, height: h } = s;
   canvas.width = w;
@@ -69,7 +78,7 @@ export function slices(
     result[p.id] = [c >> 16, (c >> 8) & 255, c & 255];
     return result;
   }, []);
-  const cache = frames(key, s);
+  const cache = frames('studies/' + key, s, signal);
   let current = -1,
     requested = s.initial,
     selected: Piece | undefined,
@@ -77,6 +86,7 @@ export function slices(
     found = false;
   let frame: Uint8ClampedArray | undefined;
   el('scan').hidden = false;
+  el('scanTitle').dataset.modality = s.modality;
   el('scanTitle').textContent = s.modality + ' · ' + s.plane.toLowerCase();
   slider.max = String(s.count);
   el('image')
@@ -145,7 +155,7 @@ export function slices(
     plane(null, target);
     try {
       const data = await cache.get(target);
-      if (target !== requested) return;
+      if (signal.aborted || target !== requested) return;
       current = target;
       frame = data;
       notice.textContent = '';
@@ -153,7 +163,7 @@ export function slices(
       paint();
       cache.prefetch(target);
     } catch {
-      if (target === requested) notice.textContent = 'Schicht nicht verfügbar';
+      if (!signal.aborted && target === requested) notice.textContent = 'Schicht nicht verfügbar';
     }
   }
   function step(delta: number) {
@@ -172,6 +182,7 @@ export function slices(
   canvas.onkeydown = (e) => {
     if (!['ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'].includes(e.key)) return;
     e.preventDefault();
+    e.stopPropagation();
     step(['ArrowRight', 'ArrowDown'].includes(e.key) ? 1 : -1);
   };
   let delta = 0;
@@ -210,7 +221,9 @@ export function slices(
     button('magnify').textContent = scale + '×';
     transform();
   };
-  new ResizeObserver(transform).observe(canvas);
+  const observer = new ResizeObserver(transform);
+  observer.observe(canvas);
+  signal.addEventListener('abort', () => observer.disconnect(), { once: true });
   let start: { x: number; y: number; index: number; tx: number; ty: number } | undefined;
   // Capture on the persistent container, so dragging survives a pending image.
   const image = el('image');

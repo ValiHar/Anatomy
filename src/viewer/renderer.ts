@@ -7,6 +7,7 @@ import { side, nmat, studio } from './lighting.ts';
 import { components, lookup } from '../model/components.ts';
 import { decodeGeometry, hitPart, splitGeometry, type Range } from './decode.ts';
 import { surfaceGLSL, tissueFrame } from './surface.ts';
+import { bodyRefinement } from './refine.ts';
 import { raster } from './raster.ts';
 declare const DETAIL_FILES: Record<string, string>;
 export type Parts = Record<string, T.Mesh<T.BufferGeometry, T.ShaderMaterial>>;
@@ -38,9 +39,11 @@ export async function makeView(canvas: HTMLCanvasElement) {
   tex.needsUpdate = true;
 
   const base = decodeGeometry(bytes);
+  const texturesOn = { value: true };
   function attach(id: string, g: T.BufferGeometry) {
     let mat = new T.ShaderMaterial({
       uniforms: {
+        texturesOn,
         fibers: { value: tissueFrame(g) },
         reference: { value: 0 },
         ring: { value: 0 },
@@ -64,8 +67,10 @@ export async function makeView(canvas: HTMLCanvasElement) {
     ${surfaceGLSL}
     varying vec3 vN;varying float vF,vA,vEmph,vHeight; uniform sampler2D atlas;uniform vec3 tint;uniform float reference,ring;
     void main(){
-      vec2 uv=normalize(vN).xy*.496+.5;uv.y=(uv.y+vF)/${nmat}.;
-      vec3 c=texture2D(atlas,uv).rgb*tint*(vA*.91+.09)*finishDetail(vF);
+      vec3 N=normalize(vN);
+      float detail=finishDetail(vF,N);
+      vec2 uv=N.xy*.496+.5;uv.y=(uv.y+vF)/${nmat}.;
+      vec3 c=texture2D(atlas,uv).rgb*tint*(vA*.91+.09)*detail;
       if(ring!=0.)c=ring==1.||(ring==2.&&vHeight>1535.)?vec3(1.,.75,.28)*(.32+.82*c.r):vec3(.39,.55,.64)*(.25+.74*c.r);
       if(vEmph>0.)c=mix(c,vec3(.52,1.,.87)*(.53+c.r*.69),vEmph);
       if(vEmph<0.)c=mix(c,vec3(.07,.135,.137),-vEmph);
@@ -121,10 +126,14 @@ export async function makeView(canvas: HTMLCanvasElement) {
     for (const [key, g] of Object.entries(splitGeometry(lookup[id], base[id]))) attach(key, g);
   }
   for (const id of contextAssemblies) restoreLinked(id);
+  const refinement = bodyRefinement(parts, base, camera, DETAIL_FILES, (loading) =>
+    canvas.setAttribute('aria-busy', String(loading)),
+  );
   function activate(id: string, changed: (state: 'base' | 'loading' | 'ready') => void) {
     const next = lookup[id]?.parentId ?? id;
     if (next === active) return;
     pending?.abort();
+    refinement.clear();
     detach();
     restoreLinked(active);
     active = next;
@@ -163,7 +172,24 @@ export async function makeView(canvas: HTMLCanvasElement) {
   else ctx = canvas.getContext('2d', { alpha: true });
   let w = 1,
     h = 1;
-  function render(width: number, height: number, moving: boolean, selected: string, hot: string) {
+  function resize(width: number, height: number) {
+    if (w === width && h === height) return;
+    w = width;
+    h = height;
+    if (renderer) renderer.setSize(w, h, false);
+    else {
+      canvas.width = w;
+      canvas.height = h;
+    }
+  }
+  function render(
+    width: number,
+    height: number,
+    moving: boolean,
+    selected: string,
+    hot: string,
+    refine?: () => void,
+  ) {
     // Both renderers highlight just the picked vertices, including in an
     // overview where a whole assembly is drawn as a single mesh.
     for (const mesh of Object.values(parts)) {
@@ -189,18 +215,12 @@ export async function makeView(canvas: HTMLCanvasElement) {
       : Math.min(moving ? 0.8 : 2, Math.sqrt((moving ? 650000 : 3100000) / (width * height)));
     let pw = Math.floor(width * ratio),
       ph = Math.floor(height * ratio);
-    if (w !== pw || h !== ph) {
-      w = pw;
-      h = ph;
-      if (renderer) renderer.setSize(w, h, false);
-      else {
-        canvas.width = w;
-        canvas.height = h;
-      }
-    }
+    resize(pw, ph);
     scene.updateMatrixWorld(true);
-    if (renderer) renderer.render(scene, camera);
-    else if (ctx) raster(ctx, scene, camera, atlas, w, h);
+    if (renderer) {
+      refine?.();
+      renderer.render(scene, camera);
+    } else if (ctx) raster(ctx, scene, camera, atlas, w, h);
     else throw Error('Rendering unavailable');
   }
   const pointer = new T.Vector2();
@@ -247,5 +267,5 @@ export async function makeView(canvas: HTMLCanvasElement) {
     } else preview.add(new T.Mesh(g, parts[id].material));
     raster(ctx, preview, cam, atlas, canvas.width, canvas.height);
   }
-  return { parts, camera, pick, render, activate, thumbnail };
+  return { parts, camera, pick, render, activate, thumbnail, renderer, resize, refinement, texturesOn };
 }

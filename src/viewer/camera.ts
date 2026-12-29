@@ -11,6 +11,10 @@ interface CameraHandlers {
 export function bindCamera(pose: Pose, { schedule, pick, hover }: CameraHandlers) {
   const view = $('view'),
     pointers = new Map<number, Point>();
+  function local(e: MouseEvent) {
+    const r = view.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
   function startGesture() {
     const [a, b] = pointers.values();
     if (!a) return null;
@@ -57,7 +61,7 @@ export function bindCamera(pose: Pose, { schedule, pick, hover }: CameraHandlers
   view.onpointerdown = (e) => {
     cancel();
     view.setPointerCapture(e.pointerId);
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey });
+    pointers.set(e.pointerId, { ...local(e), pan: e.button === 2 || e.shiftKey });
     hover(null);
     gesture = startGesture();
     view.classList.add('drag');
@@ -68,8 +72,7 @@ export function bindCamera(pose: Pose, { schedule, pick, hover }: CameraHandlers
       if (e.pointerType === 'mouse') hover([e.clientX, e.clientY]);
       return;
     }
-    point.x = e.clientX;
-    point.y = e.clientY;
+    Object.assign(point, local(e));
     const [a, b] = pointers.values(),
       g = gesture;
     if (b) {
@@ -100,14 +103,18 @@ export function bindCamera(pose: Pose, { schedule, pick, hover }: CameraHandlers
     gesture = startGesture();
     if (gesture) gesture.dragged = true;
     else view.classList.remove('drag');
-    if (click) pick(e.clientX / view.clientWidth, e.clientY / view.clientHeight);
+    if (click) {
+      const { x, y } = local(e);
+      pick(x / view.clientWidth, y / view.clientHeight);
+    }
     schedule();
   }
   view.onpointerup = view.onpointercancel = view.onlostpointercapture = released;
   view.onpointerleave = () => hover(null);
   view.onwheel = (e) => {
     e.preventDefault();
-    enlarge(Math.exp(-clamp(e.deltaY, -180, 180) * 0.00165), e.clientX, e.clientY);
+    const { x, y } = local(e);
+    enlarge(Math.exp(-clamp(e.deltaY, -180, 180) * 0.00165), x, y);
   };
 
   const trigger = $('camera'),

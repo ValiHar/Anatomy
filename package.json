@@ -4,10 +4,10 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.ts",
-    "build:studies": "node scripts/scans/knee.ts && node scripts/scans/abdomen.ts && node scripts/joints.mjs && node scripts/female.ts && npm run build",
+    "build:studies": "node scripts/scans/knee.ts && node scripts/scans/abdomen.ts && node scripts/scans/brain.ts && node scripts/scans/thorax.ts && node scripts/scans/pelvic.ts && node scripts/joints.mjs && node scripts/female.ts && npm run build",
     "build:model": "node scripts/build.ts --model",
     "build:preview": "node scripts/build.ts --preview",
-    "test": "node tests/model.ts && node tests/navigation.ts && node tests/detail.ts && node tests/search.ts && node tests/landmarks.ts && node tests/organs.ts && node tests/studies.ts",
+    "test": "node tests/model.ts && node tests/navigation.ts && node tests/detail.ts && node tests/refine.ts && node tests/search.ts && node tests/landmarks.ts && node tests/organs.ts && node tests/studies.ts",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint --deny-warnings src scripts tests",
     "format": "prettier --write src scripts tests package.json tsconfig.json",

@@ -1,14 +1,30 @@
-import { Box3, Vector3, type Mesh } from 'three';
-import type { Part } from '../model/catalog.ts';
+import { Box3, Vector3, type Mesh, type Quaternion } from 'three';
 
 // Lay out the components at their original scale. Fit rows to the actual
 // dimensions, keeping upper structures above lower ones and left/right order
 // within a row. Interpolate from the shared anatomical origin, not mesh pivots.
-export function spread(children: Part[], meshes: Record<string, Mesh>) {
+export function spread(
+  children: { id: string | number }[],
+  meshes: Record<string, Mesh>,
+  aspect = 1.3,
+  orientation?: Quaternion,
+) {
+  const inverse = orientation?.clone().invert();
   const box = new Box3();
   const items = children
     .map((p) => {
-      const b = meshes[p.id].geometry.boundingBox!;
+      const original = meshes[p.id].geometry.boundingBox!;
+      const b = inverse
+        ? new Box3().setFromPoints(
+            Array.from({ length: 8 }, (_, i) =>
+              new Vector3(
+                i & 1 ? original.min.x : original.max.x,
+                i & 2 ? original.min.y : original.max.y,
+                i & 4 ? original.min.z : original.max.z,
+              ).applyQuaternion(inverse),
+            ),
+          )
+        : original;
       box.union(b);
       const size = b.getSize(new Vector3());
       return { p, center: b.getCenter(new Vector3()), w: size.x, h: size.y };
@@ -34,7 +50,7 @@ export function spread(children: Part[], meshes: Record<string, Mesh>) {
     }
     const w = Math.max(...draft.map((r) => r.w)),
       h = draft.reduce((n, r) => n + r.h + gap, -gap);
-    const cost = Math.max(w / 1.3, h) + 0.12 * (w + h);
+    const cost = Math.max(w / aspect, h) + 0.12 * (w + h);
     if (cost < best) {
       best = cost;
       rows = draft;
@@ -47,6 +63,7 @@ export function spread(children: Part[], meshes: Record<string, Mesh>) {
     let x = mid.x - row.w / 2;
     for (const { p, center, w } of row.items) {
       offsets[p.id] = new Vector3(x + w / 2 - center.x, y - row.h / 2 - center.y, (center.z - mid.z) * 0.7);
+      if (orientation) offsets[p.id].applyQuaternion(orientation);
       x += w + gap;
     }
     y -= row.h + gap;

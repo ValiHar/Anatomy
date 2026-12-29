@@ -11,7 +11,7 @@ export function toggle(id: string, change: (value: boolean) => void) {
     change(active);
   };
 }
-export function tooltip(event?: PointerEvent, part?: Piece) {
+export function tooltip(event?: Pick<PointerEvent, 'clientX' | 'clientY'>, part?: Piece) {
   const box = el('tip');
   box.hidden = !part || !event;
   if (!part || !event) return;

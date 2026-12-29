@@ -1,0 +1,21 @@
+Prostata · axiale T2-MRT und Zonen der Prostata
+https://www.cancerimagingarchive.net/collection/prostatex/
+CC BY 3.0 · CC BY 4.0
+
+MRT · Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+Litjens, G., Debats, O., Barentsz, J., Karssemeijer, N., & Huisman, H. (2017). SPIE-AAPM PROSTATEx Challenge Data (Version 2) [dataset]. The Cancer Imaging Archive.
+https://doi.org/10.7937/K9TCIA.2017.MURS5CL
+NIfTI-Konvertierung von MedOtter · https://huggingface.co/datasets/MedOtter/PROSTATEx-Seg-Zones
+Datenarchiv und Nutzungsbedingungen · https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/
+Clark, K., Vendt, B., Smith, K. et al. (2013). The Cancer Imaging Archive (TCIA) · https://doi.org/10.1007/s10278-013-9622-7
+
+Segmentierung · Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Holmlund, W., Simkó, A., Söderkvist, K., Palásti, P., Tótin, S., Kalmár, K., Domoki, Z., Fejes, Z., Kincses, Z. T., Brynolfsson, P., & Nyholm, T. (2024). ProstateZones – Segmentations of the prostatic zones and urethra for the PROSTATEx dataset. Zenodo.
+https://doi.org/10.5281/zenodo.10718469
+Publikation · https://doi.org/10.1038/s41597-024-03945-2
+
+Bearbeitung für Anatomie 3D · Auswahl einer anonymisierten Aufnahme, Graustufenfenster, PNG-Konvertierung, Rekonstruktion und Glättung der Oberflächen aus den Masken, deutsche und lateinische Beschriftung sowie Farben.
+Die 3D-Modelle sind aus den ProstateZones-Masken abgeleitet und stehen unter CC BY 4.0. Die Bilder enthalten MRT-Grauwerte unter CC BY 3.0 und Masken unter CC BY 4.0.
+Lehrmaterial ohne Gewähr. Keine klinische Anwendung. Die Harnröhre wurde in der Quelle als Kreis mit 6 mm Durchmesser pro Schicht markiert.

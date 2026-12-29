@@ -64,25 +64,6 @@
           <button id="atmung" aria-pressed="false">Atmung</button>
         </nav>
         <div class="utilities">
-          <a
-            href="./studies/?view=knee"
-            id="studies"
-            data-reference
-            title="Detailatlas · MRT, CT, Gelenke und weibliche Anatomie"
-            aria-label="Detailatlas mit MRT, CT, Gelenken und weiblicher Anatomie"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="m2 8 10-5 10 5-10 5-10-5Zm0 4 10 5 10-5M2 16l10 5 10-5" /></svg
-            ><span>Detailatlas</span>
-          </a>
           <button
             id="list"
             aria-label="Strukturen durchsuchen"
@@ -123,6 +104,7 @@
       <div hidden id="focusBar">
         <button id="family" data-i="arrow"><span id="backLabel"></span><span id="familyName"></span></button>
         <span hidden id="resolution" role="status"></span>
+        <span id="linkedView"></span>
         <div hidden id="detailTools">
           <button id="pieces" data-i="list" aria-controls="panel"><span id="pieceCount"></span></button>
           <button id="chooseOrgan" data-i="layers" aria-controls="panel" hidden>Organ wechseln</button>
@@ -166,8 +148,8 @@
           <button
             id="labelSettings"
             data-i="down"
-            title="Beschriftungen anpassen"
-            aria-label="Beschriftungen anpassen"
+            title="Beschriftungen und Texturen"
+            aria-label="Beschriftungen und Texturen"
             aria-expanded="false"
             aria-controls="labelOptions"
           ></button>
@@ -183,6 +165,7 @@
               Kompakt<small>Weniger Namen und Linien</small>
             </button>
             <label><input id="latin" type="checkbox" />Lateinische Namen</label>
+            <label><input id="textures" type="checkbox" checked />Texturen</label>
             <p>R und L gelten aus Sicht des Körpers.</p>
           </div>
         </div>
@@ -257,6 +240,72 @@
       <button id="return" class="glass" hidden data-i="arrow">
         <span id="returnLabel">Alle Strukturen</span>
       </button>
+      <div id="workspace"></div>
+      <template id="regionTemplate">
+        <div id="regionBar">
+          <button id="fromRegion" aria-label="Zur vorherigen Körperansicht">
+            <span aria-hidden="true">←</span> <b id="regionName"></b>
+          </button>
+          <select id="preset" aria-label="Modellansicht"></select>
+          <button hidden id="scanToggle" aria-pressed="true">MRT</button>
+          <button id="regionParts" aria-controls="panel">Teile</button>
+        </div>
+        <div id="regionLayer">
+          <div id="status" role="status">Modell wird geladen …</div>
+          <div id="studyLabels"></div>
+          <svg id="leader" aria-hidden="true">
+            <line />
+            <circle r="4" />
+          </svg>
+          <span id="pin" hidden></span>
+          <span id="quality" hidden></span>
+        </div>
+        <div id="selection" class="toolbar" hidden>
+          <div aria-live="polite"><strong id="name"></strong><small id="meta"></small></div>
+          <a data-reference id="compare" hidden></a>
+          <button id="isolate" hidden>Einzeln</button>
+          <button id="clear" hidden aria-label="Auswahl aufheben">×</button>
+        </div>
+        <div id="tip" hidden></div>
+        <section id="scan" hidden aria-label="Schnittbilder">
+          <div class="toolbar">
+            <h2 id="scanTitle"></h2>
+            <button
+              id="magnify"
+              title="Schnittbild vergrößern und durch Ziehen verschieben"
+              aria-label="Schnittbild vergrößern"
+            >
+              1×
+            </button>
+            <button id="plane" aria-pressed="true" hidden title="Schnittebene im Modell zeigen">Ebene</button
+            ><button id="clip" aria-pressed="false" hidden title="Oberhalb der Schicht ausblenden">
+              Schnitt</button
+            ><button id="mask" aria-pressed="true">Markierung</button>
+          </div>
+          <button id="align" hidden>Für Schnittebene auf 0 % zurücksetzen</button>
+          <div id="image">
+            <canvas
+              id="slice"
+              tabindex="0"
+              aria-label="Schnittbild. Mit Mausrad oder Pfeiltasten durch die Schichten blättern."
+            ></canvas>
+            <small></small><small></small><small></small><small></small>
+            <span id="notice" role="status"></span>
+          </div>
+          <div id="stepper">
+            <div id="caption">
+              <label for="scanSlider">Schicht <b id="number"></b></label
+              ><button id="locate" hidden>Zur Auswahl</button>
+            </div>
+            <div>
+              <button id="prev" aria-label="Vorige Schicht">−</button
+              ><input id="scanSlider" type="range" min="1" /><button id="next" aria-label="Nächste Schicht">
+                +
+              </button>
+            </div>
+          </div>
+        </section>
+      </template>
       <aside id="panel" class="glass" aria-labelledby="heading" hidden>
         <div class="head">
           <button

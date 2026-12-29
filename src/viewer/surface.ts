@@ -4,7 +4,9 @@ import { Matrix3, Vector3, type BufferGeometry } from 'three';
 // Sample boundedly so the HD surfaces never require a second full vertex pass.
 export function tissueFrame(g: BufferGeometry) {
   const frame = new Matrix3();
-  if (!g.attributes.finish.array.some((n) => n >= 3 && n <= 6)) return frame;
+  const ids = g.attributes.finish?.array;
+  if (ids && !ids.some((n) => (n >= 3 && n <= 6) || n === 10 || n === 17 || (n >= 27 && n <= 29)))
+    return frame;
   const a = g.attributes.position;
   const stride = Math.max(1, Math.floor(a.count / 256));
   const mean = new Vector3(),
@@ -48,20 +50,51 @@ export const surfaceGLSL = `
    vec4 a=mix(fract(sin(c)*2397.2),fract(sin(c+113.)*2397.2),f.z);
    return mix(mix(a.x,a.y,f.x),mix(a.z,a.w,f.x),f.y)-.5;
  }
- float finishDetail(float id){
-   float pixel=length(fwidth(localPoint));
-   if(pixel>2.)return 1.;
+ uniform bool texturesOn;
+
+ // Strength and relief in model space. Wide bands remain visible on a whole
+ // limb, fine ridges and pores appear progressively in close-ups.
+ vec2 tissueSample(float id, float px){
+   float far=1.-smoothstep(2.,6.,px);
+   float mid=1.-smoothstep(.42,1.8,px);
+   float near=1.-smoothstep(.1,.45,px);
+   vec3 p=localPoint;
+   float mottling=grain(p*.092)*far;
    if(id<.5){
-     float pores=grain(localPoint*2.);
-     return 1.+(.05*grain(localPoint*.38)-.28*smoothstep(.15,.48,pores)*(1.-smoothstep(.15,.65,pixel)))*(1.-smoothstep(.6,2.,pixel));
+     float fleck=grain(p*.48)*mid;
+     float pores=smoothstep(.15,.43,grain(p*1.95))*near;
+     return vec2(.15*mottling+.15*fleck-.33*pores, .1*fleck-.085*pores);
    }
-   if(id>2.5&&id<6.5){
-     vec3 q=fibers*localPoint;
-     q.xz+=.6*sin(q.y*.067+q.zx*.09);
-     float bands=grain(q*vec3(.62,.06,.62));
-     float fine=grain(q*vec3(2.4,.15,2.4));
-     return 1.+(id>5.5?.6:1.)*(.25*bands*(1.-smoothstep(.5,2.,pixel))+.32*fine*(1.-smoothstep(.13,.5,pixel)));
+   if((id>2.5&&id<6.5)||abs(id-10.)<.5||abs(id-17.)<.5||(id>26.5&&id<29.5)){
+     vec3 q=fibers*p;
+     q.xz+=1.3*sin(q.y*.048+q.zx*.073);
+     float broad=grain(q*vec3(.18,.021,.18))*far;
+     float strand=grain(q*vec3(.74,.055,.74))*mid;
+     float ridges=grain(q*vec3(2.6,.16,2.6))*near;
+     float strength=id>26.5?.38:abs(id-6.)<.5?.65:1.;
+     return strength*vec2(.31*broad+.46*strand+.4*ridges, .17*broad+.15*strand+.054*ridges);
    }
-   return 1.;
+   float detail=grain(p*.54)*mid;
+   float fine=grain(p*2.15)*near;
+   if(abs(id-14.5)<1.||abs(id-21.)<.5){
+     // Spongy and lobulated tissues
+     float pits=smoothstep(.07,.43,-fine);
+     return vec2(.29*mottling+.30*detail-.3*pits,.18*detail-.055*pits);
+   }
+   if((id>=6.5&&id<9.5)||(id>17.5&&id<26.5)){
+     // Soft organs, with restrained stippling under broad variations in tone
+     return vec2(.19*mottling+.2*detail+.28*fine,.09*detail+.044*fine);
+   }
+   // Smooth surfaces including enamel, cartilage and vessel walls
+   return vec2(.10*mottling+.12*detail+.16*fine,.055*detail+.022*fine);
+ }
+ float finishDetail(float id,inout vec3 N){
+   if(!texturesOn)return 1.;
+   vec2 stepSize=max(vec2(.015),vec2(length(dFdx(localPoint)),length(dFdy(localPoint))));
+   vec2 sampleInfo=tissueSample(id,max(stepSize.x,stepSize.y));
+   vec2 slope=vec2(dFdx(sampleInfo.y),dFdy(sampleInfo.y))/stepSize;
+   vec3 delta=vec3(clamp(slope,-.32,.32),0.);
+   N=normalize(N-(delta-N*dot(delta,N))*abs(N.z));
+   return 1.+sampleInfo.x;
  }
 `;

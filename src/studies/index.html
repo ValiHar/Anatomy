@@ -2,151 +2,18 @@
 <html lang="de">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="theme-color" content="#101a1d" />
-    <title>Detailatlas · Anatomie</title>
-    <link rel="icon" href="data:," />
-    <style>
-      STYLE_DATA
-    </style>
+    <title>Anatomie · 3D-Atlas</title>
   </head>
   <body>
-    <header>
-      <a id="back" href="../" aria-label="Zurück zum Körperatlas"
-        ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 12H3m8-8-8 8 8 8" />
-        </svg>
-        Körperatlas</a
-      >
-      <nav aria-label="Detailmodelle"></nav>
-      <button id="sources">Quellen</button>
-      <button id="browse" aria-controls="browser" aria-expanded="false">Strukturen</button>
-    </header>
-    <main>
-      <section id="model" aria-label="Dreidimensionale Ansicht">
-        <div class="toolbar">
-          <select id="preset" aria-label="Modellansicht"></select>
-          <button id="plane" aria-pressed="true" hidden title="Schnittebene im Modell einblenden">
-            Ebene
-          </button>
-          <button id="clip" aria-pressed="false" hidden title="Alles oberhalb der Schicht ausblenden">
-            Schnitt
-          </button>
-          <button id="maps" aria-pressed="true" hidden>Texturen</button>
-        </div>
-        <div id="space">
-          <canvas
-            id="body"
-            tabindex="0"
-            aria-label="3D-Modell. Ziehen zum Drehen, Mausrad zum Zoomen, Rechtsklick und Ziehen zum Verschieben."
-          ></canvas>
-          <svg id="leader" aria-hidden="true">
-            <line />
-            <circle r="4" />
-          </svg>
-          <span id="pin" hidden></span>
-          <select id="angle" aria-label="Kamerarichtung" title="Kamerarichtung">
-            <option>Schräg</option>
-            <option>Von vorn</option>
-            <option>Von hinten</option>
-            <option>Von rechts</option>
-            <option>Von links</option>
-            <option>Von oben</option>
-            <option>Von unten</option>
-          </select>
-          <div id="status" role="status">Lade Modell …</div>
-          <div class="tools">
-            <button id="fit" title="Ansicht zurücksetzen" aria-label="Ansicht zurücksetzen">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
-              </svg>
-            </button>
-            <button id="plus" aria-label="Vergrößern">+</button>
-            <button id="minus" aria-label="Verkleinern">−</button>
-          </div>
-          <a id="compare" hidden></a>
-          <span id="quality" hidden></span>
-        </div>
-        <div id="selection" class="toolbar">
-          <div aria-live="polite"><strong id="name"></strong><small id="meta"></small></div>
-          <button id="isolate" hidden>Einzeln</button>
-          <button id="clear" hidden aria-label="Auswahl aufheben">×</button>
-        </div>
-      </section>
-      <section id="scan" hidden aria-label="Schnittbilder">
-        <div class="toolbar">
-          <h2 id="scanTitle"></h2>
-          <button
-            id="magnify"
-            title="Schnittbild vergrößern und durch Ziehen verschieben"
-            aria-label="Schnittbild vergrößern"
-          >
-            1×
-          </button>
-          <button id="mask" aria-pressed="true">Markierung</button>
-        </div>
-        <div id="image">
-          <canvas
-            id="slice"
-            tabindex="0"
-            aria-label="Schnittbild. Mit Mausrad oder Pfeiltasten durch die Schichten blättern."
-          ></canvas>
-          <small></small><small></small><small></small><small></small>
-          <span id="notice" role="status"></span>
-        </div>
-        <div id="stepper">
-          <div id="caption">
-            <label for="slider">Schicht <b id="number"></b></label
-            ><button id="locate" hidden>Zur Auswahl</button>
-          </div>
-          <div>
-            <button id="prev" aria-label="Vorige Schicht">−</button
-            ><input id="slider" type="range" min="1" /><button id="next" aria-label="Nächste Schicht">
-              +
-            </button>
-          </div>
-        </div>
-      </section>
-      <aside id="browser">
-        <div class="heading">
-          <h1 id="title">Detailatlas</h1>
-          <button id="dismiss" aria-label="Strukturliste schließen">×</button>
-        </div>
-        <div id="summary"></div>
-        <input
-          type="search"
-          aria-label="Struktur suchen"
-          placeholder="Struktur suchen …"
-          id="query"
-          autocomplete="off"
-        />
-        <div id="parts"></div>
-        <footer><span id="origin"></span><a id="license" target="_blank" rel="noopener"></a></footer>
-      </aside>
-    </main>
-    <dialog id="info">
-      <form method="dialog"><button aria-label="Schließen">×</button></form>
-      <h2 id="infoTitle"></h2>
-      <p id="description"></p>
-      <p id="credit"></p>
-      <p>
-        Eigenständiges, bearbeitetes Referenzmodell. Die Datensätze stammen aus unterschiedlichen Quellen und
-        sind nicht mit der Körperübersicht räumlich abgeglichen. Nur zu Lernzwecken, keine klinische
-        Anwendung.
-      </p>
-      <a id="source" target="_blank" rel="noopener">Originaldaten ↗</a>
-      <a id="terms" target="_blank" rel="noopener">Lizenz und Änderungen ↗</a>
-    </dialog>
-    <div id="tip" hidden></div>
+    <a href="../">Zum Anatomieatlas</a>
     <script>
-      SCRIPT_DATA;
+      // Preserve links from the former standalone viewer.
+      const params = new URLSearchParams(location.search);
+      const key = params.get('view') || 'knee';
+      const id = Number(params.get('part'));
+      const part =
+        Number.isSafeInteger(id) && id > 0 ? '/' + id + (params.get('solo') === '1' ? '/solo' : '') : '';
+      location.replace('../#atlas/' + encodeURIComponent(key) + part);
     </script>
   </body>
 </html>

@@ -223,7 +223,7 @@ console.log(
   'vertices match the neighborhood of their own label',
 );
 const index = {
-  title: 'Knie',
+  title: 'Knie · links',
   description:
     'Axiale MRT-Schichten eines linken Knies. Wähle einen Meniskus oder ein Kreuzband und vergleiche seine Lage im Schnitt und im 3D-Modell.',
   source: 'SPL Knee Atlas',

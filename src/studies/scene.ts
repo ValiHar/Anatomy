@@ -1,9 +1,11 @@
 import * as T from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import type { Pose } from '../viewer/navigation.ts';
+import { spread } from '../viewer/explode.ts';
+import { placeColumn } from '../viewer/placement.ts';
 import { decode, type Study, type Piece, type Surface } from './model.ts';
 import type { Key } from './catalog.ts';
-import { el, button, toggle, tooltip, status } from './ui.ts';
-
+import { finishMaterial } from './material.ts';
+import { el, toggle, status } from './ui.ts';
 async function read(path: string, entries: Surface[], signal?: AbortSignal) {
   const response = await fetch(path, { signal: signal ?? null });
   if (!response.ok || !response.body) throw Error(path);
@@ -11,37 +13,33 @@ async function read(path: string, entries: Surface[], signal?: AbortSignal) {
   return decode(new DataView(data), entries);
 }
 
-export function createScene(key: Key, study: Study, pick: (item?: Piece) => void) {
-  const canvas = el<HTMLCanvasElement>('body');
-  const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.localClippingEnabled = true;
+export interface SharedView {
+  renderer: T.WebGLRenderer | undefined;
+  resize: (width: number, height: number) => void;
+}
+export function createScene(
+  key: Key,
+  study: Study,
+  view: SharedView,
+  pose: Pose,
+  signal: AbortSignal,
+  render: () => void,
+  pick: (item?: Piece) => void,
+) {
+  const dir = 'studies/' + key + '/';
   const scene = new T.Scene();
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 12000);
-  const controls = new OrbitControls(camera, canvas);
-  controls.minZoom = 0.24;
-  controls.maxZoom = 40;
-  controls.zoomToCursor = true;
   const loader = new T.TextureLoader();
   const textures = new Map<string, T.Texture>();
   const meshes = new Map<number, T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>>();
   const all = new Map(study.parts.map((p) => [p.id, p]));
-  let scheduled = false,
-    ready = false,
-    textured = true,
+  const switchTextures = el<HTMLInputElement>('textures');
+  const texturesOn = { value: switchTextures.checked };
+  let ready = false,
     selected: Piece | undefined,
     isolated = false;
   let visible = new Set<number>();
-  function render() {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(() => {
-      scheduled = false;
-      renderer.render(scene, camera);
-      label();
-    });
-  }
-  controls.addEventListener('change', render);
+  let offsets: Record<string, T.Vector3> | undefined;
   scene.add(camera, new T.HemisphereLight(0xfff9f2, 0xb0c3dc, 1.42));
   function light(color: number, power: number, x: number, y: number, z: number) {
     const lamp = new T.DirectionalLight(color, power);
@@ -54,17 +52,18 @@ export function createScene(key: Key, study: Study, pick: (item?: Piece) => void
 
   // Only load the image maps used in this preset. Share materials' texture data.
   function map(file: string | undefined, diffuse = false) {
-    if (!file || !textured) return null;
+    if (!file || !texturesOn.value) return null;
     let image = textures.get(file);
     if (!image) {
       image = loader.load(
-        key + '/' + file,
+        dir + file,
         () => {
-          update();
-          render();
+          if (!signal.aborted) update();
         },
         undefined,
-        () => status('Textur nicht verfügbar · Grundfarben aktiv'),
+        () => {
+          if (!signal.aborted) status('Textur nicht verfügbar · Grundfarben aktiv');
+        },
       );
       image.flipY = false;
       image.wrapS = image.wrapT = T.RepeatWrapping;
@@ -73,11 +72,6 @@ export function createScene(key: Key, study: Study, pick: (item?: Piece) => void
     }
     return image.image ? image : null;
   }
-  if (study.parts.some((p) => p.diffuse || p.normal))
-    toggle('maps', (on) => {
-      textured = on;
-      update();
-    });
 
   const section = new T.Plane(new T.Vector3(0, -1, 0), 0);
   const sheet = new T.Mesh(
@@ -149,8 +143,10 @@ export function createScene(key: Key, study: Study, pick: (item?: Piece) => void
     }
     update();
   }
+  let scanning = !!study.scan;
+  const clipping = () => scanning && cut && !isolated && !separated;
   function update() {
-    const show = loaded && showPlane && !isolated;
+    const show = scanning && loaded && showPlane && !isolated && !separated;
     sheet.visible = border.visible = show;
     for (const p of study.parts) {
       const mesh = meshes.get(p.id);
@@ -172,81 +168,79 @@ export function createScene(key: Key, study: Study, pick: (item?: Piece) => void
       mat.opacity = faded ? 0.105 : focused ? 1 : (p.opacity ?? 1);
       mat.transparent = mat.opacity < 1;
       mat.depthWrite = !mat.transparent;
-      mat.clippingPlanes = cut && !isolated ? [section] : null;
+      mat.clippingPlanes = clipping() ? [section] : null;
     }
     render();
   }
   let width = 1,
     height = 1,
-    span = 1;
-  function resize() {
-    width = canvas.clientWidth || 1;
-    height = canvas.clientHeight || 1;
-    renderer.setSize(width, height, false);
-    const unit = span / Math.min(width, height);
-    camera.right = (unit * width) / 2;
-    camera.left = -camera.right;
-    camera.top = (unit * height) / 2;
-    camera.bottom = -camera.top;
-    camera.updateProjectionMatrix();
-    render();
-  }
-  new ResizeObserver(resize).observe(canvas);
-  function fit() {
-    if (!ready) return;
-    const bounds = new T.Box3();
-    for (const m of meshes.values()) if (m.visible) bounds.union(m.geometry.boundingBox!);
-    if (bounds.isEmpty()) return;
-    const size = bounds.getSize(new T.Vector3());
-    const initial = study.scan
-      ? [0.39, 0.38, 1]
-      : key === 'shoulder'
-        ? [-0.4, 0.15, 1]
-        : key === 'hand'
-          ? [0.05, 0.05, 1]
-          : [0.12, 0.08, 1];
-    const direction = [
-      initial,
-      [0, 0, 1],
-      [0, 0, -1],
-      [-1, 0, 0],
-      [1, 0, 0],
-      [0, 1, 0.0001],
-      [0, -1, 0.0001],
-    ][angle.selectedIndex];
-    bounds.getCenter(controls.target);
-    camera.position.copy(controls.target).addScaledVector(new T.Vector3(...direction).normalize(), 4000);
-    camera.zoom = 1;
-    camera.up.set(0, 1, 0);
-    controls.update();
-    // Fit the projected bounds with a small margin under any viewport aspect.
+    separated = false;
+  const meshById: Record<string, T.Mesh> = {};
+  function draw(w: number, h: number, moving: boolean, panel: boolean) {
+    if (!view.renderer || !w || !h || signal.aborted) return;
+    const ratio = Math.min(2, Math.max(1.35, devicePixelRatio));
+    view.resize(Math.floor(w * ratio), Math.floor(h * ratio));
+    if (!ready) {
+      view.renderer.clear();
+      return;
+    }
+    width = w;
+    height = h;
+    const progress = isolated || visible.size < 2 ? 0 : pose.progress;
+    const showScan = !!study.scan && !el('scan').hidden;
+    const apart = progress > 0;
+    if (separated !== apart || texturesOn.value !== switchTextures.checked || scanning !== showScan) {
+      scanning = showScan;
+      texturesOn.value = switchTextures.checked;
+      separated = apart;
+      update();
+    }
+    const { pitch, yaw, zoom, panX, panY } = pose;
+    const direction = new T.Vector3(
+      Math.sin(yaw) * Math.cos(pitch),
+      Math.sin(pitch),
+      Math.cos(yaw) * Math.cos(pitch),
+    );
+    camera.position.copy(direction).multiplyScalar(4500);
+    camera.lookAt(0, 0, 0);
     camera.updateMatrixWorld();
-    const extent = new T.Box3();
-    for (const m of meshes.values())
-      if (m.visible) extent.union(m.geometry.boundingBox!.clone().applyMatrix4(camera.matrixWorldInverse));
-    const projected = extent.getSize(size);
-    span = Math.max(projected.x / width, projected.y / height) * Math.min(width, height) * 1.1;
-    resize();
-  }
-  function zoom(factor: number) {
-    camera.zoom = T.MathUtils.clamp(camera.zoom * factor, controls.minZoom, controls.maxZoom);
+    // Cache the exploded layout for the visible subset. Markers and hit tests
+    // use the actual mesh translations. At zero every offset is exactly zero.
+    if (progress && !offsets)
+      offsets = spread(
+        study.parts.filter((p) => visible.has(p.id)),
+        meshById,
+        w / h,
+        camera.quaternion,
+      );
+    const bounds = new T.Box3();
+    const box = new T.Box3();
+    for (const [id, m] of meshes) {
+      if (!m.visible) continue;
+      if (progress && offsets?.[id]) m.position.copy(offsets[id]).multiplyScalar(progress);
+      else m.position.set(0, 0, 0);
+      bounds.union(
+        box.copy(m.geometry.boundingBox!).translate(m.position).applyMatrix4(camera.matrixWorldInverse),
+      );
+    }
+    if (bounds.isEmpty()) return;
+    const center = bounds.getCenter(new T.Vector3()),
+      size = bounds.getSize(new T.Vector3());
+    const labels = pose.labels && !isolated && !selected && w >= 350 && h > 280 && !panel;
+    const margin = labels ? Math.min(480, w * 0.41) : Math.min(108, w * 0.13);
+    const scale = Math.max(size.x / (w - margin), size.y / (h * 0.91), 0.0001) / zoom;
+    camera.left = center.x - (w / 2 + panX) * scale;
+    camera.right = camera.left + w * scale;
+    camera.top = center.y + (h / 2 + panY) * scale;
+    camera.bottom = camera.top - h * scale;
     camera.updateProjectionMatrix();
-    render();
+    view.renderer.localClippingEnabled = clipping();
+    view.renderer.render(scene, camera);
+    view.renderer.localClippingEnabled = false;
+    label(panel);
+    if (labels && !moving && !clipping()) captions(size.x / scale);
+    else clearCaptions();
   }
-  const angle = el<HTMLSelectElement>('angle');
-  angle.onchange = fit;
-  function reset() {
-    angle.selectedIndex = 0;
-    fit();
-  }
-  button('fit').onclick = reset;
-  button('plus').onclick = () => zoom(1.3);
-  button('minus').onclick = () => zoom(1 / 1.3);
-  canvas.onkeydown = (e) => {
-    if (e.key === '+' || e.key === '=') zoom(1.3);
-    if (e.key === '-') zoom(1 / 1.3);
-    if (e.key.toLowerCase() === 'r') reset();
-  };
 
   // Keep at most one high-resolution specimen mesh and discard stale responses.
   let pending: AbortController | undefined;
@@ -266,7 +260,7 @@ export function createScene(key: Key, study: Study, pick: (item?: Piece) => void
     badge.hidden = false;
     badge.textContent = 'Lade HD …';
     try {
-      const [geometry] = await read(key + '/detail/' + p.id + '.bin', [p.detail], job.signal);
+      const [geometry] = await read(dir + 'detail/' + p.id + '.bin', [p.detail], job.signal);
       if (job.signal.aborted) {
         geometry.dispose();
         return;
@@ -280,14 +274,14 @@ export function createScene(key: Key, study: Study, pick: (item?: Piece) => void
       if (!job.signal.aborted) badge.textContent = 'HD nicht verfügbar';
     }
   }
-  function display(ids: Set<number>, part: Piece | undefined, solo: boolean, reset: boolean) {
+  function display(ids: Set<number>, part: Piece | undefined, solo: boolean) {
     const changed = part !== selected || isolated !== solo;
+    if (ids !== visible || isolated !== solo) offsets = undefined;
     visible = ids;
     selected = part;
     isolated = solo;
     if (changed) void upgrade(part);
     update();
-    if (reset) fit();
   }
   // Pick a real vertex close to the projected centre. The bounding-box centre
   // itself can fall into empty space, particularly on a ring or meniscus.
@@ -295,20 +289,21 @@ export function createScene(key: Key, study: Study, pick: (item?: Piece) => void
   const leader = document.querySelector<SVGSVGElement>('#leader')!;
   const line = leader.querySelector('line')!,
     circle = leader.querySelector('circle')!;
-  function label() {
+  function label(panel: boolean) {
     pin.hidden = true;
     leader.style.display = 'none';
-    if (!selected || !ready || isolated) return;
+    if (panel || !pose.labels || !selected || !ready || isolated) return;
     const mesh = meshes.get(selected.id)!;
     const positions = mesh.geometry.attributes.position;
-    const center = mesh.geometry.boundingBox!.getCenter(new T.Vector3()).project(camera);
+    const center = mesh.geometry.boundingBox!.getCenter(new T.Vector3()).add(mesh.position).project(camera);
     const pos = new T.Vector3();
     let score = Infinity,
       x = 0,
       y = 0;
     for (let i = 0; i < positions.count; i += Math.max(1, Math.floor(positions.count / 450))) {
       pos.fromBufferAttribute(positions, i);
-      if (cut && section.distanceToPoint(pos) < 0) continue;
+      pos.add(mesh.position);
+      if (clipping() && section.distanceToPoint(pos) < 0) continue;
       pos.project(camera);
       if (Math.abs(pos.x) > 0.98 || Math.abs(pos.y) > 0.98) continue;
       const d = (pos.x - center.x) ** 2 + (pos.y - center.y) ** 2 + 0.02 * pos.z;
@@ -318,7 +313,7 @@ export function createScene(key: Key, study: Study, pick: (item?: Piece) => void
         y = ((1 - pos.y) * height) / 2;
       }
     }
-    if (cut && showPlane && pixelAnchor) {
+    if (clipping() && showPlane && pixelAnchor) {
       const projected = pixelAnchor.clone().project(camera);
       if (Math.abs(projected.x) < 0.98 && Math.abs(projected.y) < 0.98) {
         score = 0;
@@ -347,18 +342,17 @@ export function createScene(key: Key, study: Study, pick: (item?: Piece) => void
     circle.setAttribute('cy', String(y));
   }
   const ray = new T.Raycaster();
-  function hit(e: PointerEvent) {
-    const r = canvas.getBoundingClientRect();
-    ray.setFromCamera(
-      new T.Vector2(((e.clientX - r.left) * 2) / r.width - 1, 1 - ((e.clientY - r.top) * 2) / r.height),
-      camera,
-    );
+  function hit(x: number, y: number) {
+    if (!ready) return;
+    ray.setFromCamera(new T.Vector2(x * 2 - 1, 1 - y * 2), camera);
+    const box = new T.Box3();
     let closest = Infinity,
       item: Piece | undefined;
     for (const [id, m] of meshes) {
-      if (!m.visible) continue;
+      if (!m.visible || !ray.ray.intersectsBox(box.copy(m.geometry.boundingBox!).translate(m.position)))
+        continue;
       const hits = ray.intersectObject(m, false);
-      const first = hits.find((h) => !cut || isolated || section.distanceToPoint(h.point) >= 0);
+      const first = hits.find((h) => !clipping() || section.distanceToPoint(h.point) >= 0);
       if (first && first.distance < closest) {
         closest = first.distance;
         item = all.get(id);
@@ -366,39 +360,158 @@ export function createScene(key: Key, study: Study, pick: (item?: Piece) => void
     }
     return item;
   }
-  let down: PointerEvent | undefined,
-    hover = 0;
-  canvas.onpointerdown = (e) => {
-    tooltip();
-    down = e.isPrimary && e.button === 0 ? e : undefined;
-  };
-  canvas.onpointerup = (e) => {
-    if (down && Math.hypot(e.clientX - down.clientX, e.clientY - down.clientY) < 5) pick(hit(e));
-    down = undefined;
-  };
-  canvas.onpointermove = (e) => {
-    cancelAnimationFrame(hover);
-    if (e.buttons || e.pointerType !== 'mouse') return;
-    hover = requestAnimationFrame(() => tooltip(e, hit(e)));
-  };
-  canvas.onpointerleave = () => {
-    cancelAnimationFrame(hover);
-    tooltip();
-  };
+  const layer = el('studyLabels');
+  function clearCaptions() {
+    if (layer.childElementCount) layer.replaceChildren();
+  }
+  function captions(span: number) {
+    // Test visibility before labelling. A probe that lands on an occluding
+    // structure labels the foreground hit, never the hidden target.
+    const candidates = [...meshes.values()]
+      .filter((m) => m.visible)
+      .sort((a, b) => b.geometry.boundingSphere!.radius - a.geometry.boundingSphere!.radius);
+    const compact = width < 550;
+    const count =
+      pose.labelMode === 'compact'
+        ? 4
+        : pose.labelMode === 'parts'
+          ? 14
+          : compact
+            ? 4
+            : pose.zoom > 1.3
+              ? 11
+              : 7;
+    const used = new Set<number>();
+    const positions: {
+      x: number;
+      y: number;
+      w: number;
+      h: number;
+      tx: number;
+      ty: number;
+      button: HTMLButtonElement;
+    }[] = [];
+    const latin = el<HTMLInputElement>('latin').checked;
+    const labelWidth = Math.floor(Math.min(245, width * (compact ? 0.29 : 0.232)));
+    const tools = el('tools').getBoundingClientRect();
+    const viewport = el('view').getBoundingClientRect();
+    const safeRight = tools.top >= viewport.bottom ? 8 : Math.max(8, viewport.right - tools.left + 5);
+    const gap = Math.min(width * 0.29, span / 2 + 20);
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    const nodes = document.createDocumentFragment();
+    nodes.append(svg);
+    layer.classList.toggle('compact', compact);
+    for (const m of candidates.slice(0, 42)) {
+      if (used.size >= count) break;
+      const c = m.geometry.boundingBox!.getCenter(new T.Vector3()).add(m.position).project(camera);
+      const x = (width * (1 + c.x)) / 2,
+        y = (height * (1 - c.y)) / 2;
+      if (
+        x < 40 ||
+        x > width - 50 ||
+        y < 8 ||
+        y > height - 8 ||
+        positions.some((q) => Math.hypot(q.x - x, q.y - y) < 34)
+      )
+        continue;
+      const p = hit(x / width, y / height);
+      if (!p || used.has(p.id)) continue;
+      used.add(p.id);
+      const left = x <= width / 2;
+      const b = document.createElement('button');
+      b.className = left ? 'left' : 'right';
+      b.style.width = labelWidth + 'px';
+      b.title = p.name;
+      b.dataset.piece = String(p.id);
+      const name = document.createElement('span');
+      name.textContent = p.name;
+      b.append(name);
+      if (latin && p.latin) {
+        const small = document.createElement('small');
+        small.lang = 'la';
+        small.textContent = p.latin;
+        b.append(small);
+      }
+      b.onclick = () => pick(p);
+      nodes.append(b);
+      positions.push({
+        x,
+        y,
+        w: labelWidth,
+        h: 0,
+        tx: left
+          ? Math.max(6, width / 2 - gap - labelWidth)
+          : Math.min(width - labelWidth - safeRight, width / 2 + gap),
+        ty: 0,
+        button: b,
+      });
+    }
+    // Measure both names in the actual font before resolving overlaps.
+    layer.replaceChildren(nodes);
+    for (const entry of positions) entry.h = entry.button.offsetHeight;
+    const ordered = document.createDocumentFragment();
+    for (const side of [true, false]) {
+      const column = positions.filter((p) => p.x <= width / 2 === side);
+      while (column.length && !placeColumn(column, 8, height - 8, 7)) column.pop()!.button.remove();
+      for (const { x, y, w, h, tx, ty, button } of column) {
+        ordered.append(button);
+        button.style.left = tx + 'px';
+        button.style.top = ty + 'px';
+        const line = document.createElementNS(svgNS, 'path'),
+          dot = document.createElementNS(svgNS, 'circle');
+        const cy = ty + h / 2,
+          end = side ? tx + w : tx;
+        const bend = x + Math.sign(end - x) * Math.min(Math.abs(cy - y), Math.abs(end - x) * 0.75);
+        line.setAttribute('d', 'M' + x + ' ' + y + ' L' + bend + ' ' + cy + ' H' + end);
+        dot.setAttribute('cx', String(x));
+        dot.setAttribute('cy', String(y));
+        dot.setAttribute('r', '3.5');
+        svg.append(line, dot);
+      }
+    }
+    layer.append(ordered);
+  }
+  signal.addEventListener(
+    'abort',
+    () => {
+      pending?.abort();
+      for (const m of meshes.values()) {
+        m.geometry.dispose();
+        m.material.dispose();
+      }
+      detail?.base.dispose();
+      for (const image of textures.values()) image.dispose();
+      sheet.material.map?.dispose();
+      for (const m of [sheet, border]) {
+        m.geometry.dispose();
+        m.material.dispose();
+      }
+    },
+    { once: true },
+  );
   async function load() {
-    const data = await read(key + '/model.bin', study.parts);
+    if (!view.renderer) {
+      status('3D benötigt WebGL 2. Bitte Hardwarebeschleunigung aktivieren.');
+      return;
+    }
+    const data = await read(dir + 'model.bin', study.parts, signal);
+    if (signal.aborted) {
+      for (const g of data) g.dispose();
+      return;
+    }
     study.parts.forEach((p, i) => {
       const material = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: 0.72 });
+      finishMaterial(key, p, data[i], material, texturesOn);
       const mesh = new T.Mesh(data[i], material);
       scene.add(mesh);
       meshes.set(p.id, mesh);
+      meshById[p.id] = mesh;
     });
     ready = true;
-    resize();
     update();
-    fit();
     void upgrade(selected);
     status();
   }
-  return { load, display, setSlice };
+  return { load, display, setSlice, draw, hit };
 }

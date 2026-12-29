@@ -137,16 +137,156 @@ export function shoulderParts() {
   ]);
   const bones = [434, 433, 13, 504, 505, 543],
     joint = [...bones, 18, 453, 27, 17, 441, 442, 448, 444, 443, 445, 436, 447, 454, 540, 455, 437, 451, 452];
+  // Existing deep links refer to IDs 1–96. Keep their order, origin and presets.
+  const frame = [...labels.keys()];
+  const arm = armParts(add);
   return {
     labels,
+    frame,
     presets: [
       ['Manschette', [...joint, 476, 464, 475, 478, 15]],
       ['Gelenke', joint],
       ['Schulterdach', [433, 434, 451, 452, 437, 436, 442, 441, 489, 448, 444]],
       ['Bizeps', [...bones, 18, 15, 36, 39, 35, 31, 29, 33, 30]],
       ['Armgeflecht', [...bones, 422, 1, ...range(415, 418), ...range(558, 570), 41, 482, 483, 484, 485]],
+      ...arm,
     ],
   };
+}
+
+// Same upper-limb specimen as the shoulder. Keep the long muscles intact,
+// including any distal tendons, but omit the separate hand and wrist nodes.
+function armParts(add) {
+  add('Knochen', [
+    [139, 'Speiche', 'Radius'],
+    [140, 'Elle', 'Ulna'],
+  ]);
+  add('Knorpel', [
+    [26, 'Oberarmknochen · Gelenkknorpel am Ellenbogen', 'Cartilago articularis humeri distalis'],
+    [153, 'Gelenkknorpel des Speichenkopfs', 'Cartilago articularis capitis radii'],
+    [154, 'Elle · Gelenkknorpel am Ellenbogen', 'Cartilago articularis ulnae proximalis'],
+    [152, 'Speiche · handnaher Gelenkknorpel', 'Cartilago articularis radii distalis'],
+    [155, 'Elle · handnaher Gelenkknorpel', 'Cartilago articularis ulnae distalis'],
+  ]);
+  // Nodes 148–150 are transparent teaching overlays on the capsule.
+  add('Bänder', [
+    [144, 'Hinteres Speichen-Ellen-Band', 'Lig. radioulnare dorsale'],
+    [145, 'Zwischenknochenmembran des Unterarms', 'Membrana interossea antebrachii'],
+    [146, 'Schräges Band zwischen Elle und Speiche', 'Chorda obliqua'],
+    [147, 'Viereckiges Band am Ellenbogen', 'Lig. quadratum'],
+  ]);
+  add('Kapseln', [[143, 'Ellenbogengelenkkapsel', 'Capsula articularis cubiti']]);
+  add('Faszien', [
+    [16, 'Oberarmfaszie', 'Fascia brachii'],
+    [20, 'Äußere Muskelscheidewand des Oberarms', 'Septum intermusculare brachii laterale'],
+    [21, 'Innere Muskelscheidewand des Oberarms', 'Septum intermusculare brachii mediale'],
+    [142, 'Unterarmfaszie', 'Fascia antebrachii'],
+  ]);
+  add('Muskeln', [
+    [158, 'Ellenbogenmuskel', 'M. anconeus'],
+    [159, 'Oberarmspeichenmuskel', 'M. brachioradialis'],
+    [179, 'Auswärtsdreher', 'M. supinator'],
+    [176, 'Runder Einwärtsdreher · Oberarmkopf', 'M. pronator teres · caput humerale'],
+    [182, 'Runder Einwärtsdreher · Ellenkopf', 'M. pronator teres · caput ulnare'],
+    [178, 'Viereckiger Einwärtsdreher', 'M. pronator quadratus'],
+    [169, 'Speichenseitiger Handbeuger', 'M. flexor carpi radialis'],
+    [175, 'Ellenseitiger Handbeuger · Oberarmkopf', 'M. flexor carpi ulnaris · caput humerale'],
+    [181, 'Ellenseitiger Handbeuger · Ellenkopf', 'M. flexor carpi ulnaris · caput ulnare'],
+    [177, 'Langer Hohlhandmuskel', 'M. palmaris longus'],
+    [
+      171,
+      'Oberflächlicher Fingerbeuger · Oberarm-Ellen-Kopf',
+      'M. flexor digitorum superficialis · caput humeroulnare',
+    ],
+    [172, 'Oberflächlicher Fingerbeuger · Speichenkopf', 'M. flexor digitorum superficialis · caput radiale'],
+    [170, 'Tiefer Fingerbeuger', 'M. flexor digitorum profundus'],
+    [173, 'Langer Daumenbeuger', 'M. flexor pollicis longus'],
+    [162, 'Kurzer speichenseitiger Handstrecker', 'M. extensor carpi radialis brevis'],
+    [163, 'Langer speichenseitiger Handstrecker', 'M. extensor carpi radialis longus'],
+    [174, 'Ellenseitiger Handstrecker · Oberarmkopf', 'M. extensor carpi ulnaris · caput humerale'],
+    [180, 'Ellenseitiger Handstrecker · Ellenkopf', 'M. extensor carpi ulnaris · caput ulnare'],
+    [165, 'Fingerstrecker', 'M. extensor digitorum'],
+    [166, 'Zeigefingerstrecker', 'M. extensor indicis'],
+    [164, 'Kleinfingerstrecker', 'M. extensor digiti minimi'],
+    [157, 'Langer Daumenabspreizer', 'M. abductor pollicis longus'],
+    [167, 'Kurzer Daumenstrecker', 'M. extensor pollicis brevis'],
+    [168, 'Langer Daumenstrecker', 'M. extensor pollicis longus'],
+  ]);
+  add('Sehnen', [
+    [160, 'Sehne des ellenseitigen Handstreckers', 'Tendo m. extensoris carpi ulnaris'],
+    [161, 'Sehne des ellenseitigen Handbeugers', 'Tendo m. flexoris carpi ulnaris'],
+  ]);
+  add('Schleimbeutel', [
+    [57, 'Schleimbeutel in der Trizepssehne am Ellenbogen', 'Bursa intratendinea olecrani'],
+    [58, 'Hautschleimbeutel über der Ellenbogenspitze', 'Bursa subcutanea olecrani'],
+    [187, 'Schleimbeutel zwischen Bizepssehne und Speiche', 'Bursa bicipitoradialis'],
+    [188, 'Zwischenknochenschleimbeutel am Ellenbogen', 'Bursa cubitalis interossea'],
+    [189, 'Schleimbeutel unter der Trizepssehne', 'Bursa subtendinea m. tricipitis brachii'],
+  ]);
+  add('Nerven', [
+    [42, 'Mittelnerv · äußere Wurzel', 'Radix lateralis n. mediani'],
+    [44, 'Mittelnerv · innere Wurzel', 'Radix medialis n. mediani'],
+    [45, 'Mittelnerv', 'N. medianus'],
+    [46, 'Muskel-Haut-Nerv', 'N. musculocutaneus'],
+    [53, 'Speichennerv', 'N. radialis'],
+    [47, 'Speichennerv · tiefer Ast', 'R. profundus n. radialis'],
+    [52, 'Speichennerv · oberflächlicher Ast', 'R. superficialis n. radialis'],
+    [51, 'Hinterer Zwischenknochennerv des Unterarms', 'N. interosseus antebrachii posterior'],
+    [54, 'Ellennerv', 'N. ulnaris'],
+    [43, 'Innerer Oberarmhautnerv', 'N. cutaneus brachii medialis'],
+    [48, 'Unterer seitlicher Oberarmhautnerv', 'N. cutaneus brachii lateralis inferior'],
+    [50, 'Hinterer Oberarmhautnerv', 'N. cutaneus brachii posterior'],
+    [184, 'Innerer Unterarmhautnerv', 'N. cutaneus antebrachii medialis'],
+    [185, 'Äußerer Unterarmhautnerv', 'N. cutaneus antebrachii lateralis'],
+    [49, 'Hinterer Unterarmhautnerv', 'N. cutaneus antebrachii posterior'],
+  ]);
+  // Nodes 6 and 7 contain byte-identical Draco data. Keep only node 7.
+  add('Arterien', [
+    [2, 'Oberarmarterie', 'A. brachialis'],
+    [4, 'Tiefe Oberarmarterie', 'A. profunda brachii'],
+    [5, 'Untere ellenseitige Kollateralarterie', 'A. collateralis ulnaris inferior'],
+    [11, 'Obere ellenseitige Kollateralarterie', 'A. collateralis ulnaris superior'],
+    [7, 'Mittlere Kollateralarterie', 'A. collateralis media'],
+    [10, 'Speichenseitige Kollateralarterie', 'A. collateralis radialis'],
+    [134, 'Speichenarterie', 'A. radialis'],
+    [135, 'Rückläufige Speichenarterie', 'A. recurrens radialis'],
+    [137, 'Ellenarterie', 'A. ulnaris'],
+    [136, 'Ellenarterie · rückseitiger Handwurzelast', 'R. carpalis dorsalis a. ulnaris'],
+    [130, 'Rückläufige Ellenarterie · vorderer Ast', 'R. anterior a. recurrentis ulnaris'],
+    [9, 'Rückläufige Ellenarterie · hinterer Ast', 'R. posterior a. recurrentis ulnaris'],
+    [131, 'Gemeinsame Zwischenknochenarterie', 'A. interossea communis'],
+    [129, 'Vordere Zwischenknochenarterie', 'A. interossea anterior'],
+    [133, 'Hintere Zwischenknochenarterie', 'A. interossea posterior'],
+    [132, 'Rückläufige Zwischenknochenarterie', 'A. interossea recurrens'],
+  ]);
+  add('Venen', [
+    [64, 'Innere oberflächliche Armvene', 'V. basilica'],
+    [65, 'Äußere oberflächliche Armvene', 'V. cephalica'],
+    [66, 'Mittlere Unterarmvene', 'V. mediana antebrachii'],
+    [67, 'Mittlere Ellenbeugenvene', 'V. mediana cubiti'],
+    [69, 'Tiefe Oberarmvenen', 'Vv. brachiales'],
+    [193, 'Speichenvenen', 'Vv. radiales'],
+    [194, 'Ellenvenen', 'Vv. ulnares'],
+    [191, 'Vordere Zwischenknochenvenen', 'Vv. interosseae anteriores'],
+    [192, 'Hintere Zwischenknochenvenen', 'Vv. interosseae posteriores'],
+  ]);
+
+  const forearm = [139, 140, 144, 145, 146, 147, 152, 153, 154, 155];
+  const arm = [13, 26, ...forearm];
+  // Short views omit the long bones so the camera frames the actual joint.
+  const elbow = [26, 153, 154];
+  return [
+    ['Ellenbogen · Gelenkflächen', elbow],
+    ['Ellenbogen · Kapsel und Sehnen', [...elbow, 143, 29, 31, 32, 57, 58, 187, 188, 189]],
+    ['Ellenbogen · Beuger und Strecker', [...arm, 30, 31, 32, 34, 36, 37, 38, 39, 158, 159]],
+    ['Unterarm · Drehung', [...forearm, 176, 182, 178, 179]],
+    ['Unterarm · Beuger', [...forearm, 161, 169, 170, 171, 172, 173, 175, 177, 181]],
+    ['Unterarm · Strecker und Daumenabspreizer', [...forearm, 157, 160, ...range(162, 168), 174, 180]],
+    ['Arm · Faszien und Septen', [...arm, 16, 20, 21, 142]],
+    ['Arm · Nerven', [...arm, 560, 563, 566, ...range(42, 54), 184, 185]],
+    ['Arm · Arterien', [...arm, 1, 2, 4, 5, 7, 9, 10, 11, ...range(129, 137)]],
+    ['Arm · Venen', [...arm, ...range(64, 69), ...range(191, 194)]],
+  ];
 }
 
 export function handParts() {

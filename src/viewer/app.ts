@@ -4,7 +4,10 @@ import { views, nameOf, type Layer, type Route, type View, type Group } from '..
 import { findParts } from '../model/search.ts';
 import { syncTeaching } from './teaching.ts';
 import { bindCamera } from './camera.ts';
-import { openReference, referenceResults } from './references.ts';
+import { mountStudy } from '../studies/app.ts';
+import { parseStudy, type StudyTarget } from '../studies/catalog.ts';
+import { el, tooltip } from '../studies/ui.ts';
+import { introduction, relatedReference, referenceResults } from './references.ts';
 import { initDocument } from './document.ts';
 import { frameModel, type Frame } from './frame.ts';
 import { labels, labelControls, hint } from './labels.ts';
@@ -14,15 +17,24 @@ import { about, details, menu, searchResults, organGallery } from './panels.ts';
 import { $, clamp, setButton } from './ui.ts';
 
 initDocument();
-openReference();
 async function begin() {
   const view = $('view'),
     slider = $('slider'),
     panel = $('panel'),
     app = $('app');
-  const { parts, camera, pick, render, activate, thumbnail } = await makeView(view);
+  const shared = await makeView(view);
+  const { parts, camera, pick, render, activate, thumbnail } = shared;
   const nav = new Navigation(),
     pose = nav.pose;
+  let region: ReturnType<typeof mountStudy> | undefined;
+  let bodyPose = { ...pose },
+    previousPart = '';
+  function isBreathing() {
+    return !region && nav.breathing;
+  }
+  function single() {
+    return region ? region.single : nav.single;
+  }
   let mode: Panel = '',
     selected = '',
     hot = '';
@@ -87,13 +99,19 @@ async function begin() {
   const controls = bindCamera(pose, {
     schedule,
     pick(x, y) {
+      if (region) {
+        if (mode) return close();
+        region.pick(x, y);
+        return;
+      }
       if (mode && mode !== 'detail') return close();
       const id = pointed(x, y) || nearby?.(x, y, matchMedia('(pointer:coarse)').matches ? 7 : 3);
       if (!id || selected === id) close();
       else selectPart(id);
     },
     hover(point) {
-      hoverPoint = !mode && !nav.single && !animation ? point : null;
+      hoverPoint = !mode && !single() && !animation ? point : null;
+      if (region && !hoverPoint) tooltip();
       if (!hoverPoint) setHot('');
       else if (!raf) raf = requestAnimationFrame(frame);
     },
@@ -113,9 +131,27 @@ async function begin() {
     }
     if (!raf) raf = requestAnimationFrame(frame);
   }
-  function paint() {
+  $('textures').onchange = () => schedule();
+  function paint(viewport?: Frame) {
+    shared.texturesOn.value = $('textures').checked;
     highlight(hot);
-    render(app.clientWidth, app.clientHeight, moving || controls.dragging(), nav.single ? '' : selected, hot);
+    render(
+      app.clientWidth,
+      app.clientHeight,
+      moving || controls.dragging(),
+      nav.single ? '' : selected,
+      hot,
+      () => {
+        if (viewport && !nav.alone)
+          shared.refinement.update(
+            pose.zoom,
+            moving || controls.dragging(),
+            selected,
+            schedule,
+            viewport.coords,
+          );
+      },
+    );
     repaint = false;
   }
   function frame(now: number) {
@@ -123,7 +159,7 @@ async function begin() {
     if (animation) {
       const { start, ms, from, to } = animation;
       const elapsed = Math.max(0, now - start) / ms;
-      if (nav.breathing) pose.progress = (from + elapsed) % 1;
+      if (isBreathing()) pose.progress = (from + elapsed) % 1;
       else {
         const t = clamp(elapsed, 0, 1);
         pose.progress = from + (to - from) * t * t * (3 - 2 * t);
@@ -134,28 +170,41 @@ async function begin() {
     if (hoverPoint) {
       const [x, y] = hoverPoint;
       hoverPoint = null;
-      const id = pointed(x / view.clientWidth, y / view.clientHeight);
-      setHot(id);
-      if (id && pose.labels) hint(catalog[id], x, y);
+      if (region) {
+        const item = region.hover(x, y);
+        tooltip({ clientX: x, clientY: y }, item);
+        view.classList.toggle('hit', !!item);
+      } else {
+        const id = pointed(x / view.clientWidth, y / view.clientHeight);
+        setHot(id);
+        if (id && pose.labels) hint(catalog[id], x, y);
+      }
     }
     if (!app.clientWidth || !app.clientHeight) return;
     // Hover never changes the projection. Reuse all label positions.
     if (!dirty) {
-      if (repaint) paint();
+      if (repaint && !region) paint();
       return;
     }
     dirty = false;
+    const pct = Math.round(pose.progress * 100);
+    slider.value = String(pct);
+    $('pct').value = pct + ' %';
+    slider.setAttribute('aria-valuetext', $('pct').value);
+    slider.style.setProperty('--pct', pct + '%');
+    controls.update();
+    $('loading').hidden = true;
+    if (region) {
+      region.draw(moving, !!mode);
+      repaint = false;
+      return;
+    }
     $('previews').classList.toggle(
       'obscured',
       pose.progress > 0.08 || pose.zoom > 1.3 || Math.abs(pose.panX) > 60,
     );
     const viewport = frameModel(nav, parts, camera, mode, selected, moving);
     nearby = viewport.nearby;
-    const pct = Math.round(pose.progress * 100);
-    slider.value = String(pct);
-    $('pct').value = pct + ' %';
-    slider.setAttribute('aria-valuetext', $('pct').value);
-    slider.style.setProperty('--pct', pct + '%');
     const breathing = nav.breathing;
     if (breathing) {
       $('travel').textContent =
@@ -167,10 +216,8 @@ async function begin() {
               ? 'Einatmen · Zwerchfell sinkt'
               : 'Ausatmen · Zwerchfell steigt';
     }
-    controls.update();
     arrange(viewport, nav, !mode && !nav.single && (!animation || breathing));
-    paint();
-    $('loading').hidden = true;
+    paint(viewport);
   }
   function stop() {
     animation = null;
@@ -186,7 +233,7 @@ async function begin() {
     if (from >= 1) direction = -1;
     else if (from <= 0) direction = 1;
     const to = direction > 0 ? 1 : 0;
-    const ms = nav.breathing ? 5200 : Math.max(500, Math.abs(to - from) * 5400);
+    const ms = isBreathing() ? 5200 : Math.max(500, Math.abs(to - from) * 5400);
     animation = { start: performance.now(), from, to, ms };
     setButton('play', 'pause', 'Animation anhalten');
     schedule();
@@ -209,7 +256,38 @@ async function begin() {
     const { route, alone } = nav,
       current = tab(route),
       breathing = nav.breathing;
-    app.dataset.section = current;
+    app.dataset.section = region ? 'region' : current;
+    if (region) {
+      for (const key of Object.keys(views) as View[]) {
+        $(key).removeAttribute('aria-current');
+        $(key).setAttribute('aria-pressed', 'false');
+      }
+      for (const b of [
+        'focusBar',
+        'previews',
+        'restore',
+        'return',
+        'cutaway',
+        'network',
+        'studyNote',
+        'organSolo',
+        'travel',
+      ] as const)
+        $(b).hidden = true;
+      $('start').hidden = $('end').hidden = false;
+      $('dock').hidden = region.single;
+      $('dock').setAttribute('aria-label', 'Explosionsansicht');
+      $('quantity').textContent = 'Explosionsgrad';
+      $('tag').hidden = region.single;
+      labelMenu.sync();
+      if (mode || region.single) labelMenu.close();
+      $('tools').hidden = $('cameraWrap').hidden = !!mode;
+      syncPanel();
+      return;
+    }
+    const related = alone ? relatedReference(alone, '', true, catalog[alone]?.parentId) : '';
+    el('linkedView').innerHTML = related;
+    el('linkedView').hidden = !related;
     for (const key of Object.keys(views) as View[]) {
       $(key).setAttribute('aria-pressed', String(key === current));
       if (key === current) $(key).setAttribute('aria-current', 'page');
@@ -249,7 +327,7 @@ async function begin() {
     $('cutaway').hidden = route !== 'uebersicht' || !!alone;
     $('cutaway').setAttribute('aria-pressed', String(pose.cutaway));
     $('cutaway').title = pose.cutaway ? 'Ganzen Körper zeigen' : 'Schnittansicht öffnen';
-    $('labelTools').hidden = nav.single;
+    $('tag').hidden = nav.single;
     labelMenu.sync();
     if (!pose.labels || mode || nav.single) {
       setHot('');
@@ -258,6 +336,9 @@ async function begin() {
     $('restore').hidden = !nav.removed.size || !!mode || nav.single || nav.interior;
     $('restore').textContent = nav.removed.size + ' einblenden';
     $('tools').hidden = $('cameraWrap').hidden = !!mode;
+    syncPanel();
+  }
+  function syncPanel() {
     panel.hidden = !mode;
     panel.classList.toggle('detail', mode === 'detail');
     app.classList.toggle('withPanel', !!mode);
@@ -302,6 +383,7 @@ async function begin() {
     stop();
     controls.hide();
     controls.cancel();
+    leaveRegion();
     nav.visit(route, alone, reset);
     if (external && nav.organView) nav.showOrganView(layer ?? 0);
     activate(alone, (state) => {
@@ -314,6 +396,51 @@ async function begin() {
     direction = pose.progress >= 1 ? -1 : 1;
     fromList = false;
     if (!external) syncLink();
+    close();
+  }
+  function leaveRegion() {
+    if (!region) return;
+    region.dispose();
+    view.classList.remove('hit');
+    region = undefined;
+    Object.assign(pose, bodyPose, { labels: pose.labels, labelMode: pose.labelMode });
+  }
+  function returnToBody() {
+    stop();
+    controls.hide();
+    controls.cancel();
+    leaveRegion();
+    syncLink();
+    close();
+    if (previousPart) detail(previousPart);
+  }
+  function enter(target: StudyTarget) {
+    stop();
+    controls.hide();
+    controls.cancel();
+    if (region?.key === target.key && region.ready) {
+      close();
+      region.show(target);
+      return;
+    }
+    if (!region) {
+      bodyPose = { ...pose };
+      previousPart = selected;
+    }
+    region?.dispose();
+    hoverPoint = null;
+    setHot('');
+    $('leaders').style.display = 'none';
+    shared.refinement.clear();
+    shared.renderer?.clear();
+    region = mountStudy(target, shared, pose, {
+      schedule,
+      changed: update,
+      stop,
+      back: returnToBody,
+      list: () => showMenu(),
+    });
+    direction = 1;
     close();
   }
   function detail(id: string, fromSearch = false) {
@@ -367,21 +494,52 @@ async function begin() {
         animate();
       };
   }
-  function showMenu(restore = false, focus = false) {
+  function showMenu(restore = false, focus = false, tab = 'active', priority: string[] = []) {
     selected = '';
-    if (!restore) listContext = nav.alone;
-    open('list', 'Strukturen', menu(listContext));
+    if (!restore) listContext = region ? '' : nav.alone;
+    open('list', 'Strukturen', menu(listContext, region?.title));
     const input = $('partSearch'),
       results = $('results');
     const sections = Array.from(panel.querySelectorAll('details'));
+    const tabs = el('catalogTabs'),
+      content = el('catalogContent');
+    function choose(name: string) {
+      tab = name === 'active' && !region ? 'body' : name;
+      for (const b of tabs.querySelectorAll('button'))
+        b.setAttribute('aria-pressed', String(b.dataset.catalog === tab));
+      $('groups').hidden = tab !== 'body';
+      content.hidden = tab === 'body';
+      if (tab === 'active' && region) content.replaceChildren(region.partsList());
+      else if (tab === 'scans')
+        content.innerHTML =
+          '<p class="small">Wähle eine Region. Das Schnittbild erscheint neben dem zugehörigen 3D-Modell.</p>' +
+          introduction(true);
+      else if (tab === 'organs') {
+        content.innerHTML = organGallery(priority);
+        for (const c of content.querySelectorAll<HTMLCanvasElement>('canvas[data-preview]')) {
+          const id = c.dataset.preview!;
+          thumbnail(id, c, organs[id].views[0].yaw);
+        }
+      }
+      panel.scrollTop = 0;
+    }
+    choose(tab);
+    tabs.onclick = (e) => {
+      const target = e.target instanceof HTMLElement ? e.target.dataset.catalog : undefined;
+      if (target) choose(target);
+    };
     function filter() {
       const term = input.value.trim();
-      $('groups').hidden = !!term;
+      tabs.hidden = !!term;
+      $('groups').hidden = !!term || tab !== 'body';
+      content.hidden = !!term || tab === 'body';
       results.hidden = !term;
       const found = findParts(term);
-      const refs = term ? referenceResults(term) : '';
-      const none = refs && !found.matches.length && !found.related.length && !found.info;
-      results.innerHTML = term ? (none ? '' : searchResults(found)) + refs : '';
+      const refs = referenceResults(
+        term,
+        found.matches.map((p) => p.id),
+      );
+      results.innerHTML = term ? refs.featured + searchResults(found, refs.related, !!refs.featured) : '';
       panel.scrollTop = 0;
     }
     input.oninput = filter;
@@ -404,6 +562,12 @@ async function begin() {
     $('body').onclick = (e) => {
       const b = e.target instanceof Element ? e.target.closest('button') : null;
       if (!b || mode !== 'list') return;
+      if (b.dataset.piece && region) {
+        const { key } = region;
+        close();
+        region.show({ key, part: Number(b.dataset.piece), solo: false });
+        return;
+      }
       if (b.hasAttribute('data-gallery')) return gallery();
       if (b.dataset.study) return go('organe', b.dataset.study);
       if (b.dataset.topic) {
@@ -419,7 +583,7 @@ async function begin() {
       query = input.value;
       scroll = panel.scrollTop;
       expanded = sections.filter((s) => s.open).map((s) => s.id);
-      if (!nav.visible.some((p) => p.id === id)) {
+      if (region || !nav.visible.some((p) => p.id === id)) {
         const part = catalog[id];
         go(organOf(part) ? 'organe' : part.group, part.parentId ?? '');
         if (nav.network && !nav.visible.some((p) => p.id === id)) setLayer('all');
@@ -439,19 +603,7 @@ async function begin() {
   }
 
   function gallery(priority: string[] = []) {
-    selected = '';
-    open('organs', 'Organaufbau', organGallery(priority));
-    for (const c of $('body').querySelectorAll<HTMLCanvasElement>('canvas[data-preview]')) {
-      const id = c.dataset.preview!;
-      thumbnail(id, c, organs[id].views[0].yaw);
-    }
-    $('body').onclick = (e) => {
-      const id =
-        e.target instanceof Element
-          ? e.target.closest<HTMLButtonElement>('[data-study]')?.dataset.study
-          : null;
-      if (id) go('organe', id);
-    };
+    showMenu(false, false, 'organs', priority);
   }
   $('organViews').onclick = (e) => {
     const b = e.target instanceof Element ? e.target.closest('button') : null;
@@ -493,6 +645,11 @@ async function begin() {
   browse.textContent = 'Organaufbau ›';
   browse.onclick = $('chooseOrgan').onclick = () => gallery();
   $('previews').append(browse);
+  const imaging = document.createElement('button');
+  imaging.id = 'previewScans';
+  imaging.textContent = 'MRT & CT ›';
+  imaging.onclick = () => showMenu(false, false, 'scans');
+  $('previews').append(imaging);
   for (const key of Object.keys(views) as View[]) $(key).onclick = () => go(key);
   $('layerAll').onclick = () => setLayer('all');
   $('layerA').onclick = () => setLayer(nav.route === 'nerven' ? 'central' : 'arteries');
@@ -532,7 +689,8 @@ async function begin() {
     nav.showInterior(!nav.interior);
     update();
   };
-  $('home').onclick = $('reset').onclick = () => go('uebersicht', '', true);
+  $('home').onclick = () => go('uebersicht', '', true);
+  $('reset').onclick = () => (region ? region.reset() : go('uebersicht', '', true));
   $('restore').onclick = () => {
     nav.removed.clear();
     update();
@@ -543,7 +701,7 @@ async function begin() {
   $('about').onclick = () => {
     if (mode === 'about') return close();
     selected = '';
-    open('about', 'Über das Modell', about);
+    open('about', 'Über das Modell', (region?.about ?? '') + about);
   };
   $('cutaway').onclick = () => {
     pose.cutaway = !pose.cutaway;
@@ -554,33 +712,62 @@ async function begin() {
   $('end').onclick = () => seek(1);
   slider.oninput = () => seek(slider.valueAsNumber / 100);
   window.addEventListener('keydown', (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented || e.target instanceof HTMLSelectElement)
+      return;
     const input = e.target instanceof HTMLInputElement ? e.target : null;
     if (input?.type === 'search' && (e.key !== 'Escape' || input.value)) return;
     if (input?.type === 'range' && e.key.startsWith('Arrow')) return;
-    if (!mode && labelMenu.keydown(e.key, nav.single)) {
+    if (!mode && labelMenu.keydown(e.key, single())) {
       /* label controls handled it */
     } else if (e.key === '/') showMenu(false, true);
     else if (!mode && controls.keydown(e.key)) {
       /* camera handled it */
     } else if (e.key === 'Escape') {
       if (mode) close();
+      else if (region?.selected) region.clear();
+      else if (region) returnToBody();
       else if (nav.alone) go(nav.route, nav.backTo);
       else if (animation) stop();
       else if (nav.route !== 'uebersicht') go(parent(nav.route));
-    } else if (e.key.toLowerCase() === 'r') go('uebersicht', '', true);
-    else if (e.key === ' ' && !mode && !nav.single && !(e.target instanceof HTMLButtonElement) && !input)
+    } else if (e.key.toLowerCase() === 'r') $('reset').click();
+    else if (e.key === ' ' && !mode && !single() && !(e.target instanceof HTMLButtonElement) && !input)
       animate();
     else return;
     e.preventDefault();
   });
   function openHash(event?: Event) {
+    const target = parseStudy(location.hash);
+    if (target && location.protocol !== 'file:') return enter(target);
+    if (
+      region &&
+      location.hash === fragment(nav.route, nav.alone, nav.organView ? bodyPose.organView : undefined)
+    )
+      return returnToBody();
     const { route, alone, layer } = parse(location.hash);
     // A file: navigation already changed the UI synchronously. Do not close
     // a result panel again when the browser later dispatches hashchange.
-    if (event && route === nav.route && alone === nav.alone && (layer ?? 0) === pose.organView) return;
+    if (event && !region && route === nav.route && alone === nav.alone && (layer ?? 0) === pose.organView)
+      return;
     go(route, alone, false, true, layer);
   }
+  document.addEventListener('click', (event) => {
+    const a =
+      event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-reference]') : null;
+    if (
+      !a ||
+      location.protocol === 'file:' ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    const target = parseStudy(a.hash);
+    if (!target) return;
+    event.preventDefault();
+    if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+    enter(target);
+  });
   window.addEventListener('hashchange', openHash);
   new ResizeObserver(() => schedule()).observe(app);
   new ResizeObserver(() => schedule()).observe(panel);

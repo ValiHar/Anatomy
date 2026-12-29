@@ -1,0 +1,134 @@
+{
+  "title": "Prostata",
+  "source": "PROSTATEx · ProstateZones",
+  "description": "Axiale T2-MRT mit fünf Markierungen. Die Oberflächen wurden aus den markierten Bereichen rekonstruiert. Die Harnröhre ist in der Quelle als Verlauf mit 6 mm Durchmesser eingezeichnet. Ihr tatsächlicher Durchmesser ist daraus nicht ablesbar.",
+  "credit": "MRT von Litjens et al. (TCIA), NIfTI-Fassung von MedOtter. Segmentierung von Holmlund et al. (ProstateZones). Für diesen Atlas bearbeitet.",
+  "url": "https://www.cancerimagingarchive.net/collection/prostatex/",
+  "license": "CC BY 3.0 · CC BY 4.0",
+  "scan": {
+    "modality": "MRT",
+    "plane": "Axial",
+    "width": 384,
+    "height": 384,
+    "count": 23,
+    "initial": 12,
+    "origin": [
+      -95.75,
+      -33,
+      95.75
+    ],
+    "u": [
+      0.5,
+      0,
+      0
+    ],
+    "v": [
+      0,
+      0,
+      -0.5
+    ],
+    "step": [
+      0,
+      3,
+      0
+    ],
+    "labels": [
+      "Rechts",
+      "Links",
+      "Vorn",
+      "Hinten"
+    ]
+  },
+  "parts": [
+    {
+      "id": 1,
+      "name": "Periphere Zone",
+      "latin": "Zona peripherica prostatae",
+      "color": "#dc8971",
+      "group": "Prostata",
+      "vertices": 42379,
+      "triangles": 84768,
+      "slice": 6,
+      "source": "ProstateZones · 1"
+    },
+    {
+      "id": 2,
+      "name": "Zentralzone",
+      "latin": "Zona centralis prostatae",
+      "color": "#ad83cf",
+      "group": "Prostata",
+      "vertices": 5535,
+      "triangles": 11068,
+      "slice": 16,
+      "source": "ProstateZones · 2"
+    },
+    {
+      "id": 3,
+      "name": "Übergangszone",
+      "latin": "Zona transitionalis prostatae",
+      "color": "#eeb255",
+      "group": "Prostata",
+      "vertices": 47380,
+      "triangles": 94764,
+      "slice": 15,
+      "source": "ProstateZones · 3"
+    },
+    {
+      "id": 4,
+      "name": "Vorderes fibromuskuläres Stroma",
+      "latin": "Stroma fibromusculare prostatae",
+      "color": "#d5595b",
+      "group": "Prostata",
+      "vertices": 11991,
+      "triangles": 24000,
+      "slice": 11,
+      "source": "ProstateZones · 4"
+    },
+    {
+      "id": 5,
+      "name": "Harnröhre in der Prostata",
+      "latin": "Pars prostatica urethrae",
+      "color": "#70d7cf",
+      "group": "Harnwege",
+      "vertices": 6266,
+      "triangles": 12528,
+      "slice": 3,
+      "source": "ProstateZones · 5"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gesamtansicht",
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "Drüsenzonen",
+      "ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Zentrum und Harnröhre",
+      "ids": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "name": "Äußere Bereiche",
+      "ids": [
+        1,
+        4
+      ]
+    }
+  ]
+}

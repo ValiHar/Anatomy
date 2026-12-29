@@ -6,6 +6,7 @@ interface Elements {
   view: HTMLCanvasElement;
   slider: HTMLInputElement;
   latin: HTMLInputElement;
+  textures: HTMLInputElement;
   pct: HTMLOutputElement;
   partSearch: HTMLInputElement;
   leaders: SVGSVGElement;

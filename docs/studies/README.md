@@ -1,52 +1,80 @@
-# Detailatlas
+# Schnittbilder und 3D-Referenzen
 
-Unter [Detailatlas](http://127.0.0.1:4182/studies/?view=knee) öffnest du die sechs Referenzmodelle. Die Links auf dieser Seite verwenden den [lokalen Server](../../README.md#entwicklung). Auf einem anderen Server bleibt der Pfad ab `studies/` gleich.
+Öffne im [Anatomieatlas](https://valihar.github.io/Anatomy/) **Strukturen** oder drücke **/**. Unter **MRT & CT** findest du fünf Bildserien. Im Reiter **Körper** stehen unter **Gliedmaßen und weibliche Anatomie** fünf weitere Modelle. **Aufbau** führt zu den 15 Organmodellen.
+
+Die Suche umfasst den Körper, den Organaufbau und alle zehn Referenzen. Probiere `Hippocampus links`, `Außenmeniskus` oder `Mittelnerv`. Die Angabe unter einem Treffer zeigt, in welchem Modell er sich öffnet. Auch die Infokarten im Körpermodell verlinken passende Regionen. Mit dem Pfeil neben dem Regionsnamen kehrst du zur vorherigen Körperansicht zurück.
 
 ## Vom Schnitt zur Oberfläche
 
-1. Öffne den [linken Außenmeniskus](http://127.0.0.1:4182/studies/?view=knee&part=81). In Schicht 47 siehst du die grüne Markierung. Mit **Ebene** kannst du das Schnittbild im Modell ein- und ausblenden. **Schnitt** entfernt die Modellteile oberhalb der Ebene aus der Ansicht.
-2. Blättere durch die Schichten. Die Auswahl bleibt bestehen. **Zur Auswahl** erscheint, wenn das gewählte Gewebe außerhalb der aktuellen Schicht liegt. Die Schaltfläche springt zum Bild mit der größten markierten Fläche.
-3. Schalte **Markierung** aus und tippe auf eine andere Struktur im Graustufenbild. Anhand der hinterlegten Maske wird das passende 3D-Teil ausgewählt. Die Schicht bleibt beim Antippen des Bildes unverändert. Einige Bildbereiche haben keine Zuordnung.
-4. Öffne die [Bauchspeicheldrüse](http://127.0.0.1:4182/studies/?view=abdomen&part=3). Das Programm wählt Schicht 28 der CT. Mit **Einzeln** kannst du die Organoberfläche frei drehen. **Umgebung** holt die Nachbarstrukturen zurück.
+1. Öffne den [linken Außenmeniskus](https://valihar.github.io/Anatomy/#atlas/knee/81). In Schicht 47 ist die markierte Fläche am größten. **Ebene** zeigt das Bild an seiner Position im 3D-Modell. **Schnitt** blendet das Gewebe oberhalb der Ebene aus.
+2. Blättere mit Mausrad, Regler, den Tasten **−** und **+** am Bild oder durch vertikales Ziehen. Wenn das Bild den Tastaturfokus hat, funktionieren auch die Pfeiltasten. Die Auswahl bleibt bestehen. **Zur Auswahl** führt von einer Schicht ohne den gewählten Meniskus zu Schicht 47 zurück.
+3. Schalte **Markierung** aus und tippe im Graustufenbild auf eine andere erfasste Struktur. Das passende 3D-Teil leuchtet auf, die Schicht bleibt erhalten. Bei **2×** und **3×** verschiebst du das Bild durch Ziehen. Mit **MRT** oder **CT** neben dem Ansichtsmenü kannst du das Bildfeld ausblenden.
+4. Öffne die [Bauchspeicheldrüse](https://valihar.github.io/Anatomy/#atlas/abdomen/3). Das Programm wählt Schicht 28 der CT. Mit **Einzeln** kannst du die Organoberfläche frei drehen. **Umgebung** holt die Nachbarstrukturen zurück.
 
 | [Außenmeniskus im MRT](../../Lizenzen/Knee.md) | [Bauchspeicheldrüse in der CT](../../Lizenzen/Abdomen.md) |
 | --- | --- |
 | ![Die Ebene durch den Außenmeniskus im Modell und im MRT](MRT-selection.jpg) | ![Die markierte Bauchspeicheldrüse im 3D-Schnitt und in der CT](CT-selection.jpg) |
 
-Rechts und links beziehen sich auf die dargestellte Person. Der Knieatlas zeigt 119 Ebenen von unten nach oben. Die MRT-Grauwerte sind Mittelwerte aus jeweils zwei benachbarten Quellbildern. Die 113 CT-Schichten laufen von oben nach unten. Beide Bildserien verwenden feste Graustufenfenster. Die farbigen Masken stammen aus den Segmentierungen des Surgical Planning Laboratory. Die Oberflächen sind vereinfacht und können an Randbereichen von den Masken abweichen. Die Studien dienen der Lehre und eignen sich nicht für die Diagnostik.
+## Fünf Bildserien
 
-Für die bearbeiteten Daten des Brigham and Women’s Hospital gilt die 3D Slicer License, Teil B. Der vollständige Text liegt dem [Knieatlas](../../dist/studies/knee/LICENSE.txt) und dem [Bauchatlas](../../dist/studies/abdomen/LICENSE.txt) bei.
+Jede Serie zeigt axiale Schnitte. Rechts und links gelten aus Sicht der dargestellten Person. Die Schichten folgen von unten nach oben, beim Bauchraum von oben nach unten. Die Grauwerte haben ein festes Anzeigefenster. Nur markierte Bildpunkte sind einem Modellteil zugeordnet. Kanten können durch die Bildauflösung, die Segmentierung und die Glättung der Oberflächen voneinander abweichen.
+
+| Ansicht öffnen | Schichten | Quelle und Besonderheiten |
+| --- | ---: | --- |
+| [Gehirn · MRT](https://valihar.github.io/Anatomy/#atlas/brain/71) | 181 | [SPL/NAC Brain Atlas](../../Lizenzen/Brain.md) · Die T1-Aufnahme und die Markierungen sind räumlich aufeinander abgestimmt. Die Auswahl umfasst auch 14 Gebiete der Augenhöhlen. |
+| [Brustkorb · CT](https://valihar.github.io/Anatomy/#atlas/thorax/26) | 232 | [Mauritanian Anatomy Laboratory](../../Lizenzen/Thorax.md) · Wegen Abweichungen in der zusammengeführten Quellmaske stammen die Markierungen aus den 3D-Oberflächen. Bei Überlagerungen haben feine Gefäße und Bronchien Vorrang. Dünne Äste können einen ganzen Bildpunkt einnehmen. |
+| [Prostata · MRT](https://valihar.github.io/Anatomy/#atlas/pelvic/3) | 23 | [PROSTATEx und ProstateZones](../../Lizenzen/Pelvic.md) · Die T2-Aufnahme zeigt die Drüsenzonen. Die Harnröhre ist schematisch markiert. Ihr Durchmesser lässt sich daraus nicht bestimmen. |
+| [Linkes Knie · MRT](https://valihar.github.io/Anatomy/#atlas/knee) | 119 | [SPL Knee Atlas](../../Lizenzen/Knee.md) · Die Ebenen der Segmentierung liegen jeweils zwischen zwei MRT-Schichten. Der angezeigte Grauwert ist deren Mittelwert. |
+| [Bauchraum · CT](https://valihar.github.io/Anatomy/#atlas/abdomen) | 113 | [SPL Abdominal Atlas](../../Lizenzen/Abdomen.md) · Einige Markierungen umfassen mehrere Organe, etwa Magen und Zwölffingerdarm. |
+
+Unter **Modelldaten** findest du Quelle und Lizenz der geöffneten Ansicht. Für Gehirn, Brustkorb, Knie und Bauchraum gilt [Teil B der 3D Slicer License](../../scripts/scans/SPL-LICENSE.txt). Für das Prostata-MRT gilt CC BY 3.0, für die zugehörigen Markierungen und Oberflächen CC BY 4.0. Alle Darstellungen dienen der Lehre und sind für die Diagnostik ungeeignet.
 
 ## Gewebe und Knochen vergleichen
 
-Im Menü über dem Modell kannst du zwischen Gewebegruppen und vorbereiteten Ansichten wechseln. Die Gruppenüberschriften der Liste blenden Strukturen gemeinsam ein oder aus. Auf kleinen Bildschirmen öffnet **Strukturen** die Liste. Die Suche findet auch lateinische Namen, soweit sie hinterlegt sind.
+Im Menü neben dem Regionsnamen wechselst du zwischen vorbereiteten Ansichten und Gewebegruppen. **Teile** öffnet die vollständige Liste. Die Gruppenüberschriften blenden Strukturen gemeinsam ein oder aus. Die Kamera bedienst du wie im Körpermodell. Ziehe zum Drehen, halte zum Verschieben die Umschalttaste gedrückt und zoome mit dem Mausrad oder zwei Fingern. Mit dem Würfelsymbol oder den Tasten **1** bis **7** wechselst du die Blickrichtung.
 
-- Öffne die [rechte Hand](http://127.0.0.1:4182/studies/?view=hand) und wähle **Karpaltunnel**. Suche nach `N. medianus` und wähle den Mittelnerv. **Texturen** wechselt zwischen den Bildtexturen und den Lehrfarben.
-- Wähle das [rechte Schulterblatt](http://127.0.0.1:4182/studies/?view=shoulder&part=1). **Im CT-Skelett ansehen** öffnet die entsprechende Knochenoberfläche aus der weiblichen CT-Referenz in HD. **Im Lehrmodell ansehen** führt zur Schulter zurück. Die Modelle bleiben jeweils in ihrer eigenen Körperlage.
-- Im [weiblichen Becken](http://127.0.0.1:4182/studies/?view=pelvis) lassen sich die Beckenorgane, der Beckenring und die Spongiosa getrennt betrachten. Die [Quellenhinweise](../../Lizenzen/Female.md) erklären die unsichere Bezeichnung am Übergang vom Eileiter zur Gebärmutter.
-- Im [weiblichen CT-Skelett](http://127.0.0.1:4182/studies/?view=skeleton) lädt **Einzeln in HD** nur die feinere Oberfläche des gewählten Knochens. Diese Referenz hat sechs Lendenwirbel. Die Ellenbogen sind unvollständig erfasst. Einige Teile umfassen mehrere Knochen.
+Ziehe den **Explosionsgrad** nach rechts, um die eingeblendeten Teile zu trennen. Die Abstände sind schematisch. Damit das Schnittbild zur Geometrie passt, stehen **Ebene** und **Schnitt** in der gemeinsamen Ausgangslage bei **0 %** zur Verfügung. In der Einzelansicht wählst du dafür zuerst **Umgebung**.
+
+- Öffne die [rechte Hand](https://valihar.github.io/Anatomy/#atlas/hand) und wähle **Karpaltunnel**. Wähle in der Teileliste den Mittelnerv. Über den Pfeil am Etikettensymbol schaltest du **Texturen** für alle Ansichten ein und aus. Die [AnatomyTOOL-Modelle](../../Lizenzen/Joints.md) von Hand und Arm sowie das [rechte Bein](../../Lizenzen/Leg.md) enthalten auf ausgewählten Oberflächen originale Farb- und Normalentexturen. Die übrigen Gewebemuster erzeugt der WebGL-Renderer zur Veranschaulichung.
+- Suche nach `Ellenbogen` und wähle **Ellenbogen · Gelenkflächen**. In der Ansicht **Unterarm · Beuger** siehst du die Muskeln und Sehnen bis zum Handgelenk.
+- Öffne [Menisken und Kreuzbänder](https://valihar.github.io/Anatomy/#atlas/leg/view/menisken-und-kreuzbaender) oder die [Achillessehne](https://valihar.github.io/Anatomy/#atlas/leg/view/achillessehne). Beide Ansichten stammen vom rechten Bein. Das Knie-MRT zeigt ein linkes Knie einer anderen Person.
+- Wähle das [rechte Schulterblatt](https://valihar.github.io/Anatomy/#atlas/shoulder/1). **Im CT-Skelett ansehen** öffnet die entsprechende Knochenoberfläche aus der weiblichen CT-Referenz in HD. **Im Lehrmodell ansehen** führt zur Schulter zurück.
+- Im [weiblichen Becken](https://valihar.github.io/Anatomy/#atlas/pelvis) lassen sich die Beckenorgane, der Beckenring und die Spongiosa getrennt betrachten. Die [Quellenhinweise](../../Lizenzen/Female.md) erklären die unsichere Bezeichnung am Übergang vom Eileiter zur Gebärmutter.
+- Im [weiblichen CT-Skelett](https://valihar.github.io/Anatomy/#atlas/skeleton) lädt **Einzeln in HD** nur die feinere Oberfläche des gewählten Knochens. Diese Referenz hat sechs Lendenwirbel. Die Ellenbogen sind unvollständig erfasst. Einige Teile umfassen mehrere Knochen.
 
 | [Hand mit Muskel- und Sehnentexturen](../../Lizenzen/Joints.md) | [CT-Rekonstruktion des rechten Schulterblatts](../../Lizenzen/Female.md) |
 | --- | --- |
 | ![Muskeln der Hohlhand und Blutgefäße](hand.jpg) | ![Einzeln geladenes Schulterblatt in hoher Auflösung](scapula.jpg) |
 
-Die Adresszeile enthält die Referenz und die gewählte Struktur. Der Parameter `solo=1` öffnet die Einzelansicht. Die Koordinaten werden nie von einer Referenz auf eine andere übertragen. Die Verknüpfungen zu 20 Knochen vergleichen ausschließlich die Körperseite und die anatomische Bezeichnung. Ein Vergleich von Größe oder Form ist nur qualitativ möglich.
+| [Fuß mit Sehnen und Haltebändern](https://valihar.github.io/Anatomy/#atlas/leg/view/fuss) | [Hippocampus im Gehirn-MRT](https://valihar.github.io/Anatomy/#atlas/brain/71) |
+| --- | --- |
+| ![Rechter Fuß mit Beschriftungen](foot.jpg) | ![MRT und Schnitt durch den linken Hippocampus](brain.jpg) |
+
+## Direktlinks
+
+Die Adresse enthält Region und Auswahl. Sie kann auch eine ganze Ansicht wie den [Fuß](https://valihar.github.io/Anatomy/#atlas/leg/view/fuss) öffnen. So öffnet [`#atlas/hand/145`](https://valihar.github.io/Anatomy/#atlas/hand/145) den Mittelnerv der rechten Hand. Der Zusatz `/solo` führt zur Einzelansicht, etwa beim [rechten Schulterblatt in HD](https://valihar.github.io/Anatomy/#atlas/skeleton/142/solo). Die [Verknüpfungen zu 39 Knochen](../../src/studies/catalog.ts) vergleichen anatomische Bezeichnung und Körperseite. Jede Referenz bleibt in ihrer eigenen räumlichen Anordnung. Ein Vergleich von Größe oder Form ist nur qualitativ möglich.
 
 ## Ladeverhalten und Prüfung
 
-Der Körperatlas lädt das HTML-Dokument und die komprimierte Grundgeometrie mit insgesamt rund 17,13 MB. Die separate Offline-Datei enthält dieselbe Geometrie in Base64 und ist rund 22,54 MB groß. Zum Laden der Detailmodelle ist ein Webserver erforderlich. Die 3D-Ansicht im Detailatlas benötigt WebGL 2.
+Die Startseite und die komprimierte Grundgeometrie des Körpermodells sind zusammen rund 17 MB groß. Der Atlas benötigt für die 3D-Darstellung der zehn Referenzen WebGL 2 und lädt die Geometrie der jeweiligen Region erst beim Öffnen. Die [Offline-Kopie](../../dist/Anatomie-3D.html) enthält das Körpermodell einschließlich der 15 Organmodelle in Grundauflösung. Die Links zu den Referenzen öffnen die Online-Version.
 
-| Referenz | Teile | Dreiecke im Grundmodell | Komprimierte Geometrie | Erster Aufruf mit Viewer |
+| Referenz | Teile | Dreiecke | Komprimierte Geometrie | Pro Schnittbild |
 | --- | ---: | ---: | ---: | ---: |
-| Knie | 48 | 465.730 | 2,43 MB | 3,65 MB |
-| Bauchraum | 94 | 864.811 | 4,50 MB | 5,27 MB |
-| Schulter | 96 | 199.324 | 1,13 MB | 2,46 MB |
-| Hand | 190 | 509.700 | 2,82 MB | 4,10 MB |
-| Becken | 41 | 184.364 | 0,89 MB | 1,53 MB |
-| Skelett | 143 | 653.560 | 3,56 MB | 4,23 MB |
+| Gehirn | 250 | 1.006.481 | 5,29 MB | 11–45 kB |
+| Brustkorb | 34 | 560.064 | 2,97 MB | 50–60 kB |
+| Prostata | 5 | 227.128 | 0,86 MB | 159–166 kB |
+| Knie | 48 | 465.730 | 2,43 MB | 153–202 kB |
+| Bauchraum | 94 | 864.811 | 4,50 MB | 25–39 kB |
+| Schulter und Arm | 183 | 421.460 | 2,38 MB | – |
+| Bein | 391 | 1.104.783 | 6,21 MB | – |
+| Hand | 190 | 509.700 | 2,82 MB | – |
+| Weibliches Becken | 41 | 184.364 | 0,89 MB | – |
+| Weibliches Skelett | 143 | 653.560 | 3,56 MB | – |
 
-Die Messwerte in dezimalen MB stammen aus Chrome am lokalen HTTP-Server. Erfasst wurden die übertragenen Dateiinhalte einschließlich der geladenen Texturen oder Schichten. Die Messung erfasst weder Arbeitsspeicher noch Bildraten auf Mobilgeräten. Für jedes Schnittbild lädt der Viewer ein einzelnes PNG mit Grauwert und Kennung, beim Knie rund 153 bis 202 kB und beim Bauchraum rund 25 bis 39 kB. Der Viewer hält nur die aktive Schicht und maximal zwei Nachbarn im eigenen Bildspeicher. Die Browser-Zwischenspeicherung ist davon unabhängig.
+Die gerundeten Dateigrößen in dezimalen MB und kB beziehen sich auf `model.bin` und die einzelnen PNG-Dateien. Texturen und HD-Knochen kommen bei Bedarf hinzu. Jedes Schnittbild enthält den Grauwert und die Kennung der markierten Struktur. Der Atlas hält die aktuelle Schicht und bis zu zwei Nachbarschichten im eigenen Bildspeicher. Der Browser kann Dateien zusätzlich zwischenspeichern.
 
-`npm run check` prüft unter anderem die 612 Teile, 47 Texturdateien und 143 HD-Modelle. Der [Datentest](../../tests/studies.ts) liest alle 232 PNGs ein, kontrolliert ihre Prüfsummen und vergleicht die räumlichen Grenzen der Masken mit denen der Modelle. Für jede der 142 Strukturen der beiden Schnittserien prüft er die zugeordnete Schicht.
+Beim [Heranzoomen im Körpermodell](../../src/viewer/refine.ts) lädt der Atlas ab 1,6× nach einer kurzen Pause feinere Oberflächen für die Auswahl und für große sichtbare Bereiche nahe der Bildmitte. Der Atlas hält dabei bis zu sechs HD-Modelle mit zusammen höchstens zwei Millionen Dreiecken im Speicher. Auf Geräten mit primärer Touchbedienung gelten vier Modelle und eine Million Dreiecke. Beim Bewegen der Kamera zeigt der Atlas wieder das Grundmodell.
 
-`npm run test:studies` prüft im [Browser](../../tests/studies-browser.mjs) unter anderem Klicks in beide Richtungen, das Laden benachbarter Schichten, schnelle Schichtwechsel, die Auswahl im CT-Skelett und Touchbedienung mit emulierten Bildschirmgrößen. Eine ärztliche Prüfung steht aus.
+`npm run check` prüft unter anderem die 1.379 Teile, 104 Texturdateien und 143 HD-Modelle des CT-Skeletts. Der [Datentest](../../tests/studies.ts) liest alle 668 PNGs ein, kontrolliert ihre Prüfsummen und vergleicht die räumlichen Grenzen der Masken mit denen der Modelle. Für jede der 431 Strukturen der fünf Bildserien prüft er die zugeordnete Schicht.
+
+`npm run test:studies` prüft die Bedienung im [Browser](../../tests/studies-browser.mjs). Dazu muss der [lokale Server](../../README.md#entwicklung) laufen. Eine ärztliche Prüfung steht aus.

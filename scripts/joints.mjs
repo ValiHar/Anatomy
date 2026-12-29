@@ -9,6 +9,7 @@ import { resolve, dirname } from 'node:path';
 import assert from 'node:assert/strict';
 
 import { handParts, shoulderParts } from './joints-parts.mjs';
+import { legParts } from './leg-parts.mjs';
 const cache = resolve('.cache/joints');
 mkdirSync(cache, { recursive: true });
 const require = createRequire(import.meta.url);
@@ -115,6 +116,10 @@ const colors = {
   Knorpel: '#87d7d4',
   Bänder: '#e4c690',
   Kapseln: '#bdac92',
+  Faszien: '#d9e3df',
+  Menisken: '#56bca8',
+  Sehnenscheiden: '#76aec7',
+  Fettkörper: '#e5b963',
   Sehnen: '#e6ded2',
   Muskeln: '#be5146',
   Schleimbeutel: '#82b4cd',
@@ -166,8 +171,8 @@ function encode(g, part, center) {
   return bytes;
 }
 
-function build(key, source, { labels, presets }, title, description) {
-  assert(labels.size > 0 && labels.size < 256);
+function build(key, source, { labels, presets, frame }, title, description) {
+  assert(labels.size > 0);
   const items = Array.from(labels, ([node, meta], i) => {
     const g = source.geometry(node);
     assert(!g.material.name.startsWith('Overlays'), node);
@@ -181,13 +186,23 @@ function build(key, source, { labels, presets }, title, description) {
     assert(midpoint(27, 0) < midpoint(31, 0)); // Thumb lateral to little finger.
     assert(midpoint(29, 1) < midpoint(44, 1)); // Fingertips below radius.
     assert(midpoint(136, 2) > midpoint(23, 2)); // Palmar aponeurosis anterior.
+  } else if (key === 'leg') {
+    assert(midpoint(56, 0) < midpoint(86, 0)); // Fibula lateral to tibia.
+    assert(midpoint(55, 1) > midpoint(86, 1)); // Femur above tibia.
+    assert(midpoint(74, 2) > midpoint(55, 2)); // Patella anterior to femur.
+    assert(midpoint(51, 0) > midpoint(50, 0)); // Great toe medial to fifth.
   } else {
     assert(midpoint(13, 0) < midpoint(434, 0)); // Humerus lateral to scapula.
     assert(midpoint(13, 1) < midpoint(433, 1)); // Humerus below clavicle.
     assert(midpoint(434, 2) < midpoint(504, 2)); // Scapula posterior to sternum.
+    assert(midpoint(139, 0) < midpoint(140, 0)); // Radius lateral to ulna.
+    assert(midpoint(153, 1) > midpoint(152, 1)); // Radial head above distal cartilage.
+    assert(midpoint(58, 2) < midpoint(187, 2)); // Olecranon bursa behind bicipitoradial bursa.
   }
+  // Centre on the initial region and keep the same frame for extensions.
+  const reference = frame ? frame.map((node) => nodes.get(node)) : items;
   const center = [0, 1, 2].map(
-    (k) => 500 * (Math.min(...items.map((p) => p.min[k])) + Math.max(...items.map((p) => p.max[k]))),
+    (k) => 500 * (Math.min(...reference.map((p) => p.min[k])) + Math.max(...reference.map((p) => p.max[k]))),
   );
   const images = new Map(),
     chunks = [];
@@ -254,7 +269,7 @@ function build(key, source, { labels, presets }, title, description) {
   for (const [name, bytes] of images) write(dir + name, bytes);
   write(dir + 'model.bin', compressed);
   write(dir + 'index.json', manifest);
-  copyFileSync('Lizenzen/Joints.md', dir + 'LICENSE.txt');
+  copyFileSync(key === 'leg' ? 'Lizenzen/Leg.md' : 'Lizenzen/Joints.md', dir + 'LICENSE.txt');
   console.log(key, {
     parts: parts.length,
     triangles: parts.reduce((s, p) => s + p.triangles, 0),
@@ -276,6 +291,13 @@ build(
   'shoulder',
   shoulder,
   shoulderParts(),
-  'Schulter · rechts',
-  'Schultergürtel und Oberarm mit Rotatorenmanschette, Gelenklippe, Schleimbeuteln und Armgeflecht.',
+  'Schulter und Arm · rechts',
+  'Von der Rotatorenmanschette über das Ellenbogengelenk bis zu den Muskeln, Sehnen, Nerven und Gefäßen des Unterarms. Die Hand ist ein eigenes Detailmodell.',
+);
+build(
+  'leg',
+  load('lower-limb', 'd989a6f076054ada639f597a0d21764e7e7b165a008f73493b5c803af826d7f0'),
+  legParts(),
+  'Bein · rechts',
+  'Rechtes Bein von der Hüfte bis zu den Zehen. Vergleiche Menisken und Kreuzbänder oder verfolge die Sehnen bis zum Fuß.',
 );
